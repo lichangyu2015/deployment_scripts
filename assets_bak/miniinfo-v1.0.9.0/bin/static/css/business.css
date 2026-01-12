@@ -1,0 +1,71 @@
+html {
+    --blue: #007bff;
+}
+.title {
+    text-align: center;
+}
+
+.page-title {
+    margin: 2.8rem 0 .8rem 0;
+    font-size: 1.1rem;
+}
+
+.section-title {
+    position: relative;
+    font-size: .9rem;
+}
+
+.section-title::after {
+    display: inline-block;
+    position: absolute;
+    height: .2rem;
+    width: 2rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    bottom: -.5rem;
+    background-color: var(--blue);
+    content: "";
+    border-radius: .2rem;
+}
+
+
+.form-content {
+    margin-top: 1.5rem;
+}
+
+.business-input {
+    margin-bottom: 1rem;
+    height: calc( 2rem + 2px);
+    font-size: .7rem;
+    border:none;
+    background-color: #e9ecef;
+}
+
+.invalid-feedback {
+    margin-top: -1rem;
+}
+
+.verify-code-container {
+    position: relative;
+}
+
+.send-verify-code {
+    position: absolute;
+    color: var(--blue);
+    right: .4rem;
+    top: .6rem;
+    font-size: 0.7rem;
+}
+
+.business-btn {
+    width: 100%;
+    margin-top: 3rem;
+    font-size: .7rem;
+}
+
+
+.label {
+    font-size: .7rem;
+    margin-bottom: .4rem;
+}

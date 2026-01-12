@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>报表运营数据统计</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/volume.css">
+    <link rel="stylesheet" href="../static/script/calendar/LCalendar.css">
+    <link rel="stylesheet" href="../static/script/exchange/LArea.css">
+</head>
+<body onload="renderChart()">
+
+<div class="exchange-time" style="margin: 0px;">
+
+    <div class="time" style="float: right;padding-top: -10px;">
+        <div class="name">日期</div>
+        <div class="detail over">
+            <div id="curr_date">{{.dateSelected}}</div>
+        </div>
+    </div>
+</div>
+<div class="load" style="width:calc(100vw - 24px);" action="../../report/report-statistics">
+    <div>
+        <div class="split-line"></div><!--空格线-->
+        <div id="dataInvalidShow" style="text-align: center;margin: 140px auto;width: 50%; display: none">
+            <img src="../static/img/fut-exp-empty.png" style="width: 100%" alt="">
+        </div>
+        <div id="dataValidShow" style="display:block;">
+            <div id="quotationDiv" class="chart-title" style="padding-top: 10px"><span>阅读/分享数统计报告</span></div>
+            <div class="chart-line"></div>
+            <div id="member_rank" style="width:calc(100vw - 24px);height: 500px;padding-top: 15px"></div>
+        </div>
+    </div>
+</div>
+
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/echarts.common.min.js"></script>
+<script src="../static/script/calendar/LCalendar.js"></script>
+<script src="../static/script/exchange/LArea.js"></script>
+<script>
+    var tradeDate={{.dateSelected}};
+    var valid={{.valid}};
+    var vsData = {{.ViewShare}}//流入流出
+
+    /*根据后台返回的数据判断是否正常显示页面*/
+    if(valid) {
+        // document.getElementById("dataInvalidShow").style.display="none";
+        // document.getElementById("dataValidShow").style.display="block";
+        var renderChart = function () {
+            viewShare = echarts.init(document.getElementById('member_rank'))
+            var imgLeft = new Image(5, 10)
+            imgLeft.src = '../static/img/left.png'
+            var imgRight = new Image(5, 10)
+            imgRight.src = '../static/img/right.png'
+            var vsOpt = {
+                noDataLoadingOption: {
+                    text:"暂无数据",
+                    effect:'bubble',
+                    effectOption:{
+                        effect:{
+                            n:0
+                        }
+                    }
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    confine: true,
+                    formatter: function (params, ticket, callback) {
+                        var len = params.length
+                        var nameTemp = vsData['ViewNames'][params[0].dataIndex]
+                        var nameTemp2= vsData['ShareNames'][params[0].dataIndex]
+                        var html = '<div class="my-chart-tooltip">'
+                        if (len<2){
+                            if (vsData['ViewNames'][params[0].dataIndex] !== "") {
+                                html += '<div  class="label" style="margin-left: 20px"><span style="background: ' + params[0].color + '"></span>' + '<label style="color: white" >'+params[0].seriesName +'</label>' + ' : ' + params[0].value+'</div>'
+                            }
+                        }else{
+                            if (vsData['ViewNames'][params[0].dataIndex] !== "") {
+                                html += '<div  class="label" style="margin-left: 20px"><span style="background: ' + params[0].color + '"></span>' + '<label style="color: white" >'+nameTemp +'</label>' + ' : ' + params[0].value+'</div>'
+                            }
+                            if (vsData['ShareNames'][params[0].dataIndex] !== "") {
+                                html += '<div  class="label" style="margin-left: 20px"><span style="background: ' + params[1].color + '"></span>' + '<label style="color: white" >'+nameTemp2 +'</label>' + ' : ' + params[1].value+'</div>'
+                            }
+                        }
+
+                        html += '</div>'
+                        return html
+                    },
+                    enterable:true
+                },
+                grid: {
+                    left: '0%',
+                    right: '2%',
+                    top: '2',
+                    height: 450,
+                    containLabel: true
+                },
+                legend: {
+                    itemWidth: 16,
+                    itemHeight: 16,
+                    bottom: '0',
+                    show: true,
+                    data: ['阅读数', '分享数']
+                },
+                xAxis: {
+                    type: 'value',
+                    show: true,
+                    offset:2,
+                    minInterval:0,
+                    axisTick: {
+                        show: false,
+                        inside: false
+                    },
+                    position: 'bottom'
+                },
+                yAxis: [
+                    {
+                        type: 'category',
+                        axisTick: {
+                            show: false
+                        },
+                        data: vsData['AllNames'],
+                        axisPointer: {
+                            type: 'line',
+                            /*z: 0,*/
+                            lineStyle: {
+                                color: '#333',
+                            },
+                            label: {
+                                show: true,
+                                backgroundColor: {
+                                    image: imgLeft
+                                },
+                                padding: [4, 3, 4, 3],
+                                margin: -10,
+                                formatter: function (params) {
+                                    return ' '
+                                },
+                            }
+                        }
+                        //slient:true,
+                        //triggerEvent:true,
+                    },
+                    {
+                        type: 'category',
+                        axisTick: {
+                            show: false
+                        },
+                        data: [],
+                        axisPointer: {
+                            type: 'line',
+                            lineStyle: {
+                                color: '#333',
+                            },
+                            label: {
+                                show: true,
+                                backgroundColor: {
+                                    image: imgRight
+                                },
+                                padding: [4, 3, 4, 3],
+                                margin: 0,
+                                formatter: function (params) {
+                                    return ' '
+                                },
+                            }
+                        }
+                    }
+                ],
+                series: [
+                    {
+                        name: '阅读数',
+                        type: 'bar',
+                        stack: '次',
+                        barWidth: 20,
+                        itemStyle: {
+                            color: '#ff4500',
+                            borderColor: '#f7f7ff',
+                            borderWidth: 1
+                        },
+                        //barCategoryGap: 8,
+                        data: vsData['ViewDatas']
+                    },
+                    {
+                        name: '分享数',
+                        type: 'bar',
+                        stack: '次',
+                        barWidth: 20,
+                        /*barWidth: 10,
+                barGap: '15',*/
+                        itemStyle: {
+                            color: '#689e7f',
+                            borderColor: '#f7f7ff',
+                            borderWidth: 1
+                        },
+                        //barCategoryGap: 8,
+                        data: vsData['ShareDatas']
+                    }
+                ]
+            }
+            viewShare.setOption(vsOpt)
+
+        }
+
+    }else {
+        document.getElementById("dataInvalidShow").style.display="block";
+        document.getElementById("dataValidShow").style.display="none";
+        var renderChart=function(){};
+    }
+
+    /*日历显示控件*/
+    var calendar = new LCalendar();
+    calendar.init({
+        'trigger': '#curr_date',
+        'type': 'date',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+        },
+        /*选择日期刷新页面*/
+        onSelected: function (val) {
+            if (tradeDate == val) {
+                return
+            }
+            window.location.href='/report/report-statistics'+ '?tradeDate='+val;
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+        },
+        maxDate:{{.maxDate}}
+    })
+
+</script>
+
+<style>
+    .grid-info {
+        display: none;
+        margin: 14px -12px;
+        position: relative;
+    }
+
+    .chart .grid-title {
+        font-size: 12px;
+        margin-top: 14px;
+    }
+
+    .chart .grid-focus-title {
+        font-size: 15px;
+        color: #ee3333;
+        margin-top: 6px;
+    }
+    .tab-page-show{
+        display: block;
+    }
+
+    .my-chart-tooltip {
+        color: #FFFFFF;
+        font-size: 14px;
+        height: 26px;
+        line-height: 26px;
+    }
+
+    .my-chart-tooltip .label {
+        display: inline-block;
+        color: #FFFFFF;
+        font-size: 14px;
+        vertical-align: super;
+    }
+
+    .my-chart-tooltip .label:first-of-type {
+        margin-right: 10px;
+    }
+
+    .my-chart-tooltip span {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 6px;
+        margin-right: 6px;
+        box-sizing: border-box;
+        border: 1px solid #FFFFFF;
+        vertical-align: middle;
+    }
+
+    .chart-title {
+        height: 22px;
+        line-height: 22px;
+    }
+
+
+
+    .chart-title:before {
+        display: inline-block;
+        margin-right: 10px;
+        content: '';
+        width: 4px;
+        height: 14px;
+        background-color: #3e6ac5;
+    }
+
+    .chart-line {
+        border-bottom: 1px solid #e5e5e5;
+        height: 0;
+        margin: 14px -12px 14px -12px;
+    }
+
+</style>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>直播间</title>
+    <link rel="stylesheet" href="../static/script/live.css">
+    <script src="../static/script/zepto.min.js"></script>
+    <script>
+	//返回
+    	function _toHistory() {
+           if (_IsIOS() && window.webkit) {
+               window.webkit.messageHandlers.LinkToDfitcNativeFunction.postMessage('2001');
+           } else if (_IsAndroid() && window.smartinfo) {
+               window.smartinfo.LinkToDfitcNativeFunction('2001');
+           } else {
+			   window.history.go(-1);
+		   }
+        }
+	function open_live(liveId) {
+            window.location.href = "/live/" + liveId;
+        }
+
+	//判断是否为ios端访问
+	function _IsIOS() {
+	    if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
+        	return true;
+    	    } else {
+        	return false;
+    	    }
+	}
+
+        //判断是否为android端访问
+        function _IsAndroid() {
+            if (/(Android|Adr)/i.test(navigator.userAgent)) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function moreList(){
+            if (_IsIOS()) {
+                window.webkit.messageHandlers.LinkToDfitcNativeFunction.postMessage(new Array('2003', {{.liveRoomId}}));
+            } else if (_IsAndroid()) {
+                window.smartinfo.LinkToDfitcNativeFunction('2003', {{.liveRoomId}});
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            overflow-y: auto;
+            margin: 0px -12px 0px 0px;
+        }
+
+        .div-inline {
+            float: left;
+        }
+
+        .split-line {
+            height: 2px;
+            width: 90%;
+            background-color: #f0f0f8;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+            margin: 20px auto;
+        }
+
+        .ref-title-link {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+	.live-div .history {
+ 	    position: absolute;
+	    font-style: normal;
+	    left: 2rem;
+            top: 2rem;
+            display: flex;
+            width: 10vw;
+            height: 5rem;
+            line-height: 5rem;
+            text-align: left;
+            cursor: pointer;
+            -moz-transition: color 0.3s;
+            -o-transition: color 0.3s;
+            -webkit-transition: color 0.3s;
+	    transition: color 0.3s;
+	}
+	.live-div .history:before {
+	    font-size: 3.2rem;
+	}
+    </style>
+</head>
+<body>
+
+
+<div>
+    <div class="live-div" style="background-color: #9f99b9;width: 120vw;height: 20vh;background-image: url('../static/img/live-room-bgi.png');background-size: 100% 100%;">
+        <i id="goBack" data-history class="video-content history entypo-left-open-big" title="返回" style="z-index: 1000;" ></i>
+    </div>
+    <div style="background-color: white; margin:-12.5vh auto;border-radius: 20px; width: 90vw; height: 22vh; box-shadow: darkgrey 2px 3px 20px 5px; position: relative; z-index: 1000;">
+	<div class="div-inline" style="margin-left: 5vw;">
+            <img style="width: 20vw;height: 20vw;background-color: #CCCCCC;margin-top: 5vh;" src="{{.liveRoomImg}}">
+        </div>
+        <div class="div-inline" style="margin-left: 2vw;margin-top: 5vh;width: 480px;">
+            <div class="ref-title-link">
+                <span style="font-size: 40px;line-height: 70px;font-weight: bold">{{.liveRoomName}}</span>
+            </div>
+            <div>
+                <span style="font-size: 30px;line-height: 70px;">直播间ID {{.depLiveRoomId}}</span>
+            </div>
+            <div>
+                <!--
+                <span style="font-size: 30px;line-height: 70px;margin-right: 24px">订阅&nbsp;&nbsp;</span>
+                -->
+                <span style="font-size: 30px;line-height: 70px;">作品 {{.depLiveVideoNum}}</span>
+            </div>
+
+        </div>
+
+    </div>
+    <div style="width: 100vw;height: 80vh;">
+        <div style="padding: 15vh 0vw 0vw 5vw;width: 90vw;height: auto;">
+            <span style="font-size: 40px;line-height: 70px;">{{.liveRoomInfo}}</span>
+        </div>
+        <div class="split-line"></div><!--空格线-->
+        <div>
+        {{if gt .depLiveVideoNum 0}}
+            <div style="height: 3vh;width: 100vw;">
+                <div class="div-inline"
+                     style="margin-left: 3vw;margin-top: 13px;margin-right: 15px;width: 60px;height: 39px; background-image: url('../static/img/liveImg.png'); background-size: 100% 100%;"></div>
+                <div class="div-inline"><span style="font-size: 40px;line-height: 70px;font-weight: bold;">相关视频</span>
+                </div>
+                <div class="div-inline" style="float: right;">
+                    {{if ge .depLiveVideoNum 4}}<span style="font-size: 30px;line-height: 70px;margin-left: -8vw;color: #cecfd0" onclick="moreList()">更多>></span></div>
+                            {{end}}
+            </div>
+            <div style="float: left;width: 100%;">
+            {{range $i,$e := .Video}}
+                <div style="border-radius: 20px;float:left;width: 42%;height: 280px;margin-top: 50px;margin-left:50px;list-style-type: none;background-repeat: no-repeat; box-shadow: darkgrey 2px 3px 20px 5px;position: relative;border: none;"
+                     onclick="open_live({{.LiveId}})">
+                    <div style="width: 100%;height: 80%;border: none;">
+                        <img src="{{.ImageUrl}}"
+                             style="width: 100%;height: 100%;border-radius: 20px 20px 0px 0px;border: none;">
+                    </div>
+
+                {{/*<img src="" style="background-color: #ee3333;">*/}}
+                {{if eq .Status 0}}
+                    <div style="border-top-right-radius: 2em;position: absolute;bottom: 70px;background-color: #ff9933;width: 140px;"><!-- dde62a -->
+                        <span style="color: white;font-size: 30px;line-height: 60px;">&nbsp;即将开播</span>
+                    </div>
+                    <!--
+                    <div style="position: absolute;right:15px;bottom: 70px;width: auto;">
+                        <span style="color: white;font-size: 30px;line-height: 60px;">关注：0</span>
+                    </div>
+                    -->
+                {{else if eq .Status 1}}
+                    <div style="border-top-right-radius: 2em;position: absolute;bottom: 70px;background-color: red;width: 140px;">
+                        <span style="color: white;font-size: 30px;line-height: 60px;">&nbsp;正在直播</span>
+                    </div>
+                    <div style="position: absolute;right:15px;bottom: 70px;width: auto;">
+                    <span style="color: white;font-size: 30px;line-height: 60px;">在线：{{.OnlineNums}}</span>
+                    </div>
+                {{else if eq .Status 3}}
+                    <div style="border-top-right-radius: 2em;position: absolute;bottom: 70px;background: #3e6ac5 ;width: 140px;">
+                        <span style="color: white;font-size: 30px;line-height: 60px;">&nbsp;往期回顾</span>
+                    </div>
+                    <div style="position: absolute;right:15px;bottom: 70px;width: auto;">
+                        <span style="color: white;font-size: 30px;line-height: 60px;">观看：{{.ViewNums}}</span>
+                    </div>
+                {{end}}
+                    <div class="ref-title-link" style="width: 400px;position: absolute;bottom: 0;padding-left: 5px;">
+                        <span style="font-size: 30px;line-height: 60px;width: 400px;">{{.Title}}</span>
+                    </div>
+                </div>
+            {{end}}
+            </div>
+        {{end}}
+        </div>
+    </div>
+</div>
+</body>
+<script>
+	$('#goBack').on('click',function () {
+            _toHistory();
+        })
+</script>
+
+</html>

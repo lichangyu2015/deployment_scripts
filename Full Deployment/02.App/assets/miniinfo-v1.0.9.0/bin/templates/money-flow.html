@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>资金流向</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/volume.css">
+    <link rel="stylesheet" href="../static/script/calendar/LCalendar.css">
+    <link rel="stylesheet" href="../static/script/exchange/LArea.css">
+</head>
+<body onload="renderChart()" >
+<div class="tabs">
+{{if (eq .indexSelected "0")}}
+    <div class="tabD tab-var checked" style="border-right: none">品种热度</div>
+    <div class="tabD tab-var">资金趋势</div>
+{{else if (eq .indexSelected "1")}}
+    <div class="tabD tab-var" style="border-right: none">品种热度</div>
+    <div class="tabD tab-var checked">资金趋势</div>
+{{end}}
+</div>
+
+<div class="tab-line">
+{{if (eq .indexSelected "0")}}
+{{if (eq .tabIndexSelected "0")}}
+    <div class="tabD tab-line-var checked" >品种保证金变动额</div>
+    <div class="tabD tab-line-var">品种保证金变动率</div>
+{{else if (eq .tabIndexSelected "1")}}
+    <div class="tabD tab-line-var">品种保证金变动额</div>
+    <div class="tabD tab-line-var checked">品种保证金变动率</div>
+{{end}}
+{{end}}
+</div>
+{{if (eq .indexSelected "1")}}
+<div class="exchange-time">
+    <div class="exchange">
+        <div class="name">资金流向</div>
+        <div class="detail over" style="width: 90%">
+        {{$exchangeNum := .exchangeSelected}}
+        {{if eq $exchangeNum "5"}}
+            <input id="exchange-select" value="前五名" type="text" readonly="readonly"></input>
+        {{else if eq $exchangeNum "10"}}
+            <input id="exchange-select" value="前十名" type="text" readonly="readonly"></input>
+        {{end}}
+        </div>
+    </div>
+    <div class="exchange">
+        <div class="name">日期</div>
+        <div class="detail over">
+        {{$tradeDateNum := .tradeDateSelected}}
+        {{if eq $tradeDateNum "0"}}
+            <input id="tradeDate-select" value="近半月" type="text" readonly="readonly"></input>
+        {{else if eq $tradeDateNum "1"}}
+            <input id="tradeDate-select" value="近一月" type="text" readonly="readonly"></input>
+        {{else if eq $tradeDateNum "2"}}
+            <input id="tradeDate-select" value="近三月" type="text" readonly="readonly"></input>
+        {{else if eq $tradeDateNum "3"}}
+            <input id="tradeDate-select" value="近半年" type="text" readonly="readonly"></input>
+        {{else if eq $tradeDateNum "4"}}
+            <input id="tradeDate-select" value="近一年" type="text" readonly="readonly"></input>
+        {{else if eq $tradeDateNum "5"}}
+            <input id="tradeDate-select" value="近两年" type="text" readonly="readonly"></input>
+        {{else if eq $tradeDateNum "6"}}
+            <input id="tradeDate-select" value="近三年" type="text" readonly="readonly"></input>
+        {{end}}
+        </div>
+    </div>
+</div>
+{{end}}
+
+<div class="load" style="width:calc(100vw - 24px);" action="../../report/money-flow">
+    <div>
+        <div class="split-line"></div><!--空格线-->
+        <div style="display:block;margin-top: 13px;" >
+            <div style="float:left;">资金单位：亿元</div>
+            <div style="float:right;">
+                <img src="../static/img/refTime.png" style="width: 13%;float:right; padding-top: 4px">
+                <div style="width: 120px;padding-top: 1px;">{{.refTimeStr}}</div>
+
+
+            </div>
+        </div>
+        <div id="dataInvalidShow" style="text-align: center;margin: 140px auto;width: 50%; display: none">
+            <img src="../static/img/fut-exp-empty.png" style="width: 100%" alt="">
+        </div>
+        <div id="dataValidShow" style="display:block;margin-top: 50px;">
+            <!--期货公司饼图-->
+            <div class="chart" id="chartClick">
+
+            {{if (eq .indexSelected "0")}}
+                <div id="member_rank" style="width:calc(100vw - 24px);height: 550px;padding-top: 15px"></div>
+            {{else if (eq .indexSelected "1")}}
+                <div id="member_rank" style="width:calc(100vw - 24px);height: 450px"></div>
+            {{end}}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/echarts.common.min.js"></script>
+<script src="../static/script/calendar/LCalendar.js"></script>
+<script src="../static/script/exchange/LArea.js"></script>
+<script>
+    var isAuth = {{.isAuth}}
+    var ioData = {{.InOut}}//流入流出
+    var index = {{.indexSelected}};
+    var tabIndex = {{.tabIndexSelected}};
+    var ranking ={{.exchangeSelected}};
+    var tradeDate ={{.tradeDateSelected}};
+    var valid ={{.valid}}
+    var list = {{.listData}}
+    var listnum = {{.listNum}}
+    var rankingToIndex = new Map([["5", 0], ["10", 1]])
+    var tradeDateToIndex = new Map([["0", 0], ["1", 1], ["2", 2], ["3", 3], ["4", 4], ["5", 5], ["6", 6]])
+    var varietyName = {{.varietyName}}
+    var retNum = {{.retNum}}
+    var inDays = {{.InDays}}
+    /*根据后台返回的数据判断是否正常显示页面*/
+    if (valid) {
+        document.getElementById("dataInvalidShow").style.display = "none";
+        document.getElementById("dataValidShow").style.display = "block";
+        var specie ={{.specieSelected}};
+        var left ={{.leftScroll}};
+
+        var indexSelected = 0;
+        if (index == "0") {
+            var symbol;
+            var cheng
+            var baoliu
+            if (tabIndex == "0"){
+                symbol = "";
+                cheng = 1;
+                baoliu = 1
+            }else if (tabIndex == "1"){
+                symbol = "%";
+                cheng = 100;
+                baoliu = 2
+            }
+            //var memberRank = echarts.init(document.getElementById("member_rank"));
+            var renderChart = function () {
+                inOut = echarts.init(document.getElementById('member_rank'))
+                var imgLeft = new Image(5, 10)
+                imgLeft.src = '../static/img/left.png'
+                var imgRight = new Image(5, 10)
+                imgRight.src = '../static/img/right.png'
+                var inOutOpt = {
+                    noDataLoadingOption: {
+                        text:"暂无数据",
+                        effect:'bubble',
+                        effectOption:{
+                            effect:{
+                                n:0
+                            }
+                        }
+                    },
+                    tooltip: {
+                        trigger: 'axis',
+                        formatter: function (params, ticket, callback) {
+                            var nemeTemp = ioData['InNames'][params[0].dataIndex]
+                            var html = '<div class="my-chart-tooltip">'
+                            if (params[1].name !== "") {
+                                html += '<div class="label"><span style="background: ' + params[1].color + '"></span>' +
+                                        '<label style="color: white" onclick="_toApp(\''+params[1].name+'\')">'+params[1].name +'</label>'+ ' : ' + (params[1].value*cheng).toFixed(baoliu) +symbol+ '</div>'
+                            }
+                            if (ioData['InNames'][params[0].dataIndex] !== "") {
+                                html += '<div  class="label" style="margin-left: 20px"><span style="background: ' + params[0].color + '"></span>' + '<label style="color: white" onclick="_toApp(\''+nemeTemp+'\')">'+nemeTemp +'</label>' + ' : ' + (params[0].value*cheng).toFixed(baoliu) + symbol+'</div>'
+                            }
+                            html += '</div>'
+                            return html
+                        },
+                        confine: true,
+                        enterable:true
+                    },
+                    grid: {
+                        left: '0%',
+                        right: '0%',
+                        top: '2',
+                        height: 510,
+                        containLabel: true
+                    },
+                    legend: {
+                        show: false,
+                        data: ['流入', '流出']
+                    },
+                    xAxis: {
+                        type: 'value',
+                        show: true,
+                        offset:2,
+                        minInterval:0,
+                        axisTick: {
+                            show: false,
+                            inside: false
+                        },
+                        position: 'top',
+                        axisLabel: {
+                            formatter: function (value, index) {
+                                return Math.abs(value)*cheng+symbol//.toFixed(1)
+                            }
+                        }
+                    },
+                    yAxis: [
+                        {
+                            type: 'category',
+                            axisTick: {
+                                show: false
+                            },
+                            data: ioData['OutNames'],
+                            axisPointer: {
+                                type: 'line',
+                                /*z: 0,*/
+                                lineStyle: {
+                                    color: '#333',
+                                },
+                                label: {
+                                    show: true,
+                                    backgroundColor: {
+                                        image: imgLeft
+                                    },
+                                    padding: [4, 3, 4, 3],
+                                    margin: 0,
+                                    formatter: function (params) {
+                                        return ' '
+                                    },
+                                }
+                            },
+                            //slient:true,
+                            //triggerEvent:true,
+                            axisLabel: {
+                                interval: 0,
+                                formatter:function(params){
+                                    var newParamsName = "";
+                                    var paramsNameNumber = params.length;
+                                    var provideNumber = 3;
+                                    if (params.length > 6){
+                                        if(params == "10年期国债期货"){
+                                            newParamsName = "10年国债"
+                                        }else if(params == "5年期国债期货"){
+                                            newParamsName = "5年国债"
+                                        }else if (params == "2年期国债期货"){
+                                            newParamsName = "2年国债"
+                                        }else{
+                                            newParamsName = params.substring(0,6);
+                                        }
+                                    }else{
+                                        newParamsName = params;
+                                    }
+                                    return newParamsName
+                                }
+                            }
+                        },
+                        {
+                            type: 'category',
+                            axisTick: {
+                                show: false
+                            },
+                            data: ioData['InNames'],
+                            axisPointer: {
+                                type: 'line',
+                                lineStyle: {
+                                    color: '#333',
+                                },
+                                label: {
+                                    show: true,
+                                    backgroundColor: {
+                                        image: imgRight
+                                    },
+                                    padding: [4, 3, 4, 3],
+                                    margin: 0,
+                                    formatter: function (params) {
+                                        return ' '
+                                    },
+                                }
+                            },
+                            axisLabel: {
+                                interval: 0,
+                                formatter:function(params){
+                                    var newParamsName = "";
+                                    var paramsNameNumber = params.length;
+                                    var provideNumber = 3;
+                                    if (params.length > 6){
+                                        if(params == "10年期国债期货"){
+                                            newParamsName = "10年国债"
+                                        }else if(params == "5年期国债期货"){
+                                            newParamsName = "5年国债"
+                                        }else if (params == "2年期国债期货"){
+                                            newParamsName = "2年国债"
+                                        }else{
+                                            newParamsName = params.substring(0,6);
+                                        }
+                                    }else{
+                                        newParamsName = params;
+                                    }
+                                    return newParamsName
+                                }
+                            }
+                        }
+                    ],
+                    series: [
+                        {
+                            name: '流入',
+                            type: 'bar',
+                            stack: '总量',
+                            /*barWidth: 10,
+                    barGap: '15',*/
+                            itemStyle: {
+                                color: '#ee3333'
+                            },
+                            //barCategoryGap: 8,
+                            data: ioData['InDatas']
+                        },
+                        {
+                            name: '流出',
+                            type: 'bar',
+                            stack: '总量',
+                            /*barWidth: 10,
+                    barGap: '15',*/
+                            itemStyle: {
+                                color: '#119d1a'
+                            },
+                            //barCategoryGap: 8,
+                            data: ioData['OutDatas']
+                        }
+                    ]
+                }
+                inOut.setOption(inOutOpt)
+                // inOut.on('click',function (para) {
+                //     //console.log(para)
+                //
+                // })
+                setInterval(timer, 180000);
+
+            }
+        } else if (index == "1") {
+            var renderChart = function () {
+                var num = inDays.length-2;
+                inOut = echarts.init(document.getElementById('member_rank'))
+                var inOutOpt = {
+                    tooltip: {
+                        trigger: 'axis',
+                        position: function (point,params, dom, rect,size) {
+                            var x = point[0];
+                            var y = point[1];
+                            var viewWidth = size.viewSize[0];
+                            var viewHeight = size.viewSize[1];
+                            var boxWidth = size.contentSize[0];
+                            var boxHeight = size.contentSize[1];
+                            var posX = 0;
+                            var posY = 0;
+
+                            if(x<boxWidth){
+                                posX = 5;
+                            }else{
+                                posX = x-boxWidth;
+                            }
+
+                            if(y<boxHeight){
+                                posY = 5;
+                            }else{
+                                posY=y-boxHeight;
+                            }
+                            return [posX,posY];
+                        },
+
+                    },
+                    color: ['#be002f', '#4d7bef', '#7dbe21', '#8d0be8', '#1b0be8', '#4e342e', '#799aab', '#ff0196', '#003472', '#c89b40', '#f48236', '#cc14d7', '#23b17a', '#25b4ef', '#9a9c04', '#1785a9', '#ff3201', '#a1afc9', '#bcaaa4', '#ef7a82'],
+                    xAxis: {
+                        type: 'category',
+                        data:
+                        $.map(inDays,function(item,index) {
+                            var day;
+                                var dateNum = parseInt(tradeDate)
+                                if (dateNum>4){//大于一年
+                                    day =item.substring(0,4)+'/'+item.substring(4,6)
+                                }else{
+                                    day =item.substring(4,6)+'/'+item.substring(6,8)
+                                }
+                        return day;
+                    }),
+                        axisLabel: {
+                            show: true,
+                            interval: num,
+                            showMinLabel: true,
+                            showMaxLablel: true
+                        }
+                    },
+                    yAxis: {
+                        type: 'value',
+                    },
+                    grid: {
+                        left: '30px',
+                        right:'30px',
+                        bottom: '45%',
+                        top: '2%',
+                    },
+                    legend: {
+                        width: '100%', /*如何保证图例是居中的*/
+                        left: '-5px',
+                        right:'0px',
+                        bottom: '5%',
+                        itemWidth: 12,
+                        itemHeight: 12,
+                        itemGap: 15,
+                        orient: 'horizontal',
+                        align: 'left',
+                        data://varietyName,
+                        $.map(varietyName,function(item,index) {
+                        return {name:item, icon:'circle'};
+                         }),
+                        formatter: function (varietyName) {
+                            var nn = echarts.format.truncateText(varietyName, 50, '12px', '...')
+                            return '{a|' + nn + '}';
+                        },
+                        textStyle: {
+                            rich: {
+                                a: {
+                                    width: 40,
+                                    fontSize:13,
+                                }
+                            }
+                        }
+                    },
+                    series: []
+                }
+
+                for (var i = 0; i < ranking; i++) {
+                    for (var j=0;j<inDays.length;j++){
+                        inOutOpt.series[i] = {
+                            name: ioData[i].InNames,
+                            type: 'line',
+                            barCategoryGap: 10,
+                            symbol: 'none',
+                            smooth:true,
+                            data: ioData[i].InDatas
+                        }
+                    }
+                }
+                for (var i = ranking; i < ioData.length; i++) {
+                    inOutOpt.series[i] = {
+                        name: ioData[i].OutNames,
+                        type: 'line',
+                        barCategoryGap: 10,
+                        symbol: 'none',
+                        smooth:true,
+                        data: ioData[i].OutDatas
+                    }
+                }
+
+                inOut.setOption(inOutOpt)
+                setInterval(timer, 180000);
+            };
+            /*显示控件*/
+            var rankingList = [
+                [
+                    {
+                        "text": " 前五名", /*选择列表中显示的内容*/
+                        "value": "前五名"/*交易所显示框中显示的内容*/
+                    },
+                    {
+                        "text": " 前十名",
+                        "value": "前十名"
+                    }
+                ],
+            ];
+
+            var rankingSelector = new LArea();
+            rankingSelector.init({
+                'trigger': "#exchange-select",
+                'valueTo': "#exchange-select",
+                'type': 2,
+                'keys': {
+                    id: 'value',
+                    name: 'text'
+                },
+                'data': rankingList
+            });
+            rankingSelector.value = [rankingToIndex.get(ranking)];
+
+            /*选择交易所刷新页面*/
+            $("#exchange-select").on('click', function (e) {
+                $(".larea_finish").on('touchend', function (e) {
+                    var node = rankingSelector.valueTo.value;
+                    switch (node) {
+                        case "前五名": {
+                            ranking = 5;
+                            break;
+                        }
+                        case "前十名": {
+                            ranking = 10;
+                            break;
+                        }
+                    }
+                    window.location.href = '/report/money-flow' + '?index=' + index + '&' + 'ranking=' + ranking + '&' + 'tradeDate=' + 1;
+                })
+            })
+
+            var tradeDateList = [
+                [
+                    {
+                        "text": "近半月", /*选择列表中显示的内容*/
+                        "value": "近半月"/*交易所显示框中显示的内容*/
+                    },
+                    {
+                        "text": "近一月",
+                        "value": "近一月"
+                    },
+                    {
+                        "text": "近三月",
+                        "value": "近三月"
+                    },
+                    {
+                        "text": "近半年",
+                        "value": "近半年"
+                    },
+                    {
+                        "text": "近一年",
+                        "value": "近一年"
+                    },
+                    {
+                        "text": "近两年",
+                        "value": "近两年"
+                    },
+                    {
+                        "text": "近三年",
+                        "value": "近三年"
+                    }
+                ],
+            ];
+
+            var tradeDateSelector = new LArea();
+            tradeDateSelector.init({
+                'trigger': "#tradeDate-select",
+                'valueTo': "#tradeDate-select",
+                'type': 2,
+                'keys': {
+                    id: 'value',
+                    name: 'text'
+                },
+                'data': tradeDateList
+            });
+            tradeDateSelector.value = [tradeDateToIndex.get(tradeDate)];
+
+            /*选择交易所刷新页面*/
+            $("#tradeDate-select").on('click', function (e) {
+                $(".larea_finish").on('touchend', function (e) {
+                    var node = tradeDateSelector.valueTo.value;
+                    switch (node) {
+                        case "近半月": {
+                            tradeDate = 0;
+                            break;
+                        }
+                        case "近一月": {
+                            tradeDate = 1;
+                            break;
+                        }
+                        case "近三月": {
+                            tradeDate = 2;
+                            break;
+                        }
+                        case "近半年": {
+                            tradeDate = 3;
+                            break;
+                        }
+                        case "近一年": {
+                            tradeDate = 4;
+                            break;
+                        }
+                        case "近两年": {
+                            tradeDate = 5;
+                            break;
+                        }
+                        case "近三年": {
+                            tradeDate = 6;
+                            break;
+                        }
+                    }
+                    window.location.href = '/report/money-flow' + '?index=' + index + '&' + 'ranking=' + ranking + '&' + 'tradeDate=' + tradeDate;
+                })
+            })
+        }
+    } else {
+        document.getElementById("dataInvalidShow").style.display = "block";
+        document.getElementById("dataValidShow").style.display = "none";
+        var renderChart = function () {
+        };
+    }
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+
+    function timer() {
+        if (index == "0") {
+            window.location.href = '/report/money-flow' + '?index=' + index + '&tabIndex=' + tabIndex;
+        } else if (index == "1") {
+            window.location.href = '/report/money-flow' + '?index=' + index + '&' + 'ranking=' + ranking + '&tradeDate=' + tradeDate;
+        }
+    }
+
+    /*点击选择，变色和刷新页面*/
+    $('.tab-var').on('click', function (e) {
+        index = $(this).index();
+        if (index == "0") {
+            window.location.href = '/report/money-flow' + '?index=' + index + '&tabIndex=' + 0;
+        } else if (index == "1") {
+            window.location.href = '/report/money-flow' + '?index=' + index + '&' + 'ranking=' + 5 + '&tradeDate=' + 1;
+        }
+
+    })
+
+    /*点击选择，变色和刷新页面*/
+    $('.tab-line-var').on('click', function (e) {
+        tabIndex = $(this).index();
+        window.location.href = '/report/money-flow' + '?index=' + 0 + '&tabIndex=' + tabIndex;
+    })
+
+    //判断是否为ios端访问
+    function _IsIOS() {
+        if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    //判断是否为android端访问
+    function _IsAndroid() {
+        if (/(Android|Adr)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function _toApp(code) {
+        var names = ioData.AllName
+        var speId = ioData.AllEng
+        var excId = ioData.AllExchange
+        var id;
+        var exc
+        for (var i=0;i<names.length;i++){
+            if(names[i] == code){
+                if (excId[i] == "3" || excId[i] == "4"){
+                    id = speId[i].toLocaleUpperCase()
+                }else{
+                    id = speId[i]
+                }
+                exc = excId[i]
+            }
+        }
+
+        if (_IsIOS()) {
+            specialsLinkedTo(id, exc);
+        } else if (_IsAndroid()) {
+            window.smartinfo.specialsLinkedTo(id, exc);
+        }
+    }
+
+</script>
+
+<style>
+
+    .grid-info {
+        display: none;
+        margin: 14px -12px;
+        position: relative;
+    }
+
+    .chart .grid-title {
+        font-size: 12px;
+        margin-top: 14px;
+    }
+
+    .chart .grid-focus-title {
+        font-size: 15px;
+        color: #ee3333;
+        margin-top: 6px;
+    }
+
+    .tab-page-show {
+        display: block;
+    }
+
+    .grid-info-show {
+        display: block;
+    }
+
+    .tabs .tabD {
+        color: #1279a0;
+        display: inline-block;
+        width: calc(100% / 2);
+        text-align: center;
+        border: 1px solid #1279a0;
+        height: 40px;
+        line-height: 40px;
+        box-sizing: border-box;
+        font-size: 17px;
+    }
+
+    .exchange-time .exchange, .exchange-time .time {
+        display: inline-block;
+        width: 49%;
+        position: relative;
+    }
+
+    .time .detail {
+        margin-left: 0px;
+    }
+
+    .exchange-time .name {
+        font-size: 13px;
+        color: #666666;
+        position: absolute;
+        top: 0;
+        margin-left: 0px;
+    }
+
+    .exchange .detail {
+        margin-left: 45%;
+    }
+
+    .exchange-time .detail div, .exchange-time .detail input {
+        color: #666666;
+        border: 0;
+        background-color: #f7f7ff;
+        font-size: 17px;
+        line-height: 21px;
+        background-image: url("../static/img/date-select.png");
+        background-repeat: no-repeat;
+        background-position: center right;
+        background-size: 8px 5px;
+        display: inline-block;
+        padding-right: 10px;
+    }
+
+    .tab-line .tabD {
+        color: #23abdf;
+        display: inline-block;
+        width: calc(98% / 2);
+        text-align: center;
+        height: 40px;
+        line-height: 40px;
+        box-sizing: border-box;
+        font-size: 17px;
+        margin-top: 10px;
+    }
+
+    .tab-line .checked {
+        border-bottom: solid #23abdf 4px;
+    }
+
+    .my-chart-tooltip {
+        color: #FFFFFF;
+        font-size: 14px;
+        height: 26px;
+        line-height: 26px;
+    }
+
+    .my-chart-tooltip .label {
+        display: inline-block;
+        color: #FFFFFF;
+        font-size: 14px;
+        vertical-align: super;
+    }
+
+    .my-chart-tooltip .label:first-of-type {
+        margin-right: 10px;
+    }
+
+    .my-chart-tooltip span {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 6px;
+        margin-right: 6px;
+        box-sizing: border-box;
+        border: 1px solid #FFFFFF;
+        vertical-align: middle;
+    }
+
+</style>
+</body>
+</html>

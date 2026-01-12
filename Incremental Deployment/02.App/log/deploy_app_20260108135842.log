@@ -1,0 +1,38 @@
+[0;34m[INFO][0m 加载配置文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/incremental_hosts.ini
+[0;32m[SUCCESS][0m 配置文件加载成功
+[0;34m[INFO][0m 源文件路径: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/assets
+[0;34m[INFO][0m 日志文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/log/deploy_app_20260108135842.log
+[0;34m[INFO][0m 备份目录: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/back_up/back_up_20260108_1358
+[0;34m[INFO][0m 查找组件目录...
+[0;34m[INFO][0m 源文件目录: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/assets
+[0;34m[INFO][0m 启用的组件: message_distribution, control_script, simulateTrade
+[0;32m[SUCCESS][0m 找到组件 message_distribution: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/assets/message_distribution
+[0;32m[SUCCESS][0m 找到组件 control_script: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/assets/control_script
+[0;32m[SUCCESS][0m 找到组件 simulateTrade: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/assets/simulateTrade
+[0;34m[INFO][0m 开始部署组件(增量)...
+
+[0;34m[INFO][0m ==== 开始处理组件: message_distribution ====
+[0;34m[INFO][0m 备份组件 message_distribution 从 /home/dfitc/xone-mtp/server_mini/message_distribution 到 /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/back_up/back_up_20260108_1358/message_distribution (源文件:86 目录:13)
+[0;32m[SUCCESS][0m 备份完成: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/back_up/back_up_20260108_1358/message_distribution
+[0;34m[INFO][0m 清空安装目录: /home/dfitc/xone-mtp/server_mini/message_distribution
+[0;34m[INFO][0m 复制组件文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/assets/message_distribution -> /home/dfitc/xone-mtp/server_mini/message_distribution
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/message_distribution
+[0;34m[INFO][0m message_distribution 增量后处理：无需额外操作
+[0;34m[INFO][0m ==== 开始处理组件: control_script ====
+[0;34m[INFO][0m 备份组件 control_script 从 /home/dfitc/xone-mtp/server_mini/control_script 到 /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/back_up/back_up_20260108_1358/control_script (源文件:12 目录:1)
+[0;32m[SUCCESS][0m 备份完成: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/back_up/back_up_20260108_1358/control_script
+[0;34m[INFO][0m 清空安装目录: /home/dfitc/xone-mtp/server_mini/control_script
+[0;34m[INFO][0m 复制组件文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/assets/control_script -> /home/dfitc/xone-mtp/server_mini/control_script
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/control_script
+[0;34m[INFO][0m control_script 增量后处理: /home/dfitc/xone-mtp/server_mini/control_script
+[0;34m[INFO][0m 检测到 control_script 目录嵌套，开始扁平化处理
+[0;34m[INFO][0m 已完成 control_script 目录扁平化
+[0;34m[INFO][0m control_script 增量处理完成
+[0;34m[INFO][0m ==== 开始处理组件: simulateTrade ====
+[0;34m[INFO][0m 备份组件 simulateTrade 从 /home/dfitc/xone-mtp/server_mini/minitrade/simulateTrade 到 /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/back_up/back_up_20260108_1358/simulateTrade (源文件:56 目录:1)
+[0;32m[SUCCESS][0m 备份完成: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/back_up/back_up_20260108_1358/simulateTrade
+[0;34m[INFO][0m 清空安装目录: /home/dfitc/xone-mtp/server_mini/minitrade/simulateTrade
+[0;34m[INFO][0m 复制组件文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Incremental Deployment/02.App/assets/simulateTrade -> /home/dfitc/xone-mtp/server_mini/minitrade/simulateTrade
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/minitrade/simulateTrade
+[0;34m[INFO][0m simulateTrade 增量后处理：无需额外操作
+[0;32m[SUCCESS][0m 增量部署完成

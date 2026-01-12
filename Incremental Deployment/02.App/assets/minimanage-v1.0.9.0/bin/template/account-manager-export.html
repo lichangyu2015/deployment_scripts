@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        .head-content {
+            display: flex;
+            align-items: center;
+            align-content: center;
+            justify-content: space-around;
+            width: 100%;
+            padding: 10px;
+            height: 200px;
+        }
+        .table {
+            display: flex;
+            width: 100%;
+            margin-top: 10px;
+            justify-content: center;
+        }
+        .table-content {
+            width: 70%;
+            border: 1px solid #e1dede;
+        }
+        .table-head {
+            background: #e1dede;
+            height: 30px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .tr {
+            height: 40px;
+        }
+    </style>
+    <title></title>
+</head>
+<body>
+<div>
+    <div class="table">
+        <table class="table-content">
+            <tr class="tr">
+                <td style="width: 20%; text-align: right">客户经理:</td>
+                <td style="width: 20%; text-align: left">{{.AccountName}}</td>
+                <td style="width: 60%; text-align: center">客户经理二维码</td>
+            </tr>
+            <tr class="tr">
+                <td style="width: 20%; text-align: right">客户经理编码:</td>
+                <td style="width: 20%; text-align: left">{{.AccountCode}}</td>
+                <td rowspan="3" style="text-align: center">
+                    {{if (ne .ImageBase64 "")}}
+                        <img src="data:image/png;base64,{{.ImageBase64}}" alt="blank" width="115" height="115"/>
+                    {{else}}
+                        未生成
+                    {{end}}
+                </td>
+            </tr>
+            <tr class="tr">
+                <td style="width: 20%; text-align: right">联系方式:</td>
+                <td style="width: 20%; text-align: left">{{.Tel}}</td>
+            </tr>
+            <tr class="tr">
+                <td style="width: 20%; text-align: right">营业部:</td>
+                <td style="width: 20%; text-align: left">{{.DepartmentName}}</td>
+            </tr>
+        </table>
+    </div>
+    <div class="table">
+        <table class="table-content">
+            <thead>
+                <tr class="table-head">
+                    <td style="width: 50%">投资者手机号码</td>
+                    <td>绑定时间</td>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .Investors}}
+                    <tr style="font-weight: lighter; font-size: 14px">
+                        <td>{{.MobilePhone}}</td>
+                        <td>{{.BindTs.Format "2006-01-02 15:04:05"}}</td>
+                    </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+开发中可以使用标准的jquery和bootstrap库，发版后要使用min版本。

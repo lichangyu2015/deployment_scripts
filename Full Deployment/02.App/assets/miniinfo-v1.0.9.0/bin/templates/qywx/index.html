@@ -1,0 +1,224 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>获取客户信息验证</title>
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
+    <script src="https://open.work.weixin.qq.com/wwopen/js/jwxwork-1.0.0.js"></script>
+    <script src="jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+<div class="container">
+    <h2 class="title">客户基本信息</h2>
+    <table>
+        <tr>
+            <th>姓名</th>
+            <td id="clientname"></td>
+            <th>性别</th>
+            <td id="gender"></td>
+        </tr>
+        <tr :class="{ highlight: highlightRow === 1 }">
+            <th>资金账户</th>
+            <td id="accountNo"></td>
+            <th>账户状态</th>
+            <td id="status"></td>
+        </tr>
+        <tr>
+            <th>开户日期</th>
+            <td id="inputOpDate"></td>
+            <th>开户营业部</th>
+            <td id="orgCodeName"></td>
+        </tr>
+        <tr>
+            <th>预留手机</th>
+            <td id="mobilePhoneNumber"></td>
+            <th>适当性评级</th>
+            <td id="riskBearingCapacity"></td>
+        </tr>
+        <tr>
+            <th>开户银行</th>
+            <td colspan="3" id="openBank"></td>
+        </tr>
+        <tr>
+            <th>交易编码</th>
+            <td colspan="3" id="exPermission"></td>
+        </tr>
+        <tr>
+            <th>期权权限</th>
+            <td colspan="3" id="optPermission"></td>
+        </tr>
+<!--        <tr>-->
+<!--            <th>特殊品种权限</th>-->
+<!--            <td colspan="3" id="varietyPermission"></td>-->
+<!--        </tr>-->
+    </table>
+</div>
+
+
+<script>
+	var genderDict = {
+		1: '男',
+		2: '女'
+	};
+    $.ajax({
+        url: "https://xxx.com/enterprisewc/get-wc-encrypt-msg",
+        dataType: 'json',
+        headers: {
+            'Key': '25a9e247360249649bf34c1af080f1a6',
+            'Secret': 'oYDv+edG7csPO4DoqfsqzhSFRaLwfWTJJPaZ+3ymSuQ='
+        },
+        data: {
+            url: location.href
+        }, success: function (data) {
+            $('#result').text(data)
+            console.log(data)
+            let obj = data.Object
+			//const wx = window.JWeixin
+            wx.config({
+                beta: true,// 必须这么写，否则wx.invoke调用形式的jsapi会有问题
+                debug: false, // 开启调试模式,调用的所有api的返回值会在客户端alert出来，若要查看传入的参数，可以在pc端打开，参数信息会通过log打出，仅在pc端时才会打印。
+                appId: obj.corpid, // 必填，企业微信的corpID，必须是本企业的corpID，不允许跨企业使用
+                timestamp: obj.enterprise_timestamp, // 必填，生成签名的时间戳
+                nonceStr: obj.enterprise_noncestr, // 必填，生成签名的随机串
+                signature: obj.enterprise_signature,// 必填，签名，见 附录-JS-SDK使用权限签名算法
+                jsApiList: ['getCurExternalContact'] // 必填，需要使用的JS接口列表，凡是要调用的接口都需要传进来
+            });
+
+            wx.ready(function () {
+                wx.agentConfig({
+                    corpid: obj.corpid, // 必填，企业微信的corpid，必须与当前登录的企业一致
+                    agentid: obj.agentid, // 必填，企业微信的应用id （e.g. 1000247）
+                    timestamp: obj.app_timestamp, // 必填，生成签名的时间戳
+                    nonceStr: obj.app_noncestr, // 必填，生成签名的随机串
+                    signature: obj.app_signature,// 必填，签名，见附录-JS-SDK使用权限签名算法
+                    jsApiList: ['getCurExternalContact'], //必填，传入需要使用的接口名称
+                    success: function (res) {
+                        wx.invoke('getCurExternalContact', {}, function (res) {
+                            if (res.err_msg == "getCurExternalContact:ok") {
+                                let userId = res.userId; //返回当前外部联系人userId
+                                // alert('getCurExternalContact success：' + userId)
+                                console.log('getCurExternalContact success：' + userId)
+                                getUserInfoByExId(userId)
+                            } else {
+                                //alert('getCurExternalContact fail：' + JSON.stringify(res))
+                            }
+                        });
+                    },
+                    fail: function (res) {
+                        if (res.errMsg.indexOf('function not exist') > -1) {
+                            alert('版本过低请升级')
+                        }
+                        //alert('agentConfig fail：' + JSON.stringify(res))
+                        // getUnionInfo('wmztNzBwAAUhOVIF8dLbV9Pu12mins1w')
+                    }
+                });
+                // config信息验证后会执行ready方法，所有接口调用都必须在config接口获得结果之后，config是一个客户端的异步操作，所以如果需要在页面加载时就调用相关接口，则须把相关接口放在ready函数中调用来确保正确执行。对于用户触发时才调用的接口，则可以直接调用，不需要放在ready函数中。
+            });
+
+            wx.error(function (res) {
+                // config信息验证失败会执行error函数，如签名过期导致验证失败，具体错误信息可以打开config的debug模式查看，也可以在返回的res参数中查看，对于SPA可以在这里更新签名。
+                //alert('config fail：' + JSON.stringify(res))
+            });
+        }
+    });
+    function getUserInfoByExId(userid){
+        $.ajax({
+            url: "https://xxx.com/enterprisewc/get-clientinfo-by-euid",
+            // url: "https://fipdev.dfitc.com.cn:18888/enterprisewc/get-clientinfo-by-euid",
+            dataType: 'json',
+            headers: {
+                'Key': '25a9e247360249649bf34c1af080f1a6',
+                'Secret': 'oYDv+edG7csPO4DoqfsqzhSFRaLwfWTJJPaZ+3ymSuQ='
+            },
+            data: {
+                extUserId: userid
+            }, success: function (res) {
+                if (res.Code != "200"){
+                    alert(res.Message)
+                }else {
+                    console.log("getUserInfoByExId获取unionid："+JSON.stringify(res))
+                    $.each(res.Object.body, function(key, value) {
+                        if(key == "gender"){
+                            $("#" + key).text(genderDict[value]);
+                        } else {
+                            $("#" + key).text(value);
+                        }
+                    });
+                }
+
+            }, fail:function (res){
+                //alert('getUnionInfo fail：' + JSON.stringify(res))
+
+            }
+        })
+    }
+    // getUserInfo('oIjl_wovMsA4iIlkeOZzkm8bQQGc')
+    function getUserInfo(unionid){
+        $.ajax({
+            // url: "https://fipdev.dfitc.com.cn:18888/xone/query-user-info",
+            url: "https://xxx.com/xone/query-user-info",
+            dataType: 'json',
+            headers:{
+                unionId: unionid,
+                'Key': '25a9e247360249649bf34c1af080f1a6',
+                'Secret': 'oYDv+edG7csPO4DoqfsqzhSFRaLwfWTJJPaZ+3ymSuQ='
+            },
+            data: {
+                unionId: unionid
+            }, success: function (res) {
+                $.each(res.Object, function(key, value) {
+				    if(key == "gender"){
+					 $("#" + key).text(genderDict[value]);
+					} else {
+					 $("#" + key).text(value);
+					}
+
+                });
+            }, fail:function (res){
+                //alert('getUserInfo fail：' + JSON.stringify(res))
+            }
+        })
+    }
+
+
+
+</script>
+<style scoped>
+    .container {
+        max-width: 600px;
+        margin: auto;
+        overflow-x: auto; /* For horizontal scrolling */
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #CAE1FF;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    .title {
+        float: left;
+        font-size: 18px;
+    }
+</style>
+
+</body>
+
+</html>

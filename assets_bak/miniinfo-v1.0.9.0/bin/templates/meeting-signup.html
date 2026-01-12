@@ -1,0 +1,549 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content = "width=device-width, target-densitydpi=high-dpi, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta content="telephone=no" name="format-detection" />
+    <meta name="keywords" content="seokeywords"/>
+    <meta name="description" content="seodescription"/>
+    <title id="titleTxt">自办会通知</title>
+    <style>
+        body {
+            padding: 0px 12px 0 12px;
+        }
+        .circle{
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            -moz-border-radius: 50%;
+            -webkit-border-radius: 50%;
+            border: 1px #0575f2 solid ;
+        }
+        .circle-del{
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            -moz-border-radius: 50%;
+            -webkit-border-radius: 50%;
+            border: 1px red solid ;
+        }
+        .split-line {
+            height: 8px;
+            background-color: #f0f0f8;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+            margin: 14px -20px 0px -20px;
+        }
+        .split-line-label {
+            position: absolute;
+            z-index: 99;
+            border: none;
+            width: 80%;
+            height: 1px;
+            /*background-color: #f0f0f8;*/
+            border-top: 1px solid #dddddd;
+            margin: 35px 24px 0px 0px;
+
+
+        }
+        .signup-div {
+            font-size:12px;
+            border:1px #c5cfee solid;
+            width: 99%;
+            height: 155px;
+            background-color: #f0f0f8;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            border-radius: 5px;
+        }
+        .signup-div-row {
+            width: 100%;
+            height: 28px;
+            float: left;
+            line-height: 16px;
+            margin-left: 5px;
+            margin-bottom: 10px;
+        }
+        .signup-div-row-add {
+            width: 100%;
+            height: 28px;
+            padding-bottom: 0px;
+            float: left;
+            line-height: 16px;
+            margin-bottom: 10px;
+
+        }
+        .signup-div-row-label {
+            width: 80px;
+            float: left;
+            font-size: 16px;
+            padding-top: 7px;
+        }
+        .signup-div-row-input-default {
+            border: none;
+            color: #3e6ac5;
+            font-size: 16px;
+            line-height: 16px;
+        }
+        .signup-div-row-input {
+            border: none;
+            color: #3e6ac5;
+            background-color: #f0f0f8;
+            font-size: 16px;
+            padding-top: 7px;
+            line-height: 16px;
+        }
+        .addDivStyle {
+            padding-bottom: 10px;
+        }
+        .spanStyle {
+            font-size: 17px;
+        }
+        .columnStyle{
+            float: left;
+            border-left: #0575f2 5px solid;
+            height: 15px;
+            padding-left: 10px;
+            margin-top: 4px;
+        }
+        .divInputStyle{
+            float: left;
+            padding-left: 0px;
+            padding-top: 0px;
+        }
+        input {
+            outline: none;
+        }
+        .mark {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            top:0;
+            right:0;
+            bottom:0;
+            left:0;
+            margin:auto;
+            height:16%;
+            line-height:50px;
+            width: 88%;
+            text-align: center;
+            font-size: 16px;
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            box-shadow: 1px 1px 1px 1px ;
+            -moz-box-shadow: 1px 1px 1px 1px ;
+            -webkit-box-shadow:1px 1px 1px 1px ;
+        }
+        .mes {
+            height:55%;
+            line-height:50px;
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            border-bottom: 1px solid #dddddd;
+
+
+        }
+        .mongolian {
+            display: none;
+            position: fixed;
+            z-index: 99;
+            top:0;
+            right:0;
+            bottom:0;
+            left:0;
+            margin:auto;
+            height:100%;
+            width: 100%;
+            opacity: 0.5;
+            background-color: black;
+
+        }
+    </style>
+</head>
+<body>
+
+<div style="width: 100%;margin-top: 10px;font-size: 16px;">
+{{if eq .selfNotice.NoticeName ""}}
+    无
+{{else}}
+        {{.selfNotice.NoticeName}}
+    {{end}}
+</div>
+
+<div style="width: 100%;height: 20px;margin-top: 10px;margin-bottom: 10px;">
+    <div style="float: left;color: #aaaaaa ;font-size: 12px">
+    {{.selfNotice.ReleaseTime.Format "01-02 15:04"}}
+    </div>
+</div>
+
+<div style="float: right;margin-top: -50px;">
+    <button style="font-size: 13px;color: white;background-color: #ee3333;width: 60px;height: 30px;border: none;-webkit-border-radius: 5px;-moz-border-radius: 5px;border-radius: 5px;" >
+        <a href="#signUpDiv" style="color: white;text-decoration: none;">报名</a>
+    </button>
+</div>
+<div class="split-line"></div>
+
+<div style="margin-top: 10px;padding-bottom: 10px;">
+    <div >
+        <div class="columnStyle"></div>
+        <span class="spanStyle">内容</span>
+    </div>
+    <div style="font-size: 16px;margin-top: 20px;">
+    {{if eq .selfNotice.NoticeInfo ""}}
+        无
+    {{else}}
+            {{.selfNotice.NoticeInfo}}
+        {{end}}
+
+    </div>
+</div>
+
+<div class="split-line"></div>
+
+<div style="margin-top: 10px;padding-bottom: 10px;">
+    <div >
+        <div class="columnStyle"></div>
+        <span class="spanStyle">附件</span>
+    </div>
+    <div style="font-size: 16px;margin-top: 20px;">
+    {{$enclosure := .enclosure}}
+    {{if eq (len $enclosure) 0}}
+        无
+    {{else}}
+    {{range $k,$v := .enclosure}}
+        <div style="margin-bottom: 5px;color: #0575f2"><a href="{{$v.Path}}" target="{{$v.Name}}">{{$v.Name}}</a></div>
+    {{end}}
+    {{end}}
+    </div>
+</div>
+
+<div class="split-line"></div>
+
+<div id="signUpDiv" style="margin-top: 10px;padding-bottom: 25px;">
+    <div >
+        <div class="columnStyle"></div>
+        <span class="spanStyle">报名表</span>
+    </div>
+
+    <div style="display: table;line-height: 16px;margin-top: 20px;padding-left: 10px">
+        <div style="width: 80px;display: table-cell;line-height: 16px;vertical-align: middle;"><span style="color: red">*</span><span>公司名称:</span></div>
+        <div style="max-width: 180px;display: table-cell;line-height: 16px;vertical-align: middle;"><input id="company" class="signup-div-row-input-default" placeholder="输入公司名称"/></div>
+    </div>
+
+</div>
+
+<div id="addDiv" style="margin-top: -20px;">
+{{if eq .selfSignUpNum 0}}
+    <div id="div0" class="signup-div" style="margin-bottom: 10px;">
+        <div class="signup-div-row">
+            <div class="signup-div-row-label"><span style="color: red">*</span><span>姓名:</span></div>
+            <div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id="name0" class="signup-div-row-input" placeholder="输入您的姓名" style="max-width: 177px;"/></div>
+            <div class="split-line-label"></div>
+        </div>
+
+
+        <div class="signup-div-row">
+            <div class="signup-div-row-label"><span style="color: red">*</span><span>职务:</span></div>
+            <div class="divInputStyle"  style="max-width: 180px;padding-top:-5px;overflow: hidden;"><input id="job0" class="signup-div-row-input" placeholder="输入您的职位" style="max-width: 177px;"/></div>
+            <div class="split-line-label"></div>
+        </div>
+
+
+        <div class="signup-div-row">
+            <div class="signup-div-row-label"><span style="color: red">*</span><span>手机号码:</span></div>
+            <div class="divInputStyle"  style="max-width: 180px;padding-top:-5px;overflow: hidden;"><input id="phone0" class="signup-div-row-input" placeholder="输入您的手机号码" onkeyup="value=value.replace(/[^0-9]/g,'')" style="max-width: 177px;"/></div>
+            <div class="split-line-label"></div>
+        </div>
+
+
+        <div class="signup-div-row">
+            <div class="signup-div-row-label"><span>备注:</span></div>
+            <div class="divInputStyle"  style="max-width: 180px;padding-top:-5px;overflow: hidden;"><input id="remark0" class="signup-div-row-input" placeholder="输入您的其他要求" /></div>
+            <div class="split-line-label"></div>
+        </div>
+
+    </div>
+{{else}}
+{{range $k,$v := .selfSignUpInfo}}
+    <div id="load{{$k}}" class="signup-div" style="margin-bottom: 10px;height:153px;">
+        <div class="signup-div-row" >
+            <div class="signup-div-row-label" ><span>姓名:</span></div>
+            <div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id="loadName{{$k}}" class="signup-div-row-input" value="{{$v.Name}}" readonly="readonly" /></div>
+            <div class="split-line-label" ></div>
+        </div>
+
+
+        <div class="signup-div-row">
+            <div class="signup-div-row-label"><span>职务:</span></div>
+            <div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id="loadJob{{$k}}" class="signup-div-row-input" value="{{$v.Job}}" readonly="readonly"/></div>
+            <div class="split-line-label"  ></div>
+        </div>
+
+
+        <div class="signup-div-row">
+            <div class="signup-div-row-label" ><span>手机号码:</span></div>
+            <div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id="loadPhone{{$k}}" class="signup-div-row-input" value="{{$v.Phone}}" readonly="readonly"/></div>
+            <div class="split-line-label" ></div>
+        </div>
+
+
+        <div class="signup-div-row">
+            <div class="signup-div-row-label" ><span>备注:</span></div>
+            <div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id="loadRemark{{$k}}" class="signup-div-row-input" value="{{$v.Remark}}" readonly="readonly"/></div>
+            <div class="split-line-label" ></div>
+        </div>
+
+    </div>
+{{end}}
+{{end}}
+</div>
+
+<div style="text-align: center">
+    <button style="background-color: white; border: none;color: #0575f2;outline:none;" onclick="add()">
+
+        <div style="float:left;">
+            <img src="../static/img/addBut.png" style="width: 15px;height: 15px;padding-right: 5px;"/>
+        </div>
+        <div style="float: right;margin-top: -1px;">添加报名</div>
+
+    </button>
+</div>
+
+<div style="width: 100%;text-align: center;margin-top: 10px;">
+    <button style="background-color: #23abdf  ; border: none;color: white;width: 90%;height: 35px;-webkit-border-radius: 5px;-moz-border-radius: 5px;border-radius: 5px;outline:none;" onclick="subSignUpDataFrom()">提交</button>
+</div>
+
+<script src="../../static/script/zepto.min.js"></script>
+<script>
+    var interfaceKey = {{.Key}};
+    var interfaceSecret = {{.Secret}};
+    var interNum = {{.InterNum}};
+
+    var userId = {{.userId}};
+    var userName = {{.userName}}
+    var noticeId = {{.selfNotice.NoticeId}};
+    var idStr =  {{.selfNotice.Id}};
+    var num = 0;
+    var loadNum = {{.selfSignUpNum}}
+    var companyStr = {{.selfSignUpCompany}}
+            $('#company').val(companyStr);
+    if(loadNum > 0){
+        $('#company').attr("readonly","readonly");
+        num = -1;
+    }
+
+    function myalert(str){
+        var divMC = '<div class="mongolian"></div>';
+        var div = '<div class="mark"><div class="mes"></div><button onclick="colsemyalert()" style="border: none;background: transparent;outline: none;color: #23abdf;font-size: 18px;">确定</button></div>';
+        $('body').append(div);
+        $('body').append(divMC);
+        $('.mes').html(str);
+        $('.mongolian').show();
+        $('.mark').show();
+    }
+
+    function colsemyalert(){
+        $('.mark').remove();
+        $('.mongolian').remove();
+    }
+
+    function myalertJump(str){
+        var divMC = '<div class="mongolian"></div>';
+        var div = '<div class="mark"><div class="mes"></div><button onclick="colsemyalertJump()" style=" border: none;background: transparent;outline: none;color: #23abdf;font-size: 18px;">确定</button></div>';
+        $('body').append(div);
+        $('body').append(divMC);
+        $('.mes').html(str);
+        $('.mongolian').show();
+        $('.mark').show();
+    }
+    function colsemyalertJump(){
+        window.location.href='/meeting-signup-search/'+ idStr+'?userId='+userId+'&userName='+userName;
+    }
+
+    function add() {
+        num++;
+
+        $('#addDiv').append('<div id=div'+num+' class="addDivStyle">'+
+                '<div class="signup-div">'+
+                '<div class="signup-div-row">'+
+                '<div class="signup-div-row-label" ><span style="color: red">*</span><span>姓名:</span></div>'+
+                '<div><div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id=name'+num+' class="signup-div-row-input" placeholder="输入您的姓名" style="max-width: 178px;"/></div>'+
+                '<div class="split-line-label"></div>'+
+                '</div>'+
+                '<div style="float: rigth;position:absolute;right: 20px;"><button onclick="del('+num+')" style="color: red;border: none;background-color: transparent; "><div><img src="../static/img/delBut.png" style="width: 15px;height: 15px;padding-right: 5px;"/></div></button></div>'+
+
+
+                '<div class="signup-div-row-add" style="margin-top: 10px;">'+
+                '<div class="signup-div-row-label" ><span style="color: red">*</span><span>职务:</span></div>'+
+                '<div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id=job'+num+' class="signup-div-row-input" placeholder="输入您的职务" style="max-width: 177px;"/></div>'+
+                '<div class="split-line-label"></div>'+
+                '</div>'+
+
+
+                '<div  class="signup-div-row-add">'+
+                '<div class="signup-div-row-label" ><span style="color: red">*</span><span>手机号码:</span></div>'+
+                '<div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id=phone'+num+' class="signup-div-row-input" placeholder="输入您的手机号码"  onkeyup="value=value.replace(/[^0-9]/g,\'\')" style="max-width: 177px;"/></div>'+
+                '<div class="split-line-label"></div>'+
+                '</div>'+
+
+
+                '<div  class="signup-div-row-add">'+
+                '<div class="signup-div-row-label" ><span>备注:</span></div>'+
+                '<div class="divInputStyle" style="max-width: 180px;overflow: hidden;"><input id=remark'+num+' class="signup-div-row-input" placeholder="输入您的其他要求" style="max-width: 177px;"/></div>'+
+                '<div class="split-line-label"></div>'+
+                '</div>'+
+
+                '</div>'
+        );
+    }
+    function del(val) {
+        $('#div'+val).remove();
+    }
+
+    function subSignUpDataFrom(successCallback, errorCallback) {
+        var jsonData
+        var data = [];
+        var myObj;
+
+        if ($('#company').val() == ""){
+            myalert("有必填项未填写，请检查");
+            $('#company').css("border",'1px solid #ff0000');
+            return;
+        }else{
+            $('#company').css("border",'none');
+        }
+
+        for (var i=0;i<=num;i++){
+            //console.log($('#div'+i).length !=0)
+            if($('#div'+i).length !=0){
+                myObj={"company":$('#company').val(),"name":$('#name'+i).val(),"job":$('#job'+i).val(),"phone":$('#phone'+i).val(),"remark":$('#remark'+i).val()};
+                data.push(myObj);
+            }
+        }
+
+        var loadObj;
+        var loadData = [];
+        for (var j=0;j<=loadNum;j++){
+            if($('#load'+j).length !=0){
+                loadObj={"company":$('#company').val(),"name":$('#loadName'+j).val(),"job":$('#loadjob'+j).val(),"phone":$('#loadPhone'+j).val(),"remark":$('#loadRemark'+j).val()};
+            }
+            loadData.push(loadObj);
+        }
+        var boo;
+        var errStr = "";
+        if (data.length>0){
+            //console.log("22",data);
+            errStr = checkDataNull(data);
+            if (errStr != ""){
+                //window.alert(errStr);
+                myalert(errStr);
+                return;
+            }
+        }else{
+            myalert("请至少填写一个报名信息！");
+            return;
+        }
+
+        if (loadNum > 0){
+            boo = checkLoadData(loadData,data);
+            if(boo == false){
+                myalert("不能重复报名！");
+                return;
+            }
+        }
+
+        boo = checkData(data,data);
+        if(boo == false){
+            myalert("不能重复报名！");
+            return;
+        }
+
+        jsonData = JSON.stringify(data)
+        jsonData = {"Info":jsonData}
+        setTimeout(function () {
+            //console.log(data);
+            $.ajax({
+                type: 'post',
+                headers:{
+                    "Key":interfaceKey,
+                    "Secret":interfaceSecret,
+                    "InterNum":interNum
+                },
+                url: '../meeting-signup'+'/'+idStr+'?userId='+userId+'&userName='+userName,
+                dataType: 'json',
+                data:jsonData,
+                success: function (response) {
+                    myalertJump("保存成功！");
+                    //
+                },
+                error:  function (response){
+                    myalert("保存失败！")
+                }
+            });
+        }, 500)
+    }
+
+    function checkDataNull(data) {
+        var str = "";
+        var boolNull = true;
+        for (var i=0;i<data.length;i++){
+            //console.log(data[i]);
+            if(data[i].name==""){
+                boolNull = false;
+                $('#name'+i).css("border",'1px solid #ff0000');
+            }else{
+                $('#name'+i).css("border",'none');
+            }
+
+            if(data[i].job==""){
+                boolNull = false;
+                $('#job'+i).css("border",'1px solid #ff0000');
+            }else{
+                $('#job'+i).css("border",'none');
+            }
+
+            if(data[i].phone==""){
+                boolNull = false;
+                $('#phone'+i).css("border",'1px solid #ff0000');
+            }else{
+                $('#phone'+i).css("border",'none');
+            }
+        }
+        if (boolNull == false){
+            str = "有必填项未填写，请检查";
+        }
+        return str;
+    }
+    function checkLoadData(loadData,data) {
+        for (var i=0;i<loadData.length;i++){
+            for(var j=0;j<data.length;j++){
+                if (loadData[i].name == data[j].name && loadData[i].phone == data[j].phone){
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    function checkData(data1,data2) {
+        var num = 0;
+        for (var i=0;i<data1.length;i++){
+            num = 0;
+            for(var j=0;j<data2.length;j++){
+                if (data1[i].name == data2[j].name && data1[i].phone == data2[j].phone){
+                    num++;
+                }
+            }
+        }
+        if (num > 1){
+            return false;
+        }else{
+            return true;
+        }
+    }
+</script>
+</body>
+</html>

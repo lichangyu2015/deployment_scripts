@@ -1,0 +1,57 @@
+﻿[server]
+host = "0.0.0.0"
+cookie_expire = 30
+port = 6716
+isCors = false
+#参数{allow_ip}替换为浏览器可访问ip
+allow_cors = ["http://localhost:8080"]
+is_local_user = true
+shell = "/bin/bash"
+authorization="cb5f1151deae499edd6b4c297c0a559a"
+no_db = false
+
+[log]
+#日志级别默认是info(debug > info > warn > error > fatal > check > noshow)
+level = "info"
+path = "../log"
+log_name = "message_manage"
+
+[db]
+db_type ="mysql"
+#填写message所在数据库及用户名密码
+#参数{db_ip}例：tcp(170.0.40.172:3306)/xone_boss?charset=utf8，{db_user}和{db_pwd}例：8L/PdAL6Qp8lX/KFP3ar2A==和rAHdMsL91ZAlJOGxZDa7fg==
+db_url ="tcp(127.0.0.1:3306)/xone_boss?charset=utf8"
+db_url_username = "FhDfhoQ3/n9OzVjLfO53GQ=="
+db_url_password ="m8lv+8SRlUGu1W5mjarPRg=="
+qu_max_idle_conns = 5
+qu_max_open_conns = 10
+max_idle_conns = 5
+max_open_conns = 30
+
+[account_identify]
+verify_password=false
+#客服电话
+customer_num="84995126"
+account_func_no="1501"
+password_func_no="0617"
+#交易编码查询
+clientno_func_no="0616"
+#客户开户信息查询
+openaccountinfo_func_no="0607"
+account_identify_server="170.0.34.185:8081"
+account_identify_api="/fundhandler"
+
+[message_distribution]
+domain_name="baidubaidu.com.cn"
+url="127.0.0.1:6711"
+account_bind_template_id="ws5GUUB-BKHOFfMO9ms7yWKLSAm4w-SWk4lq58NowmQ"
+account_unbind_template_id="Qq6jt0Rm0JlEduPeKXHOPNyVyq_HKIPifiB7wH96p8k"
+
+#期货日度结算单已生成通知
+clear_day_inner_template_id="106"
+#期货月度结算单已生成通知
+clear_month_inner_template_id="107"
+
+[mini_program]
+app_id="wx7c754ee958349e40"
+pagepath="pages/bill/index?billDate=XXX&accountNo=###"

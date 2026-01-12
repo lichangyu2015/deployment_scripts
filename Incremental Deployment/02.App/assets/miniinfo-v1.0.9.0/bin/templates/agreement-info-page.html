@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>{{.Title}}</title>
+    <link rel="icon" href="../static/img/favicon.ico">
+    <!--
+    <link rel="stylesheet" href="../static/script/static.css">
+    -->
+    <style>
+        * {
+            font-family: 'Microsoft YaHei' !important;
+            margin: 0;
+            padding: 0;
+            outline: none !important;
+        }
+        html,body,.content p,.content ul,.content ol,
+        .content li,.content a,.content div,
+        .content inout,.content dl,.content dt,
+        .content dd,.content td,.content th,
+        .content label,.content span,.content strong,.content em {
+            font-family: 'Microsoft YaHei' !important;
+            -webkit-text-size-adjust: none;
+        }
+        @font-face {
+            font-family: 'Georgia Pro Cond';
+            font-style: normal;
+            font-weight: normal;
+            src: url('../static/script/web-font/GeorgiaPro-CondRegular.woff') format('woff');
+        }
+        html,body,.content.en p,.content.en ul,.content.en ol,
+        .content.en li,.content.en a,.content.en div,
+        .content.en inout,.content.en dl,.content.en dt,
+        .content.en dd,.content.en td,.content.en th,
+        .content.en label,.content.en span,.content.en strong,.content.en em,
+        .summary-content.en pre {
+            font-family: 'Georgia Pro Cond' !important;
+        }
+        body {
+            padding: 12px;
+            font-size: 18px;
+        }
+        ul{
+            margin: 0 12px;
+        }
+        ol {
+            margin: 0 12px;
+        }
+        .title {
+            letter-spacing: 2px;
+            text-align: center;
+            font-size: 1.5em;
+            /*color: #49494A;*/
+            margin: 4px 0 12px 0;
+        }
+        .circle:after {
+            content: '';
+            margin: 3px;
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #666666;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        .content{
+            text-align: justify;
+            line-height: 40px;
+            word-break: break-word;
+            font-size: 1.2em;
+            color: #7D7D7E;
+        }
+        .content > p,.content > div{
+            margin-top: 12px;
+        }
+        .content .bold {
+            font-weight: bold;
+            color: #6B6B6B;
+        }
+        .content .red {
+            color: #EF777A;
+        }
+        .content ol.sub {
+            list-style-type: none;
+            counter-reset: sectioncounter;
+        }
+        .content ol.sub li:before {
+            content:counter(sectioncounter) ")";
+            counter-increment: sectioncounter;
+        }
+        .content p.indent {
+            text-indent: 2em;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="title">{{.Title}}</div>
+</header>
+<div class="content">{{.Body | unescaped}}</div>
+</body>
+</html>

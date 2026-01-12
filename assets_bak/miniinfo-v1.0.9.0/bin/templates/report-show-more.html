@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>报表查看更多</title>
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/report-show-more.css">
+</head>
+<body style="margin:0" onload="renderChart()">
+
+<div action="../../report/report-show-more">
+    <div>
+        <div class="split-line"></div><!--空格线-->
+        <div id="dataInvalidShow" style="text-align: center;margin: 140px auto;width: 50%; display: none">
+            <img src="../static/img/fut-exp-empty.png" style="width: 100%" alt="">
+        </div>
+        <div id="dataValidShow" style="display:block;">
+        <div class="item-title">
+        <div class="item-title-flag"></div>
+        <div class="item-title-name">资金流向</div>
+        </div>
+        <!--资金流向的bar图-->
+        <div style="font-size: 0">
+            <div id="in_varitey_heat" class="money-flow"></div>
+            <div id="in_money_trend" class="money-flow"></div>
+        </div>
+        <div style="font-size: 0">
+            <div id="out_varitey_heat" class="money-flow"></div>
+            <div id="out_money_trend" class="money-flow"></div>
+        </div>
+        <div class="chart-line"></div>
+        <div class="show-money-flow more-btn">
+            <span>查看更多</span>
+            <i></i>
+        </div>
+        <div class="split-line"></div><!--空格线-->
+        <div class="item-title">
+        <div class="item-title-flag"></div>
+        <div class="item-title-name">持仓排名</div>
+        </div>
+        <div class="chart-line"></div>
+            <div  class="grid-info grid-info-show rank-table">
+                <div id="volume_tab" style="margin-left: 10px;margin-right: 10px;">
+                    <table style="border-collapse:separate;border-spacing: 10px 0px; margin-bottom: 10px" width="100%">
+                        <tr>
+                            <th rowspan="3" style="color: #2866C2; border-left: 3px solid #2866C2;width: 20px;padding-left: 10px;padding-right: 25px">成交量</th>
+                            <td class="variety-name">{{.varietyName}}</td>
+                            <td class="variety-name">{{.varietyName}}</td>
+                            <td class="variety-name">{{.varietyName}}</td>
+                        </tr>
+                        {{range $i,$v := .memberNameVolume}}
+                        <tr>
+                            <td class="member-name">{{.NameRank1}}</td>
+                            <td class="member-name">{{.NameRank2}}</td>
+                            <td class="member-name">{{.NameRank3}}</td>
+                        </tr>
+                        {{end}}
+                    {{range $i,$v := .numberVolume}}
+                        <tr>
+                            <td class="num-td" style="color: #2866C2">{{.NumberRank1}}</td>
+                            <td class="num-td" style="color: #2866C2">{{.NumberRank2}}</td>
+                            <td class="num-td" style="color: #2866C2">{{.NumberRank3}}</td>
+                        </tr>
+                    {{end}}
+                    </table>
+                </div>
+                <div id="pay_volume_tab" style="margin-left: 10px;margin-right: 10px;">
+                    <table style="border-collapse:separate;border-spacing: 10px 0px;margin-bottom: 10px" width="100%">
+                        <tr>
+                            <th rowspan="3" style="color:red; border-left: 3px solid red;width: 20px;padding-left: 10px;padding-right: 25px">持买单量</th>
+                            <td class="variety-name">{{.varietyName}}</td>
+                            <td class="variety-name">{{.varietyName}}</td>
+                            <td class="variety-name">{{.varietyName}}</td>
+                        </tr>
+                    {{range $i,$v := .memberNameBuy}}
+                        <tr>
+                            <td class="member-name">{{.NameRank1}}</td>
+                            <td class="member-name">{{.NameRank2}}</td>
+                            <td class="member-name">{{.NameRank3}}</td>
+                        </tr>
+                    {{end}}
+                    {{range $i,$v := .numberBuy}}
+                        <tr>
+                            <td class="num-td" style="color: red">{{.NumberRank1}}</td>
+                            <td class="num-td" style="color: red">{{.NumberRank2}}</td>
+                            <td class="num-td" style="color: red">{{.NumberRank3}}</td>
+                        </tr>
+                    {{end}}
+                    </table>
+                </div>
+                <div id="sal_volume_tab" style="margin-left: 10px;margin-right: 10px;">
+                    <table style="border-collapse:separate;border-spacing: 10px 0px" width="100%">
+                        <tr >
+                            <th rowspan="3" style="color: green; border-left: 3px solid green;width: 20px;padding-left: 10px;padding-right: 25px">持卖单量</th>
+                            <td class="variety-name">{{.varietyName}}</td>
+                            <td class="variety-name">{{.varietyName}}</td>
+                            <td class="variety-name">{{.varietyName}}</td>
+                        </tr>
+                    {{range $i,$v := .memberNameSell}}
+                        <tr>
+                            <td class="member-name">{{.NameRank1}}</td>
+                            <td class="member-name">{{.NameRank2}}</td>
+                            <td class="member-name">{{.NameRank3}}</td>
+                        </tr>
+                    {{end}}
+                    {{range $i,$v := .numberSell}}
+                        <tr>
+                            <td class="num-td" style="color: green">{{.NumberRank1}}</td>
+                            <td class="num-td" style="color: green">{{.NumberRank2}}</td>
+                            <td class="num-td" style="color: green">{{.NumberRank3}}</td>
+                        </tr>
+                    {{end}}
+                    </table>
+                </div>
+            </div>
+            <div class="chart-line"></div>
+        <div class="show-member-rank more-btn">
+                <span>查看更多</span>
+                <i></i>
+        </div>
+        <div class="split-line"></div><!--空格线-->
+        <div class="item-title">
+            <div class="item-title-flag"></div>
+            <div class="item-title-name">期市速递</div>
+        </div>
+        <div class="chart-line"></div>
+            <div class="chart">
+                <div id="futures_tab"  class="grid-info grid-info-show show-futures">
+                    <div>
+                        <table width="100%">
+                            <thead>
+                            <td width="60px"></td>
+                            <td width="70px"></td>
+                            <td class="index-name">成交量</td>
+                            <td class="index-name">成交额</td>
+                            <td class="index-name">持仓量</td>
+                            </thead>
+                            <tbody>
+                            <td rowspan="5" class="futures-option">期货</td>
+                            {{range $i,$v :=.FuturesData.t1}}
+                                <tr>
+                                <td class="name-class">{{index . 0}}</td>
+                                <td class="num-td-future">{{index . 1}}</td>
+                                <td class="num-td-future">{{index . 2}}</td>
+                                <td class="num-td-future">{{index . 3}}</td>
+                                </tr>
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="option_tab" class="grid-info grid-info-show">
+                    <div>
+                        <table width="100%">
+                            <tbody>
+                            <tr>
+                                <td rowspan="6" class="futures-option">期权</td>
+                                <td class="name-class">豆粕</td>
+                                <td class="num-td">{{.OptionMarket.dpqq.optionVolume}}</td>
+                                <td class="num-td">{{.OptionMarket.dpqq.optionTurnover}}</td>
+                                <td class="num-td">{{.OptionMarket.dpqq.optionOpenInterest}}</td>
+                            </tr>
+                            <tr>
+                                <td class="name-class">玉米</td>
+                                <td class="num-td">{{.OptionMarket.ymqq.optionVolume}}</td>
+                                <td class="num-td">{{.OptionMarket.ymqq.optionTurnover}}</td>
+                                <td class="num-td">{{.OptionMarket.ymqq.optionOpenInterest}}</td>
+                            </tr>
+                            <tr>
+                                <td class="name-class">白糖</td>
+                                <td class="num-td">{{.OptionMarket.btqq.optionVolume}}</td>
+                                <td class="num-td">{{.OptionMarket.btqq.optionTurnover}}</td>
+                                <td class="num-td">{{.OptionMarket.btqq.optionOpenInterest}}</td>
+                            </tr>
+                            <tr>
+                                <td class="name-class">棉花</td>
+                                <td class="num-td">{{.OptionMarket.zmqq.optionVolume}}</td>
+                                <td class="num-td">{{.OptionMarket.zmqq.optionTurnover}}</td>
+                                <td class="num-td">{{.OptionMarket.zmqq.optionOpenInterest}}</td>
+                            </tr>
+                            <tr>
+                                <td class="name-class">沪铜</td>
+                                <td class="num-td">{{.OptionMarket.htqq.optionVolume}}</td>
+                                <td class="num-td">{{.OptionMarket.htqq.optionTurnover}}</td>
+                                <td class="num-td">{{.OptionMarket.htqq.optionOpenInterest}}</td>
+                            </tr>
+                            <tr>
+                                <td class="name-class">橡胶</td>
+                                <td class="num-td">{{.OptionMarket.hjqq.optionVolume}}</td>
+                                <td class="num-td">{{.OptionMarket.hjqq.optionTurnover}}</td>
+                                <td class="num-td">{{.OptionMarket.hjqq.optionOpenInterest}}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="chart-line"></div>
+                <div class="show-futures-express more-btn">
+                    <span>查看更多</span>
+                    <i></i>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/echarts.common.min.js"></script>
+<script>
+    var isAuth = {{.isAuth}}
+    var moneyInName={{.moneyInName}}
+    var moneyOutName={{.moneyOutName}}
+    var varietyDatas={{.VarietyInOut}}
+    var moneyInDatas={{.MoneyInDatas}}
+    var moneyOutDatas={{.MoneyOutDatas}}
+    var inDays = {{.InDays}}
+    var tradeDate = {{.tradeDate}}
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+    for(var i=0;i<2;i++){
+        if(varietyDatas['InNames'][i]!=undefined){
+        if (varietyDatas['InNames'][i].length > 6){
+            if(varietyDatas['InNames'][i] == "10年期国债期货"){
+                varietyDatas['InNames'][i] = "10年国债"
+            }else if(varietyDatas['InNames'][i] == "5年期国债期货"){
+                varietyDatas['InNames'][i] = "5年国债"
+            }else if (varietyDatas['InNames'][i] == "2年期国债期货"){
+                varietyDatas['InNames'][i] = "2年国债"
+            }else{
+                varietyDatas['InNames'][i] = varietyDatas['InNames'][i].substring(0,6);
+            }
+        }else {
+            varietyDatas['InNames'][i] = varietyDatas['InNames'][i];
+        }
+    }}
+    for(var i=0;i<2;i++){
+        if(varietyDatas['OutNames'][i]!=undefined){
+        if (varietyDatas['OutNames'][i].length > 6){
+            if(varietyDatas['OutNames'][i] == "10年期国债期货"){
+                varietyDatas['OutNames'][i] = "10年国债"
+            }else if(varietyDatas['OutNames'][i] == "5年期国债期货"){
+                varietyDatas['OutNames'][i] = "5年国债"
+            }else if (varietyDatas['OutNames'][i] == "2年期国债期货"){
+                varietyDatas['OutNames'][i] = "2年国债"
+            }else{
+                varietyDatas['OutNames'][i] = varietyDatas['OutNames'][i].substring(0,6);
+            }
+        }else {
+            varietyDatas['OutNames'][i] = varietyDatas['OutNames'][i];
+        }
+    }}
+    for(var i=0;i<5;i++){
+        if(moneyInName[i] == "10年期国债期货"){
+            moneyInName[i] = "10年国债";
+        }else if(moneyInName[i] == "5年期国债期货"){
+            moneyInName[i] = "5年国债";
+        }else if(moneyInName[i] == "2年期国债期货"){
+            moneyInName[i] = "2年国债";
+        }else if(moneyInName[i].length > 6) {
+            moneyInName[i] = moneyInName[i].substring(0, 6);
+        }
+        if(moneyInDatas[i].InNames[0]!=undefined){
+            if (moneyInDatas[i].InNames[0].length > 6){
+                if(moneyInDatas[i].InNames[0] == "10年期国债期货"){
+                    moneyInDatas[i].InNames[0] = "10年国债"
+                }else if(moneyInDatas[i].InNames[0] == "5年期国债期货"){
+                    moneyInDatas[i].InNames[0] = "5年国债"
+                }else if (moneyInDatas[i].InNames[0] == "2年期国债期货"){
+                    moneyInDatas[i].InNames[0] = "2年国债"
+                }else{
+                    moneyInDatas[i].InNames[0] = moneyInDatas[i].InNames[0].substring(0,6);
+                }
+            }else {
+                moneyInDatas[i].InNames[0] = moneyInDatas[i].InNames[0];
+            }
+        }
+    }
+    for(var i=0;i<5;i++){
+        if(moneyOutName[i] == "10年期国债期货"){
+            moneyOutName[i] = "10年国债";
+        }else if(moneyOutName[i] == "5年期国债期货"){
+            moneyOutName[i] = "5年国债";
+        }else if(moneyOutName[i] == "2年期国债期货"){
+            moneyOutName[i] = "2年国债";
+        }else if(moneyOutName[i].length > 6) {
+            moneyOutName[i] = moneyOutName[i].substring(0, 6);
+        }
+        if(moneyOutDatas[i].OutNames[0]!=undefined){
+            if (moneyOutDatas[i].OutNames[0].length > 6){
+                if(moneyOutDatas[i].OutNames[0] == "10年期国债期货"){
+                    moneyOutDatas[i].OutNames[0] = "10年国债"
+                }else if(moneyOutDatas[i].OutNames[0] == "5年期国债期货"){
+                    moneyOutDatas[i].OutNames[0] = "5年国债"
+                }else if (moneyOutDatas[i].OutNames[0] == "2年期国债期货"){
+                    moneyOutDatas[i].OutNames[0] = "2年国债"
+                }else{
+                    moneyOutDatas[i].OutNames[0] = moneyOutDatas[i].OutNames[0].substring(0,6);
+                }
+            }else {
+                moneyOutDatas[i].OutNames[0] = moneyOutDatas[i].OutNames[0];
+            }
+        }
+    }
+    var renderChart = function () {
+        if (!document.getElementById('in_varitey_heat')) {
+            return
+        }
+        inVarietyHeat = echarts.init(document.getElementById('in_varitey_heat'))
+        var inVarietyHeatOpt = {
+            backgroundColor:'#f0f0f8',
+            title:{
+                text:'流入品种热度',
+                textStyle:{
+                    color:'#f00',
+                    fontWeight:'lighter',
+                    fontSize:14,
+                },
+                padding:[5,0,0,15],
+            },
+            tooltip: {
+               trigger: 'none',
+                confine: true,
+            },
+            legend: {
+                show:false
+            },
+            grid: {
+                right: '60%',
+                top: '10%',
+                height: 200,
+                containLabel: true
+            },
+            xAxis: {
+                show:false,
+                type: 'value',
+                max: 'dataMax',/*数据在该轴上最大值作为最大刻度*/
+            },
+            yAxis: {
+                show:false,
+                type: 'category',
+                axisLabel://坐标刻度标签
+                        {
+                            show: true,
+                            inside:true,
+                            borderWidth:50,
+                            padding:[-50,0,0,0]
+                        },
+            },
+            series: [
+                {
+                    name: varietyDatas['InNames'][0],
+                    data:[(varietyDatas['InDatas'][0]*100).toFixed(1)],
+                    type: 'bar',
+                    barWidth: 15,
+                    itemStyle: {
+                        color: '#f00',
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    },
+                    label:{
+                            show:true,
+                            position:['100','-10'],
+                            padding:[0,0,0,-20],
+                            color:'#333',
+                            fontSize:17,
+                            formatter:'{a}\n{c}%',
+                    },
+
+                },
+                {
+                    name: varietyDatas['InNames'][1],
+                    data:[(varietyDatas['InDatas'][1]*100).toFixed(1)],
+                    type: 'bar',
+                    barWidth: 15,
+                    barGap: 5,
+                    itemStyle: {
+                        color: '#FF6C6B',
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    },
+                    label:{
+                        show:true,
+                        position:['100','-10'],
+                        padding:[0,0,0,-20],
+                        formatter:'{a}\n{c}%',
+                        fontSize:17,
+                        color:'#333',
+                    }
+                },
+            ],
+        };
+
+        inVarietyHeat.setOption(inVarietyHeatOpt)
+        inMoneyTrend = echarts.init(document.getElementById('in_money_trend'))
+        var inMoneyTrendOpt = {
+            title:{
+                text:'流入资金趋势',
+                textStyle:{
+                    color:'#f00',
+                    fontWeight:'lighter',
+                    fontSize:14,
+                },
+                padding:[5,0,0,15],
+            },
+            tooltip: {
+                trigger: 'none',
+            },
+            color: ['#be002f', '#4d7bef', '#7dbe21', '#8d0be8', '#1b0be8'],
+            xAxis: {
+                show:false,
+                type: 'category',
+            },
+            yAxis: {
+                show:false,
+                type: 'value',
+            },
+            grid: {
+                left: '3%',
+                right:'45%',
+                top: '30',
+                bottom:'',
+                height:150,
+            },
+            legend: {
+                selectedMode:false,
+                left:'55%',
+                bottom: '10%',
+                orient:'vertical',
+                itemWidth: 12,
+                itemHeight: 12,
+                itemGap: 15,
+                data:
+                $.map(moneyInName,function (item,index) {
+                    return {name:item, icon:'circle'}
+                }),
+                textStyle: {
+                    rich: {
+                        a: {
+                            width: 40,
+                            fontSize:13,
+                        }
+                    }
+                }
+            },
+            series: []
+        }
+        //获取流入资金的数据
+        for (var i = 0; i < 5; i++) {
+            for (var j=0;j<inDays.length;j++){
+                inMoneyTrendOpt.series[i] = {
+                    name: moneyInDatas[i].InNames,
+                    type: 'line',
+                    barCategoryGap: 10,
+                    symbol: 'none',
+                    smooth:true,
+                    data: moneyInDatas[i].InDatas
+                }
+            }
+        }
+        inMoneyTrend.setOption(inMoneyTrendOpt)
+        outVarietyHeat = echarts.init(document.getElementById('out_varitey_heat'))
+        var outVarietyHeatOpt = {
+            backgroundColor:'#f0f0f8',
+            title:{
+                text:'流出品种热度',
+                textStyle:{
+                    color:'#080',
+                    fontWeight:'lighter',
+                    fontSize:14,
+                },
+                padding:[5,0,0,15],
+            },
+            tooltip: {
+                trigger: 'none',
+                confine: true,
+            },
+            legend: {
+                show:false
+            },
+            grid: {
+                right: '60%',
+                top: '10%',
+                height: 200,
+                containLabel: true
+            },
+            xAxis: {
+                show:false,
+                type: 'value',
+                max: "dataMax",
+                axisTick: {
+                    inside: true
+                }
+            },
+            yAxis: {
+                show:false,
+                type: 'category',
+                offset: 0,
+                axisLabel:
+                        {
+                            show: true,
+                            inside:true,
+                            borderWidth:50,
+                            padding:[-50,0,0,0]
+                        },
+            },
+            series: [
+                {
+                    name: varietyDatas['OutNames'][0],
+                    type: 'bar',
+                    barWidth: 15,
+                    data:[(-varietyDatas['OutDatas'][0]*100).toFixed(1)],
+                    itemStyle: {
+                        color: '#59bd78',
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    },
+                    label:{
+                        show:true,
+                        position:['100','-10'],
+                        padding:[0,0,0,-20],
+                        formatter:'{a}\n{c}%',
+                        fontSize:17,
+                        color:'#333',
+                    }
+                },
+                {
+                    name: varietyDatas['OutNames'][1],
+                    type: 'bar',
+                    barWidth: 15,
+                    barGap: 5,
+                    data: [(-varietyDatas['OutDatas'][1]*100).toFixed(1)],
+                    itemStyle: {
+                        color: '#90EE90',
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    },
+                    label:{
+                        show:true,
+                        position:['100','-10'],
+                        padding:[0,0,0,-20],
+                        formatter:'{a}\n{c}%',
+                        fontSize:17,
+                        color:'#333',
+                    }
+                },
+            ]
+        };
+        outVarietyHeat.setOption(outVarietyHeatOpt)
+        outMoneyTrend = echarts.init(document.getElementById('out_money_trend'))
+        var outMoneyTrendOpt = {
+            title:{
+                text:'流出资金趋势',
+                textStyle:{
+                    color:'#080',
+                    fontWeight:'lighter',
+                    fontSize:14,
+                },
+                padding:[5,0,0,15],
+            },
+            tooltip: {
+                trigger: 'none',
+            },
+            color: ['#be002f', '#4d7bef', '#7dbe21', '#8d0be8', '#1b0be8'],
+            xAxis: {
+                show: false,
+                type: 'category',
+            },
+            yAxis: {
+                show:false,
+                type: 'value',
+            },
+            grid: {
+                left: '3%',
+                right:'45%',
+                top: '30',
+                bottom:'',
+                height:150,
+            },
+            legend: {
+                selectedMode:false,
+                left:'55%',
+                bottom: '10%',
+                orient:'vertical',
+                itemWidth: 12,
+                itemHeight: 12,
+                itemGap: 15,
+                data:
+                    $.map(moneyOutName,function (item,index) {
+                        return {name:item, icon:'circle'}
+                    }),
+                textStyle: {
+                    rich: {
+                        a: {
+                            width: 40,
+                            fontSize:13,
+                        }
+                    }
+                }
+            },
+            series: []
+        }
+        //获取流出资金的数据
+        for (var i = 0; i < 5; i++) {
+            for (var j=0;j<inDays.length;j++){
+                outMoneyTrendOpt.series[i] = {
+                    name: moneyOutDatas[i].OutNames,
+                    type: 'line',
+                    barCategoryGap: 10,
+                    symbol: 'none',
+                    smooth:true,
+                    data: moneyOutDatas[i].OutDatas
+                }
+            }
+        }
+        outMoneyTrend.setOption(outMoneyTrendOpt)
+
+    }
+    //资金流向 s
+    $('#in_varitey_heat').on('click', function () {
+        _toInfoTabLink('/report/money-flow');//资金流向 品种热度
+    })
+    $('#in_money_trend').on('click', function () {
+        _toInfoTabLink('/report/money-flow?index=1&ranking=5&tradeDate=1');//资金流向 资金趋势
+    })
+    $('#out_varitey_heat').on('click', function () {
+        _toInfoTabLink('/report/money-flow');//资金流向 品种热度
+    })
+    $('#out_money_trend').on('click', function () {
+        _toInfoTabLink('/report/money-flow?index=1&ranking=5&tradeDate=1');//资金流向 资金趋势
+    })
+    $('.show-money-flow').on('click', function () {
+        //window.location.href = '/report/money-flow'
+        _toApp('16');// 16  移动端的itemId
+    })
+    //资金流向 e
+
+    //持仓排名 s
+    $('#volume_tab').on('click', function () {
+        _toInfoTabLink('/report/volume-open-interest');//持仓排名 成交量
+    })
+    $('#pay_volume_tab').on('click', function () {
+        _toInfoTabLink('/report/volume-open-interest?index=1&exchange=1&tradeDate='+tradeDate+'&specie=0&left=0');//持仓排名 持买
+    })
+    $('#sal_volume_tab').on('click', function () {
+        _toInfoTabLink('/report/volume-open-interest?index=2&exchange=1&tradeDate='+tradeDate+'&specie=0&left=0');//持仓排名 持卖
+    })
+    $('.show-member-rank').on('click', function () {
+        //window.location.href = '/report/volume-open-interest/'
+        _toApp('14');// 14  移动端的itemId
+    })
+    //持仓排名 e
+
+    //期市速递 s
+    $('#futures_tab').on('click', function () {
+        _toInfoTabLink('/mkt-exp/?index=0');//持仓排名 持卖
+    })
+    $('#option_tab').on('click', function () {
+        _toInfoTabLink('/mkt-exp/?index=1');//持仓排名 持卖
+    })
+    $('.show-futures-express ').on('click', function () {
+        //window.location.href = '/mkt-exp/'
+        _toApp('13');// 13  移动端的itemId
+    })
+    //期市速递 e
+    function _toApp(itemId) {
+        if (_IsIOS()) {
+            toMore(itemId);
+        } else if (_IsAndroid()) {
+            window.smartinfo.toMore(itemId);
+        }
+    }
+    function _toInfoTabLink(urllink){
+        if (_IsIOS()) {
+            toTabLink(urllink);
+        } else if (_IsAndroid()) {
+            window.smartinfo.toTabLink(urllink);
+        }
+    }
+    //判断是否为ios端访问
+    function _IsIOS() {
+        if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    //判断是否为android端访问
+    function _IsAndroid() {
+        if (/(Android|Adr)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    /*列表中数据千分位显示*/
+    var nodes = document.getElementsByClassName("num-td");
+    $.map(nodes, function (item, index) {
+        var result = '';
+        var content = item.innerHTML;
+        while ((content.length > 3 && content[0] !== '-' && content[0] !== '+') ||
+        (content.length > 4 && (content[0] !== '-' || content[0] !== '+'))) {
+            result = ',' + content.slice(-3) + result;
+            content = content.slice(0, content.length - 3);
+        }
+        if (content) {
+            result = content + result;
+        }
+        item.innerHTML = result;
+    })
+
+</script>
+</body>
+</html>

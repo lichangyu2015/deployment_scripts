@@ -1,0 +1,59 @@
+增量部署脚本使用手册
+
+一、适用范围
+- 适用于版本升级/补丁更新场景。
+- 会在更新前自动备份已启用组件的原始目录；备份失败的组件会跳过备份并给出告警。
+
+二、环境要求
+- 信创-麒麟 v10 SP2、非信创-CentOS 7.6 。
+- Python 2.6+ 或 3.x（建议 Python3）。
+- 具备 sh/bash 执行环境与基本文件写权限。
+- 禁止使用 root 用户运行（脚本检测到 root 会直接退出）。
+- 执行用户必须与脚本路径中的用户名一致，例如脚本位于 /home/dfitc/... 时必须由 dfitc 用户执行；incremental.sh 已内置检测，不符会退出。
+
+
+三、文件清单
+- incremental.sh：增量部署启动脚本。
+- incremental_scripts/incremental_deploy_app.py：增量部署程序（固定增量模式）。
+- incremental_hosts.ini：增量部署配置（包含 original_path 用于备份）。
+- assets/：组件源文件目录（可为解压目录或 zip 包，脚本会自动解压并识别）。
+
+四、快速开始
+1) 编辑 incremental_hosts.ini，设置 base_dir、source_file、各组件开关与安装/原始路径、备份目录等。
+2) 在目标服务器上执行：
+  sh incremental.sh
+
+五、配置说明（incremental_hosts.ini）
+- base_dir：基础安装目录，所有组件安装路径相对它解析。
+- source_file：源文件目录（相对于项目根目录或绝对路径），通常为 assets。
+- enable_组件名：是否启用某组件（true/false）。
+- 组件_install_path：组件安装路径（相对 base_dir 或绝对路径）。
+- 组件_original_path：组件当前线上目录（用于备份源）。
+- backup_base_path：统一备份根目录（脚本运行时会创建 back_up_YYYYMMDD_HHMM 子目录）。
+
+六、行为与规则（重要）
+- 组件发现：按顺序查找 assets 下同名目录 → assets 根下 zip → 解压 app.tar 至 assets/app → 查找 app 内目录 → 查找 app 内 zip，未找到则报错。
+- 备份与部署流程：
+  * 对于启用组件：
+    - 若 original_path 存在且是目录：复制到 backup_base_path/back_up_时间戳/组件名/。
+    - 若 original_path 缺失/为空：启动前会列出缺失/空目录并询问是否继续；输入 yes 继续，否则退出。
+    - 清空 install_path 后复制新版本文件。
+    - 复制后调用组件增量部署器进行还原（不做配置替换）：
+      · miniinfo：还原 conf/、bin/log。
+      · minimanage：还原 conf/、bin/log。
+      · collection：还原 conf/。
+      · message_manage_server：还原 message_server/conf、message_server/log。
+      · message_distribution：还原 server_message_distribution/conf/、server_message_distribution/log,server_message_distribution/bin/_log。
+      · nginx：还原 nginx/conf/ 下的配置与证书（*.key、*.crt）；不改写 nginx.conf 内容，二进制/静态文件仍由主流程复制。
+      · control_script：目录扁平化；将 single/control.sh 中的 fip_path 替换为 base_dir，并确保脚本可执行。
+      · simulateTrade：不做额外处理（主流程已复制）。
+      · 其他未列组件：仅文件复制，不做配置/日志还原。
+
+七、日志与备份
+- 日志：log/ 目录下生成 deploy_app_YYYYMMDDHHMMSS.log。
+- 备份：back_up/back_up_时间戳/ 目录下按组件分目录存放备份内容。
+
+八、常见问题
+- 备份为空：确认 original_path 是否正确、可读且非空。
+- 找不到源文件：确认 assets 是否存在，或 zip 是否正确放置。
+- nginx 未生效：增量模式不会改写 nginx.conf，如需改写请走全量部署，或手工校验。

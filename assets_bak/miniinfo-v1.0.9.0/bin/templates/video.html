@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>{{.Title}} - {{.Video.Title}}</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/video-js.min.css">
+    <style>
+        .video-js {
+            font-family: Arial, Helvetica, sans-serif !important;
+        }
+
+        .video-js .vjs-big-play-button {
+            display: none;
+        }
+
+        .v-title {
+            text-align: left;
+            color: #333333;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .v-body {
+            box-sizing: border-box;
+            margin-top: calc(100vw * 9 / 16);
+        }
+
+        .v-info {
+            margin-top: 18px;
+            color: #333333;
+            font-size: 13px;
+            padding-bottom: 22px;
+        }
+
+        .v-source {
+            border-top: 1px solid #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            border-left: 0;
+            border-right: 0;
+            margin: 0 -1em;
+            padding: 1em;
+
+        }
+
+        .v-source:after {
+            display: block;
+            content: '';
+            clear: both;
+        }
+
+        .v-source .v-source-content {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .v-source img {
+            border-radius: 2.5rem;
+            width: 5rem;
+            height: 5rem
+        }
+
+        .v-source .v-source-info {
+            color: #999999;
+            margin-top: .5em;
+        }
+
+        .v-source .focus {
+            background-color: #ee3333;
+            color: #ffffff;
+            padding: .5rem .8rem;
+            border-radius: 1.3rem;
+        }
+
+        .v-desc {
+            margin: 0 -12px;
+            padding: 0 12px;
+        }
+
+        .v-desc .v-desc-item {
+            border-top: 1px solid #e5e5e5;
+            margin-bottom: 1rem;
+            padding-top: 26px;
+            color: #333333;
+        }
+
+        .v-desc .v-desc-name {
+            color: #333333;
+            font-size: 15px;
+        }
+
+        .v-desc .v-desc-content {
+            color: #333333;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .video-ref {
+            border-top: 5px solid #dde3f0;
+            border-bottom: 5px solid #dde3f0;
+            color: #333333;
+            padding-bottom: 20px;
+        }
+
+        .video-ref .ref-video {
+            width: calc((100vw - 35px) / 2);
+            height: calc((100vw - 35px) / 2 * 9 / 16);
+            float: left;
+            margin: 0 11px 30px 0;
+            -webkit-background-size: 100% 100% !important;
+            -moz-background-size: 100% 100% !important;
+            -o-background-image: 100% 100% !important;
+            background-size: 100% 100% !important;
+        }
+
+        .video-ref div.ref-video:nth-of-type(even) {
+            margin-right: 0;
+        }
+
+        .video-ref .ref-video-list:after {
+            content: '';
+            display: block;
+            clear: both;
+        }
+
+        a.ref-video-link {
+            text-decoration: none;
+            display: block;
+            color: #333333;
+            /*background-color: #eeeefd;*/
+            border-radius: 6px;
+            height: 100%;
+            padding: 12px;
+            line-height: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            font-size: 14px;
+            line-height: 20px;
+            position: relative;
+            word-break: break-all;
+        }
+
+        .ref-title-link {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ref-title-link a{
+            width: calc((100vw - 35px) / 2);
+            text-decoration: none;
+            color: #333333;
+            font-size: 14px;
+        }
+
+        /*a.ref-video-link:after {
+            content: '...';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            padding: 0 12px 12px 40px;
+        }*/
+
+        .video-ref .ref-title-tip {
+            margin: 26px 0 22px 0;
+            height: 15px;
+            line-height: 15px;
+        }
+
+        .video-ref .empty-tip {
+            color: #666666;
+            font-size: 12px;
+        }
+
+        .comments {
+            margin-top: 26px;
+        }
+
+        .comments .comments-title {
+            margin-bottom: 26px;
+            height: 15px;
+            line-height: 15px
+        }
+
+        .comments-title .comments-icon {
+            width: 15px;
+            height: 15px;
+            vertical-align: middle;
+        }
+
+        .comments-title strong {
+            font-size: 15px;
+            color: #333333;
+        }
+
+        .comments-detail {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e5e5;
+            border-top: 1px solid #ffffff;
+        }
+
+        .comments-detail:first-of-type {
+            border-top: 0;
+        }
+
+        .comments-detail .author {
+            position: relative;
+            z-index: -1;
+        }
+
+        .avata {
+            width: 32px;
+            height: 32px;
+        }
+
+        .comments-detail .author .author-name {
+            font-size: 13px;
+            position: absolute;
+            top: 0;
+            left: 45px;
+        }
+
+        .comments-detail .author .comments-time {
+            color: #999999;
+            font-size: 11px;
+            position: absolute;
+            bottom: 0;
+            left: 45px;
+            -webkit-transform: scale(0.91);
+            -webkit-transform-origin-x: 0;
+        }
+
+        .comments-detail .comments-body {
+            margin-top: 18px;
+            font-size: 15px;
+            line-height: 22px;
+        }
+
+        :-webkit-full-screen video, :-moz-full-screen video {
+            width: 100%;
+            height: 100%;
+        }
+
+        video {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .video-wrapper {
+            width: 100vw;
+            height: calc(100vw * 9 / 16);
+            background: transparent url('{{.Video.ImgSrc}}') 50% 50% no-repeat;
+            background-color: #f7f7ff;
+            /*-webkit-background-size: cover;
+            -moz-background-size: cover;*/
+            background-size: 100% 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .myplay-button {
+            top: 50%;
+            left: 50%;
+            margin-top: -20px;
+            margin-left: -20px;
+            height: 40px;
+            width: 40px;
+            display: block;
+            position: absolute;
+            opacity: 1;
+            -webkit-transition: all .4s;
+            -moz-transition: all .4s;
+            -ms-transition: all .4s;
+            -o-transition: all .4s;
+        }
+
+        .vjs-volume-panel {
+            display: none !important;
+        }
+
+        .video-js .vjs-current-time {
+            margin-left: 15px;
+        }
+
+        .video-js .vjs-duration {
+            margin-right: 15px;
+        }
+
+        .video-js .vjs-remaining-time {
+            display: none;
+            margin-right: 10px;
+        }
+
+        .video-js .vjs-time-control {
+            min-width: unset !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            display: block;
+        }
+
+        .video-js .vjs-time-control div {
+            line-height: 36px;
+            height: 36px;
+            font-size: 12px;
+        }
+
+        .video-js .vjs-time-divider {
+            margin: 0 1px;
+            z-index: 10;
+        }
+
+        .video-js .vjs-time-divider div span {
+            color: #FFFFFF;
+        }
+
+        .video-js .vjs-slider-bar {
+            background-color: rgba(238, 157, 43, 0.89);
+        }
+
+        .video-js .vjs-progress-control .vjs-progress-holder, .video-js .vjs-slider {
+            margin: 0;
+        }
+
+        .video-js .vjs-progress-control {
+            margin-right: 17px;
+            touch-action: none;
+        }
+
+        .video-js .vjs-progress-holder {
+            height: 3px !important;
+            border-radius: 1px;
+            position: relative;
+        }
+
+        .video-js .vjs-progress-holder::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            bottom: -16px;
+            left: 0;
+            right: 0;
+        }
+
+        .vjs-has-started .vjs-control-bar {
+            padding: 0 18px;
+            height: 36px;
+            line-height: 36px;
+            background-color: transparent;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+            position: absolute;
+            left: 0;
+            bottom: 1px;
+        }
+
+        .vjs-has-started .vjs-control-bar:before {
+            background: url("../static/img/controlbg.png") repeat center;
+            background-size: 1px 100%;
+            position: absolute;
+            display: block;
+            left: 0;
+            top: -44px;
+            right: 0;
+            bottom: -1px;
+            content: '';
+        }
+
+        .video-js .vjs-button {
+            outline: none;
+        }
+
+        .video-js .vjs-slider {
+            background-color: rgba(255, 255, 255, 0.48) !important;
+        }
+
+        .video-js .vjs-load-progress div {
+            background-color: rgba(212, 208, 210, 0.48);
+        }
+
+        .video-js .vjs-play-control, .video-js .vjs-fullscreen-control {
+            width: 20px;
+        }
+
+        .video-js .vjs-slider-bar:before {
+            background-image: url(../static/img/progress.png);
+            content: '';
+            width: 20px;
+            height: 20px;
+            background-position: center;
+            background-size: 100%;
+            top: 50%;
+            margin-top: -10px;
+            /*margin-left: -5px;*/
+        }
+
+        .vjs-fullscreen-control .vjs-icon-placeholder:before {
+            background-image: url(../static/img/fullscreen.png);
+            background-repeat: no-repeat;
+            content: '' !important;
+            width: 100%;
+            height: 100%;
+            background-position: center;
+            background-size: 20px 20px;
+        }
+
+        .vjs-play-control .vjs-icon-placeholder:before {
+            background-image: url(../static/img/playvideo.png);
+            background-repeat: no-repeat;
+            content: '' !important;
+            width: 100%;
+            height: 100%;
+            background-position: center;
+            background-size: 20px 20px;
+        }
+
+        button.vjs-paused .vjs-icon-placeholder:before {
+            background-image: url(../static/img/pausevideo.png);
+        }
+
+        .vjs-error .vjs-error-display:before {
+            display: none;
+        }
+
+        .vjs-error .vjs-error-display .vjs-modal-dialog-content {
+            padding-top: 40px;
+        }
+    </style>
+</head>
+<body onselect="document.selection.empty()" onselectstart="return false;">
+<div class="video-wrapper">
+    <div class="myplay-button">
+        <div class="mycontrol-text">
+            <img src="../static/img/pause.png" style="width: 40px;height: 40px" alt="">
+        </div>
+    </div>
+    <video id="my-video" class="video-js" webkit-playsinline="true" playsinline="true"
+           oncanplaythrough="writeDuration(this.duration)" onwaiting="playBuff()" onplaying="canPlay()"
+           style="width: 100%;height: 100%;object-fit: fill;display: none"
+           data-setup='{"controls":true,"preload":"metadata"}'
+    >
+        <source src="{{.Video.VideoSrc}}" type="video/mp4">
+    </video>
+</div>
+
+<div class="v-body" id="body" style="overflow-y: auto;overflow-x: hidden">
+    <h2 class="v-title">{{.Video.Title}}</h2>
+    <div class="v-info">
+        时长<span id="v-duration">---</span>&nbsp;<span style="margin: 0 10px">·</span>&nbsp;&nbsp;{{.Video.Plays}}人在学
+    </div>
+{{/*<div class="v-source">
+        <div style="float: left"><img src="{{.Video.SourceLogo}}" alt="" style=""></div>
+        <div style="float: left;padding-left: .5em;width: 50%;">
+            <div class="v-source-content">{{.Video.Source}}</div>
+            <div class="v-source-info">
+            {{.Video.SourceInfo}}
+            </div>
+        </div>
+        <div style="float: right;margin-top: 1em;">
+            <div class="focus">
+                + 关注
+            </div>
+        </div>
+    </div>*/}}
+    <div class="v-desc">
+    {{range .Desc}}
+        <div class="v-desc-item">
+            <div class="v-desc-name"><strong>{{.Name}}</strong></div>
+            <div class="v-desc-content">
+                <pre>{{.Content}}</pre>
+            </div>
+        </div>
+    {{end}}
+    </div>
+{{if (eq (len .Refs) 0)}}
+{{else}}
+    <div class="video-ref">
+        <div class="ref-title-tip">
+            <img src="../static/img/more-video.png" alt="" style="vertical-align: middle;width: 15px;height: 15px;">
+            <span style="font-weight: bold;font-size: 15px;height: 15px;line-height: 15px;">相关视频</span>
+            {{/*<span style="float: right;font-size: 12px;color: #666666">更多 ＞</span>*/}}
+        </div>
+        <div class="ref-video-list">
+        {{range .Refs}}
+            <div class="ref-video" style="background: url({{ .ImgSrc }}) no-repeat center center">
+                <a href="../video/{{ .VideoId }}" class="ref-video-link"></a>
+                <div class="ref-title-link">
+                    <a href="../video/{{ .VideoId }}">{{ .Title }}</a>
+                </div>
+            </div>
+        {{else}}
+            <div class="empty-tip">没有相关视频</div>
+        {{end}}
+        </div>
+    </div>
+{{end}}
+{{/*<div class="comments">
+        <div class="comments-title">
+            <img src="../static/img/comments.png" alt="" class="comments-icon">
+            <strong>最新评论</strong>
+        </div>
+        <div class="comments-detail" style="border-top: 0">
+            <div class="author">
+                <img src="../static/img/avata.png" alt=""
+                     class="avata"><span
+                    class="author-name">期货大师</span>
+                <span class="comments-time">56分钟前</span>
+            </div>
+            <div class="comments-body">
+                题材熄火了，想要突破3400还得上证50，题材熄火了，想要突破3400还得上证50
+            </div>
+        </div>
+        <div class="comments-detail">
+            <div class="author">
+                <img src="../static/img/avata.png" alt=""
+                     class="avata"><span
+                    class="author-name">期货大师</span>
+                <span class="comments-time">56分钟前</span>
+            </div>
+            <div class="comments-body">
+                题材熄火了，想要突破3400还得上证50，题材熄火了，想要突破3400还得上证50
+            </div>
+        </div>
+        <div class="comments-detail">
+            <div class="author">
+                <img src="../static/img/avata.png" alt=""
+                     class="avata"><span
+                    class="author-name">期货大师</span>
+                <span class="comments-time">56分钟前</span>
+            </div>
+            <div class="comments-body">
+                题材熄火了，想要突破3400还得上证50，题材熄火了，想要突破3400还得上证50
+            </div>
+        </div>
+    </div>*/}}
+</div>
+<script>
+    var connInfo = navigator.connection
+
+    function writeDuration(duration) {
+        var text = '', hour, minute, second
+        hour = Math.floor(duration / (60 * 60))
+        minute = Math.floor(duration / (60))
+        second = Math.floor(duration % 60)
+        if (hour != 0) {
+            text = hour + '小时'
+        }
+        if (minute != 0) {
+            text += minute + '分'
+        }
+        if (second != 0) {
+            text += second + '秒'
+        }
+        document.getElementById('v-duration').innerText = text
+    }
+
+</script>
+
+<script src="../static/script/video.min.js"></script>
+{{if (eq .WxObj.Title "")}}
+{{else}}
+<script src="https://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
+{{end}}
+<script>
+    var newTime = 0
+    var SeekBar = videojs.getComponent('SeekBar')
+    SeekBar.prototype.getPercent = function (e) {
+        var time = this.player_.currentTime()
+        var percent = time / this.player_.duration()
+        return percent >= 1 ? 1 : percent
+    }
+    /*SeekBar.prototype.handleMouseDown = function (event) {
+        this.player_.currentTime(newTime)
+    }
+    SeekBar.prototype.handleMouseUp = function (event) {
+        /!*newTime = this.calculateDistance(event) * this.player_.duration()
+        if (newTime === this.player_.duration()) {
+            newTime = newTime - 01
+        }*!/
+        this.player_.currentTime(newTime)
+    }*/
+    SeekBar.prototype.handleMouseMove = function (event) {
+        newTime = this.calculateDistance(event) * this.player_.duration()
+        if (newTime === this.player_.duration()) {
+            newTime = newTime - 01
+        }
+        var width = this.calculateDistance(event) * document.querySelector('.vjs-progress-control').clientWidth
+        document.querySelector('.vjs-play-progress').style.width = width + 'px'
+        //this.player_.currentTime(newTime)
+        //this.update(newTime,this.getPercent())
+    }
+    /*var myVideo = videojs('my-video')*/
+    var wrapper = document.querySelector('.video-wrapper')
+    wrapper.onclick = function () {
+
+        var video = document.querySelector('video')
+        if (video.poster) {
+            return
+        }
+        document.getElementById('my-video').style.display = 'block'
+        video.style.display = 'block'
+        video.play()
+        video.poster = '{{.Video.ImgSrc}}'
+
+        //var processBar = document.querySelector('.vjs-progress-control')
+        var processBar = document.querySelector('.vjs-progress-holder')
+        processBar.addEventListener('touchend', function (ev) {
+            var video = document.querySelector('video')
+            video.play()
+            video.currentTime = newTime
+        }, false)
+        processBar.addEventListener('touchstart', function (ev) {
+            var video = document.querySelector('video')
+            video.pause()
+        }, false)
+        /*
+        document.querySelector('.vjs-control-bar').click = function () {
+            alert(1)
+        }
+        processBar.addEventListener('touchmove',function (ev) {
+            ev.preventDefault()
+            return false
+        },false)*/
+
+        /*
+        video.addEventListener('progress',function (ev) {
+            ev.preventDefault
+            return false
+            console.log(ev)
+        })*/
+        /*var supposedCurrentTime = 0;
+        video.addEventListener('timeupdate', function (ev) {
+            if (!video.seeking) {
+                supposedCurrentTime = video.currentTime
+            }
+        })
+        video.addEventListener('seeking', function (ev) {
+            var delta = video.currentTime - supposedCurrentTime
+            if (Math.abs(delta) > 0.01) {
+                console.log('seeking is disabled')
+                video.currentTime = supposedCurrentTime
+            }
+        })
+        video.addEventListener('ended', function (ev) {
+            supposedCurrentTime = 0
+        })*/
+    }
+
+    function isVertical() {
+        if (window.orientation == 180 || window.orientation == 0) {
+            return true
+        }
+        if (window.orientation == 90 || window.orientation == -90) {
+            return false
+        }
+    }
+
+    window.onorientationchange = function (ev) {
+    }
+
+    function playBuff() {
+    }
+
+    function canPlay() {
+    }
+</script>
+<script>
+    {{if (eq .WxObj.Title "")}}
+{{else}}
+    wx.config({
+        debug: false,
+        appId: '{{.WxObj.AppId}}',
+        timestamp:{{.WxObj.Timestamp}},
+        nonceStr: '{{.WxObj.NonceStr}}',
+        signature: '{{.WxObj.Signature}}',
+        jsApiList: ['onMenuShareTimeline', 'onMenuShareAppMessage']
+    })
+    wx.error(function (res) {
+        console.log(res)
+    })
+    wx.ready(function () {
+        wx.onMenuShareTimeline({
+            title: '{{.WxObj.Title}}',
+            link: '{{.WxObj.Link}}',
+            imgUrl: '{{.WxObj.ImgUrl}}',
+            success: function () {
+                $.getJSON("../../article-sharecount-add/" + {{.Article.ArticleId}}, function (data) {
+                    console.log('分享成功了')
+                })
+            },
+            cancel: function () {
+                console.log('取消分享了')
+            }
+        })
+        wx.onMenuShareAppMessage({
+            title: '{{.WxObj.Title}}',
+            link: '{{.WxObj.Link}}',
+            imgUrl: '{{.WxObj.ImgUrl}}',
+            desc: '{{.WxObj.Desc}}',
+            success: function () {
+                $.getJSON("../../article-sharecount-add/" + {{.Article.ArticleId}}, function (data) {
+                    console.log('分享成功了')
+                })
+            }
+        })
+    })
+    {{end}}
+</script>
+</body>
+</html>

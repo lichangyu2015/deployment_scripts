@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>分时图-资料</title>
+    <style>
+        * {
+            font-family: 'Microsoft YaHei' !important;
+            margin: 0;
+            padding: 0;
+            -webkit-touch-callout:none;
+            -webkit-user-select:none;
+            -webkit-tap-highlight-color:transparent;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 62.5%;
+            -ms-touch-action: none;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+            /*overflow: hidden;*/
+        }
+
+        body, ul, li {
+            padding: 0;
+            margin: 0;
+            border: 0;
+        }
+
+        body {
+            font-size: 1.8rem;
+            padding: 1rem;
+            background-color: #0d0d0d;
+            /*overflow: hidden;*/
+        }
+        /*列表*/
+        .mescroll::-webkit-scrollbar{
+            display: none;
+        }
+        .mescroll ul li{
+            padding: .5rem 0;
+            border-bottom: 1px solid rgba(102, 102, 102, 0.38);
+        }
+        .mescroll a{
+            color: #ababab;
+            text-decoration: none;
+            display: block;
+        }
+        .mescroll a .title{
+            font-size: 1.5rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-inline-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .mescroll a .date{
+            font-size: 1.4rem;
+            text-align: right;
+            color: #666;
+        }
+        .empty{
+            font-size: 1.5rem;
+            color: #ababab;
+            text-align: center;
+        }
+        .tabs{
+            margin-bottom: 1rem;
+        }
+        .tabs:after{
+            clear: both;
+            display: block;
+            content: '';
+        }
+        .tabs .tab{
+            font-size: 1.5rem;
+            width: 31%;
+            height: 3rem;
+            line-height: 3rem;
+            border: 1px solid rgba(102, 102, 102, 0.38);
+            border-radius: .4rem;
+            color: #ababab;
+            text-align: center;
+            box-sizing: content-box;
+            cursor: pointer;
+        }
+        .tabs .active{
+            border-color: #23abdf;
+        }
+        .tabs .active a{
+            color: #23abdf;
+        }
+        .tabs a{
+            text-decoration: none;
+            color: #ababab;
+        }
+
+        .contract-content {
+            text-align:justify;
+            text-justify :inter-ideograph;
+            line-height:200%;
+        }
+        .contract-content p {
+            min-height:1em;
+            padding: 5px 0;
+        }
+        .contract-content div {
+            padding: 5px 0;
+        }
+        .contract-content p,
+        .contract-content div,
+        .contract-content span,
+        .contract-content table tr td {
+            font-size: 1.5rem !important;
+            color: #ababab !important;
+            word-wrap: break-word;
+        }
+        .contract-content table {
+            width: 100% !important;
+            margin:auto;
+        }
+        .contract-content table,
+        .contract-content table tr td {
+            border: 1px solid #ababab !important;
+            border-collapse: collapse !important;
+        }
+        .contract-content table[id="first_table"] {
+            table-layout: fixed;
+            word-break: break-all;
+            margin-left: 0px !important;
+        }
+        .contract-content table[id="first_table"],
+        .contract-content table[id="first_table"] tr td {
+            background: none !important;
+            border: none !important;
+        }
+        .contract-content table[id="first_table"] tr td:first-child {
+            color: #666666 !important;
+            padding-left: 5px !important;
+            width: 34.96% !important;
+        }
+        .contract-content table[id="first_table"] tr td:first-child p,
+        .contract-content table[id="first_table"] tr td:first-child div,
+        .contract-content table[id="first_table"] tr td:first-child span{
+            text-align: left !important;
+            color: #666666 !important;
+        }
+        .contract-content table[id="first_table"] tr td:last-child {
+            padding-left: 5px !important;
+            width: 65.04% !important;
+        }
+
+        /* light 皮肤样式 */
+        body.light {
+            background-color: #fff;
+            color: #252525;
+        }
+
+        .light .contract-content table[id="first_table"] tr td:first-child p,
+        .light .contract-content table[id="first_table"] tr td:first-child div,
+        .light .contract-content table[id="first_table"] tr td:first-child span {
+            color: #252525 !important;
+        }
+
+        .light .contract-content p,
+        .light .contract-content div,
+        .light .contract-content span,
+        .light .contract-content table tr td {
+            color: #252525 !important;
+        }
+
+        @media screen and (min-width: 410px) {
+            .contract-content table[id="first_table"] tr td:first-child {
+                width: 29.96% !important;
+            }
+            .contract-content table[id="first_table"] tr td:last-child {
+                width: 70.04% !important;
+            }
+        }
+    </style>
+{{/*<link rel="stylesheet" href="../static/script/mescroll.min.css">*/}}
+</head>
+<body id="allBody">
+{{if eq .TabId "contract"}}
+<div class="contract-content">{{.Body | unescaped}}</div>
+{{end}}
+<script src="../static/script/zepto.min.js"></script>
+<script>
+    // 设置换肤样式
+    function GetUrlParamsValues(params) {
+        return "day";
+        var query = window.location.search.substring(1);
+        var vars = query.split("&");
+        for (var i = 0; i < vars.length; i++) {
+            var pair = vars[i].split("=");
+            if (pair[0] == params) {
+                return pair[1];
+            }
+        }
+        return "";
+    }
+
+    var THEME = GetUrlParamsValues("skin")
+    var IS_THEME_LIGHT = THEME === 'day'
+
+    $(document).ready(function() {
+        $(document.body).addClass(IS_THEME_LIGHT ? 'light' : '')
+    })
+</script>
+<script>
+    var contractType = {{.ContractType}}
+    var interfaceKey = {{.Key}};
+    var interfaceSecret = {{.Secret}};
+    var interNum = {{.InterNum}};
+    function aContract(){
+        if (contractType == "opt"){
+            $.ajax({
+                type: 'GET',
+                url: '../contract-info/{{.Species}}?type={{.ContractType}}&exchangeId={{.ExchangeId}}',
+                headers:{
+                    "Key":interfaceKey,
+                    "Secret":interfaceSecret,
+                    "InterNum":interNum
+                },
+                async:true,
+                dataType:"html",
+                success: function (result) {
+                    $('#allBody').html(result);
+                }
+
+            });
+        }else{
+            $.ajax({
+                type: 'GET',
+                url: '../contract-info/{{.Species}}',
+                headers:{
+                    "Key":interfaceKey,
+                    "Secret":interfaceSecret,
+                    "InterNum":interNum
+                },
+                async:true,
+                dataType:"html",
+                success: function (result) {
+                    $('#allBody').html(result);
+                }
+            });
+        }
+    }
+
+    $(function () {
+        //aContract()
+    })
+</script>
+{{/*<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/mescroll.min.js"></script>
+<script>
+    $(function () {
+        var curNavIndex = 0
+        var column = {{ . }};
+        if (column == 2){
+            $('.active').removeClass('active')
+            $('#laws').addClass('active')
+        }
+        var mescrollArr = new Array(1);
+        mescrollArr[0] = initMescroll("mescroll0", "dataList0");
+        function initMescroll(mescrollId, clearEmptyId) {
+            var mescroll = new MeScroll(mescrollId, {
+                up: {
+                    callback: getListData, //上拉回调,此处可简写; 相当于 callback: function (page) { getListData(page); }
+                    noMoreSize: 4, //如果列表已无数据,可设置列表的总数量要大于半页才显示无更多数据;避免列表数据过少(比如只有一条数据),显示无更多数据会不好看; 默认5
+                    empty: {
+                        tip: "暂无相关数据~"
+                    },
+                    clearEmptyId: clearEmptyId, //相当于同时设置了clearId和empty.warpId; 简化写法;默认null
+                    toTop: { //配置回到顶部按钮
+                        src: "../res/img/mescroll-totop.png", //默认滚动到1000px显示,可配置offset修改
+                        //offset : 1000
+                    }
+                }
+            });
+            return mescroll;
+        }
+        function getListData(page) {
+            var dataIndex = curNavIndex;
+            getListDataFromNet(dataIndex, page.num, page.size, function (pageData) {
+                mescrollArr[dataIndex].endSuccess(pageData.length);
+
+                //设置列表数据
+                setListData(pageData, dataIndex);
+            }, function () {
+                mescrollArr[dataIndex].endErr();
+            });
+        }
+        function setListData(pageData, dataIndex) {
+            var listDom = document.getElementById("dataList" + dataIndex);
+            for (var i = 0; i < pageData.length; i++) {
+                var pd = pageData[i];
+                var date = new Date(pd.PublishDate)
+                var _ = (date.getMonth()+1)+'月'+date.getDay()+'日'
+                var str = '<a class="" href="../info/' + pd.ArticleId + '"><div class="title">' + pd.Title + '</div>'
+                        +'<div class="date">' + _ + '</div></a>'
+
+                var liDom = document.createElement("li");
+                liDom.innerHTML = str;
+                listDom.appendChild(liDom);
+            }
+        }
+        function getListDataFromNet(curNavIndex,pageNum,pageSize,successCallback,errorCallback) {
+            setTimeout(function () {
+                $.ajax({
+                    type: 'GET',
+                    url: '../refresh-notices?pageSize='+pageSize+'&page='+pageNum+'&column='+column,
+                    dataType: 'json',
+                    success: function(data){
+                        data = data.Object
+                        successCallback(data);
+                    },
+                    error: errorCallback
+                });
+            },500)
+        }
+    })
+</script>*/}}
+
+</body>
+</html>

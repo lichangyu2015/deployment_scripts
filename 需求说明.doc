@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<w:wordDocument xmlns:w="http://schemas.microsoft.com/office/word/2003/wordml" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:sl="http://schemas.microsoft.com/schemaLibrary/2003/core" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:st1="urn:schemas-microsoft-com:office:smarttags" xmlns:aml="http://schemas.microsoft.com/aml/2001/core" xmlns:wx="http://schemas.microsoft.com/office/word/2003/auxHint">
+  <w:body>
+    <w:p><w:r><w:t>需求说明（反向梳理）</w:t></w:r></w:p>
+    <w:p><w:r><w:t>1. 背景与范围</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 提供全量部署（Full Deployment/02.App）与增量部署（Incremental Deployment/02.App）两套脚本，用于服务组件的安装、升级与补丁分发。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 组件范围：message_manage_server、miniinfo、minimanage、collection、message_distribution、control_script、nginx、simulateTrade 等。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>2. 环境要求</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 操作系统：信创-麒麟 v10 SP2 或 CentOS 7.6（兼容 bash/sh 环境）。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- Python 版本：2.6+ 或 3.x（建议 Python 3）。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 权限：需具备基础文件写权限；禁止使用 root 账户执行。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>3. 安全性强化</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 支持多用户使用脚本，但每次执行的用户必须与脚本所在路径包含的用户名一致：示例：/home/dfitc/... 路径必须由 dfitc 用户执行。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 校验失败或检测到 root 时立即退出。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>4. 配置输入</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 全量：hosts.ini（base_dir、source_file、组件开关、组件安装路径）。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 增量：incremental_hosts.ini（base_dir、source_file、组件开关、组件安装路径、组件原始路径 original_path、统一备份目录 backup_base_path）。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>5. 组件源发现与 app.tar 处理（全量/增量一致）</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 搜索顺序：</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  1) assets 下同名目录；</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  2) assets 根目录下同名 zip；</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  3) 解压 app.tar 至 assets/app；</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  4) 在 assets/app 内查找同名目录；</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  5) 在 assets/app 内查找同名 zip 并解压。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 未找到对应目录或压缩包则报错退出。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>6. 全量部署行为</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- base_dir 若存在且非空，会提示确认后清空并重建；不做任何备份。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 组件复制：按配置启用的组件复制到安装路径。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- Nginx 必要改写（否则退出）：</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * nginx/conf/nginx.conf 中 location /file/ 的 root 统一为 &lt;base_dir&gt;/miniinfo/bin，至少替换 2 处。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * location /.well-known/pki-validation/ 的 root 改为 &lt;base_dir&gt;。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * location /minitrade 的 alias 改为 &lt;base_dir&gt;/simulateTrade/。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- miniinfo 配置改写：conf/mini_info.toml 的 sign_url_prefix、mini_server_path 指向 &lt;base_dir&gt;/miniinfo/bin。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- minimanage 配置改写：conf/mini_server.toml 的 dir 指向 base_dir 同级 db_backup，upload_dir 和 mini_server_path 指向 &lt;base_dir&gt;/miniinfo/bin。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 敏感信息替换：message_manage_server、miniinfo、minimanage、collection 的数据库账号/密码做正则安全替换。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>7. 增量部署行为</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 启动前校验 original_path：列出缺失/空目录，询问是否继续。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 备份：对存在的原始目录复制到 backup_base_path/back_up_时间戳/组件名/；失败的组件跳过并告警。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 部署：清空目标安装路径后复制新版本组件文件。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 组件专项还原：</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * miniinfo：还原 conf/、bin/log。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * minimanage：还原 conf/、bin/log。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * collection：还原 conf/。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * message_manage_server：还原 message_server/conf、message_server/log。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * nginx：不改写 nginx.conf，只替换二进制/静态文件。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * control_script：仅做目录扁平化，不再二次清空或复制。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * message_distribution、simulateTrade：无额外处理。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- legacy simulateTrade 路径清理：</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * 当前正式安装路径为 &lt;base_dir&gt;/minitrade/simulateTrade。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * 若检测到历史遗留的 &lt;base_dir&gt;/simulateTrade 目录（路径不同于当前安装路径），在清空并复制新版本前会先递归删除该旧目录，避免遗留文件影响部署。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>  * 若旧目录不存在则跳过，不影响后续流程。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>8. 日志</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 全量/增量均在各自项目下的 log/ 目录生成 deploy_app_时间戳.log。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>9. 失败与退出条件</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 运行用户为 root 或与路径用户不一致。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 缺少必需配置（如 base_dir、source_file）。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 组件未找到对应目录/压缩包。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 全量 Nginx 关键配置改写未满足要求（直接退出）。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>10. 边界与兼容性</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- 支持 Python 2/3，适配 Linux 环境的大小写和路径分隔符差异。</w:t></w:r></w:p>
+    <w:p><w:r><w:t>- app.tar 解压目标固定为 assets/app，避免污染 assets 根目录。</w:t></w:r></w:p>
+    <w:sectPr/>
+  </w:body>
+</w:wordDocument>

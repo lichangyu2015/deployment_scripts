@@ -1,0 +1,142 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content = "width=device-width, target-densitydpi=high-dpi, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta content="telephone=no" name="format-detection" />
+    <meta name="keywords" content="seokeywords"/>
+    <meta name="description" content="seodescription"/>
+    <title id="titleTxt">图集 - </title>
+    <style>
+        ul,li{margin:0;padding:0;}
+
+
+
+        div.imgbox{width:98vw;height:30vh;overflow:hidden;margin:0 auto;}
+        div.imgbox ul{clear:both;width:10vw; }
+        div.imgbox ul li{float:left;width:98vw;height:30vh;overflow:hidden;text-align:center;}
+        div.imgbox ul li img{width:100%;height:100%;}
+        #page{color:red;}
+
+        .wrapper {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background-color: #000000;
+        }
+
+
+        .span-font-left {
+            font-size: 30px;
+            font-weight: bold;
+            color: red;
+        }
+
+        .span-font-right {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .span-font-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .span-font-content {
+            font-size: 14px;
+            color: white;
+            top:0;
+        }
+
+        .pic-id {
+            position: fixed;
+            bottom: 20vh;
+            margin: auto;
+        }
+
+        .pic-content {
+            position: fixed;
+            bottom: 12vh;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="imgbox" style="position: fixed;left:0;top:0; right: 0;bottom: 0;margin: auto;">
+    <ul>
+{{range .}}
+    <li><img src="{{.ImgSrc}}"></img></li>
+{{end}}
+
+    </ul>
+</div>
+
+<div class="pic-id">
+    <span id="page" class="span-font-left">1</span><span class="span-font-right" id="span-right"></span>
+    {{/*<div>
+        <span class="span-font-title">习近平出席博鳌论坛开幕式</span>
+    </div>*/}}
+
+</div>
+<div class="pic-content" style="width: 95%;height: 8%">
+{{range .}}
+    <span class="span-font-content" id="{{.ImgOrder}}" style="display: none">{{.ImgDesc}}</span>
+{{end}}
+</div>
+
+<script src="../../static/script/zepto.min.js"></script>
+<script src="../../static/script/mggScrollImg.js"></script>
+<script>
+    (function(){
+        /*
+            注意：$.mggScrollImg返回的scrollImg对象上有
+                    next，prev，go三个方法，可以实现外部对滚动索引的控制。
+            如：scrollImg.next();//会切换到下一张图片
+                scrollImg.go(0);//会切换到第一张图片
+        */
+        var album = {{.}};
+        $('#span-right').text('/'+album.length);
+        $('#titleTxt').text('图集-'+album[0].ArticleId);
+        //$('#albumDesc').text(album[0].ImgDesc);
+        $('#' + album[0].ImgOrder).show();
+
+        var scrollImg = $.mggScrollImg('.imgbox ul',{
+            loop : false,//循环切换
+            auto : false,//自动切换
+            callback : function(ind){//这里传过来的是索引值
+                $('#page').text(ind+1);
+                changeDesc(ind);
+            }
+        });
+    })()
+
+    function changeDesc(index) {
+        //alert(index);
+        var albumtemp = {{.}};
+
+
+        for(var i=0;i<albumtemp.length;i++){
+            //var idkey = $('#' + albumtemp[i].ImgOrder).attr("id")
+            if(i == index){
+                $('#' + albumtemp[i].ImgOrder).show();
+                for(var j=0;j<albumtemp.length;j++){
+                    if(i!=j){
+                        $('#' + albumtemp[j].ImgOrder).hide();
+                    }
+                }
+            }
+        }
+
+
+    }
+</script>
+</body>
+</html>

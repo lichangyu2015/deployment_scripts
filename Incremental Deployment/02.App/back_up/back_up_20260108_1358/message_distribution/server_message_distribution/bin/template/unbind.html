@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>{{.CompanyName}}</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/css/business.css" rel="stylesheet">
+    <link href="/static/css/slidercaptcha.css" rel="stylesheet">
+    <script type="text/javascript" src="/static/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="/static/custom/setting.js"></script>
+    <script type="text/javascript" src="/static/custom/jsencrypt.js"></script>
+    <script type="text/javascript" src="/static/business.js"></script>
+    <script type="text/javascript" src="/static/sm3-intra.js"></script>
+    <script type="text/javascript" src="/static/jquery.base64.js"></script>
+    <script type="text/javascript" src="/static/md5.js"></script>
+    <script type="text/javascript" src="/static/longbow.slidercaptcha.js"></script>
+</head>
+<body>
+<div class="container">
+    <h2 class="title page-title"><b>资金账号解绑</b></h2>
+    <div class="login-container">
+        <div class="slidercaptcha card" hidden>
+            <div class="card-header">
+                <span id="securityTitle" style="font-size: 18px;">请完成安全验证！</span>
+                <i class="refreshIcon fa fa-repeat" onclick="captchaReset()"></i>
+            </div>
+            <div class="card-body">
+                <div id="slideCaptcha"></div>
+            </div>
+        </div>
+        <form class="form-content">
+            <div class="mobile-verify-login">
+                <div class="col-container">
+                    <input name="accountNo" id="accountNo" type="text" class="business-input" style="width: 100%;"
+                           placeholder="请输入您的资金账号" aria-label="accountNo" aria-describedby="basic-addon1"
+                           onkeyup="value=value.replace(/[^A-Za-z0-9]/g,'')"
+                           oninput="checkAccountNo(this.value);if(this.value.length > 16) this.value = this.value.slice(0,16)">
+                    <div class="invalid-custom invalid-feedback fade hide">
+                        资金账号不能为空
+                    </div>
+                </div>
+                <div class="col-container">
+                    <input name="password" id="password" type="password" class="business-input" style="width: 100%;"
+                           placeholder="请输入您的交易密码" aria-label="password" aria-describedby="basic-addon2"
+                           oninput="checkPassword(this.value);if(this.value.length > 20) this.value = this.value.slice(0,20)">
+                    <div class="invalid-custom invalid-feedback fade hide">
+                        交易密码不能为空
+                    </div>
+                </div>
+                <div class="verify-code-container">
+                    <input name="captchaDigits" type="text" class="business-input" placeholder="请输入图形验证码" aria-label="CaptchaDigits"
+                           id="captchaDigits"
+                           onkeyup="value=value.replace(/[^0-9]/g,'')"
+                           aria-describedby="basic-addon2"
+                           maxlength="4" oninput="checkCaptchaDigits(this.value);if(this.value.length > 4) this.value = this.value.slice(0,4)">
+                    <div class="invalid-custom invalid-feedback fade hide">
+                        图形验证码格式不正确
+                    </div>
+                    <a  href="#" role="button">
+                        <img id="captcha" style="width: 38%;margin-top: -0.4rem;height: 2rem;" src="/captcha/{{.CaptchaId}}.png" alt="Captcha image">
+                    </a>
+                    <input type="hidden" name="captchaId" value="{{.CaptchaId}}">
+                </div>
+                <input type="hidden" name="AccessToken" value="{{.AccessToken}}">
+                <input type="hidden" name="OpenId" value="{{.OpenId}}">
+                <input type="hidden" name="salt" id="salt" value="{{.Salt}}">
+            </div>
+            <p></p>
+
+            <button id="submit" type="button" class="btn btn-secondary business-btn" disabled="disabled"
+                style="background-color: #6c757d;opacity: 100%;border-color: unset">提交</button>
+        </form>
+    </div>
+    <br><br><br><br><br><br>
+    <div class="card-footer">
+        <span style="color: #A9A9A9">{{.FilingName}}</span>
+        <a href="{{.FilingUrl}}" target="_blank" style="color: #A9A9A9;font-size: 13px">{{.FilingNo}}</a>
+    </div>
+</div>
+
+<style>
+    body {
+        font-size: 12px;
+    }
+
+    .verify-code-container input  {
+        width: 60%;
+    }
+
+    .alert-container {
+        position: absolute;
+        width: 100%;
+        top: 3.5rem
+    }
+
+    .alert {
+        font-size: 0.8rem;
+    }
+
+    .alert button.close {
+        padding: 0.55rem 1.25rem;
+    }
+
+    .invalid-custom {
+        position: absolute;
+        font-size: 0.7rem;
+    }
+
+    .login-container {
+        position: relative;
+        margin: 2rem auto;
+    }
+
+    .login-container .card-header h5 {
+        margin-bottom: 0px;
+    }
+
+    .login-container .card-body form {
+        font-size: 1rem;
+        margin-top: 5%;
+    }
+
+    .login-container .card-body {
+        height: 30px;
+    }
+
+    .login-container .input-group-custom .prepend div {
+        left: 2rem;
+        top: 0.5rem;
+    }
+
+    .login-container p {
+        color: red;
+        text-align: center;
+        font-size: 0.8rem;
+    }
+
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none !important;
+    }
+
+    input::-webkit-outer-spin-button {
+        -webkit-appearance: none !important;
+    }
+
+    input[type='number'] {
+        -moz-appearance: textfield !important;
+    }
+
+    .slidercaptcha {
+        margin: 0 auto;
+        width: 280px;
+        height: 155px;
+        border-radius: 4px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.125);
+        margin-top: 2rem;
+    }
+
+    .slidercaptcha .card-body {
+        padding: 0rem;
+    }
+
+    .slidercaptcha canvas:first-child {
+        border-radius: 4px;
+        border: 1px solid #e6e8eb;
+    }
+
+    .slidercaptcha.card .card-header {
+        background-image: none;
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .refreshIcon {
+        margin-right: 20px;
+        margin-top: 20px;
+    }
+
+    .card-footer {
+        position: fixed;
+        right: 15px;
+        left: 15px;
+        bottom: 15px;
+        background-color: #595959;
+        color: white;
+        /*width: 100%;*/
+        font-size: 13px;
+    }
+    .card-footer:last-child {
+        border-radius: unset;
+    }
+    @media (min-aspect-ratio: 13/20) {
+        .card-footer {
+            display: none;
+        }
+    }
+</style>
+<script>
+    //警告框
+    var clearId;
+    var $captcha;
+
+    function captchaReset() {
+        $captcha.sliderCaptcha('reset');
+    }
+
+    var captchaId;
+    var imageEnable = true;
+    let alertFunc = function (msg) {
+        closeAlert = function () {
+            if (clearId) {
+                clearTimeout(clearId)
+            }
+            if ($('.alert').length > 0) {
+                $('.alert').alert('close')
+            }
+        };
+        closeAlert()
+        var alertHtml = '<div class="alert-container d-flex justify-content-center">' +
+            '<div class="alert alert-danger alert-dismissible fade show" role="alert">' + msg +
+            '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+            '<span aria-hidden="true">&times;</span>' +
+            '</button>' +
+            '</div></div>';
+        $('body').append(alertHtml)
+        clearId = setTimeout(closeAlert, 5000)
+    };
+    //刷新验证码
+    $('#captcha').click(function(evObj){
+        if (imageEnable == false) {
+            return false
+        }
+        $('#captchaDigits').val("")
+        if(captchaId) {
+            $("img#captcha").attr("src", "/captcha/" + captchaId + ".png")
+            $("input[name=captchaId]").attr("value", captchaId)
+            captchaId = null
+        } else {
+            UML.setSrcQuery($("img#captcha"), "reload=" + (new Date()).getTime())
+            return false
+        }
+    });
+
+    function checkAccountNo(value) {
+        var vm = $("#submit")
+        if (value.length > 0 && $('#password').val().length > 0 && $('#captchaDigits').val().length >= 4){
+            vm.removeAttr("disabled")
+            vm.css("background-color","#007BFF")
+        } else {
+            vm.attr("disabled", "")
+            vm.css("background-color","#6C757D")
+            $('p').text("")
+        }
+    }
+
+    function checkPassword(value) {
+        var vm = $("#submit")
+        if (value.length > 0 && $('#accountNo').val().length > 0 && $('#captchaDigits').val().length >= 4){
+            vm.removeAttr("disabled")
+            vm.css("background-color","#007BFF")
+        } else {
+            vm.attr("disabled", "")
+            vm.css("background-color","#6C757D")
+            $('p').text("")
+        }
+    }
+
+    function checkCaptchaDigits(value) {
+        var vm = $("#submit")
+        if (value.length >= 4) {
+            $.post("/image/captcha?",
+                $('form').serialize(),
+                resHandler,
+                "json"
+            )
+            function resHandler(data, status, xhr) {
+                if (status == "success") {
+                    if (data.Error) {
+                        $('p').text(data.Error)
+                        return
+                    } else {
+                        $('p').text("")
+                        if ($('#accountNo').val().length > 0 && $('#password').val().length > 0) {
+                            vm.removeAttr("disabled")
+                            vm.css("background-color","#007BFF")
+                        } else {
+                            vm.css("background-color","#6C757D")
+                            vm.attr("disabled", "")
+                        }
+                    }
+                } else {
+                    console.error("失败", data)
+                }
+            }
+        } else {
+            vm.attr("disabled", "")
+            vm.css("background-color","#6C757D")
+            $('p').text("")
+        }
+    }
+
+    $('#accountNo').on('keydown',function(value){
+        if (value != undefined && value.keyCode === 8) {
+            return
+        }
+    })
+
+    $('#password').on('keydown',function(value){
+        if (value != undefined && value.keyCode === 8) {
+            return
+        }
+    })
+
+    $('#captchaDigits').on('keydown',function(value){
+        if (value != undefined && value.keyCode === 8) {
+            return
+        }
+    })
+
+    //表单校验
+    let checkFormItem = function (valid, vm) {
+        if (!valid) {
+            vm.removeClass("is-valid")
+            vm.addClass("is-invalid")
+            vm.parent().find('.invalid-custom').removeClass('hide')
+            vm.parent().find('.invalid-custom').addClass('show')
+        } else {
+            vm.addClass("is-valid")
+            vm.removeClass("is-invalid")
+            vm.parent().find('.invalid-custom').removeClass('show')
+            vm.parent().find('.invalid-custom').addClass('hide')
+        }
+    }
+
+    $('input[name=accountNo]').blur(function () {
+        let vm = $(this)
+        checkFormItem(vm.val() != "", vm)
+    });
+
+    $('input[name=password]').blur(function () {
+        let vm = $(this)
+        checkFormItem(vm.val() != "", vm)
+    });
+
+    //图形验证码
+    $('input[name=captchaDigits]').blur(function() {
+        let reg = /^(\d{4})$/
+        let vm = $(this)
+        checkFormItem(vm.val() != "" && vm.val().match(reg), vm)
+    });
+
+    $('#submit').click(function (evObj) {
+        let accountNo = $("input[name=accountNo]")
+        let password = $("input[name=password]")
+        let captchaDigits = $("input[name=captchaDigits]")
+        if (accountNo.val() == "") {
+            accountNo.blur()
+            return false
+        } else if (password.val() == "") {
+            password.blur()
+            return false
+        } else if (captchaDigits.val() == "") {
+            captchaDigits.blur()
+            return false
+        } else if ($('.is-invalid').length > 0) {
+            return false
+        }
+        $(".slidercaptcha").removeAttr("hidden")
+        $(".form-content").attr("hidden","true")
+        $captcha = $('#slideCaptcha').sliderCaptcha({
+            repeatIcon: 'fa fa-redo',
+            setSrc: function () {
+                return '/static/images/Pic' + Math.round(Math.random() * 23) + '.jpg';
+            },
+            onSuccess: function () {  //成功事件
+                $("#securityTitle").text("安全验证已通过！");
+                setTimeout(function () {
+                    $(".form-content").removeAttr("hidden")
+                    $(".slidercaptcha").attr("hidden","true");
+                    captchaReset()
+                    $("#securityTitle").text("请完成安全验证！");
+                    imageEnable = false
+                    let accountNo = $.base64.encode(Utf8Encode($('#salt').val() + $('#accountNo').val()));
+                    let password = sm3Digest($('#password').val());
+                    let openId = $("input[name=OpenId]").val()
+                    $.post("/unbind?",{
+                            accountNo: accountNo,
+                            password: password,
+                            openId: openId,
+                        },
+                        resHandler,
+                        "json"
+                    )
+                    function resHandler(data, status, xhr) {
+                        if (status == "success") {
+                            if (data.errorCode != null && data.errorCode != "" && data.errorCode == "00000000") {
+                                $(location).attr('href', "/unbinding/success")
+                            } else {
+                                $('p').text(data.errMsg)
+                                imageEnable = true
+                            }
+                        } else {
+                            console.error("失败", data)
+                        }
+                    }
+                }, 500);
+            }
+        });
+    });
+</script>
+</body>
+</html>

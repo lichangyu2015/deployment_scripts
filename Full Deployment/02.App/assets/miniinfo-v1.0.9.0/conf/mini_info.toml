@@ -1,0 +1,347 @@
+﻿[server]
+host = "localhost"
+#会话超时时间单位分钟 默认值30
+cookie_expire = 30
+#http服务端口号
+port = 8081
+#tcp端口号
+tcp_port = 6635
+#tcp连接超时时间单位ms
+tcp_timeout = 1000
+#tcp发送失败重试次数
+tcp_retry_times = 3
+#是否使用后台接口权限校验
+authenticator = true
+#是否使用加密配置文件
+encode = false
+#是否启用授权（针对APP接口）
+isInterfaceAuth = true
+#allow cors
+cors = true
+allow_cors = ["http://localhost","http://localhost:8080","https://nginx_domain_name:18888","https://nginx_domain_name:18887"]
+#加解密算法SM2,RSA、DES、BASE64....
+decrypt_mode="RSA"
+
+[log]
+#log level info<warn<error
+level = "info"
+info = "log/info.log"
+error = "log/error.log"
+#log print to console
+console = true
+daily = true
+spec="0 */1 * * *"
+
+[db]
+db_type="mysql"
+db_name="inner.db"
+db_url="root:password%@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+max_idle_conns = 100
+max_open_conns = 100
+xone_db_type="mysql"
+xone_db_name="inner.db"
+xone_db_url="root:password@tcp(127.0.0.1:3306)/xone_boss?charset=utf8"
+max_xone_idle_conns = 100
+max_xone_open_conns = 100
+show_sql=true
+
+[upload]
+#upload file path
+upload_dir = "file"
+limit_size = 120000
+#photo upload size limit 10MB
+photo_limit_size = 10485760
+video_limit_size = 52428800
+image_suffix = ".jpg,.png"
+file_suffix = ".txt,.doc,.docx,.csv,.xls,.xlsx,.pdf,.ppt,.pptx,.pps,.ppsx"
+video_suffix = ".mp4"
+audio_suffix = ".aac,.mp3"
+
+[holiday]
+holidayDate = "20250101,20250128,20250129,20250130,20250131,20250203,20250204,20250404,20250501,20250505,20250602,20251001,20251002,20251003,20251006,20251007,20251008"
+
+[access_url]
+#相对url访问时要拼接的host地址前缀
+access_resource_host = "https://nginx_domain_name:18888"
+
+[cache]
+redisAddr = "127.0.0.1:6379"
+Pwd = "Fip@cachE#0323%"
+
+[oth_server]
+user_url = "http://localhost:8085/"
+
+[department]
+app_name = "**期货小程序"
+#admin账号缺省的组织机构编码
+admin_default_org_code = "1000"
+#总部(headquarters)的组织机构编码1
+hq_org_code = "1000"
+#总部(headquarters)的组织机构编码2
+hq_org_code2 = "8888"
+official_account_name="**期货公众号"
+
+[ecode]
+common_path="./ecode/ecode_common.json"
+business_path="./ecode/ecode_info.json"
+
+[prefix]
+sign_url_prefix = "/home/dfitc/xone-mtp/server_mini/miniinfo/bin"
+
+[xone]
+#是否自动同步掌厅业务到X1柜台
+mb_auto_sync_x1 = true
+#柜台http同步服务接口地址
+xone_server="http://124.93.32.65:52010/fundhandler"
+#合适的交易日
+trade_date="20240308"
+#账号绑定接口[由公众号服务提供]
+xone_binding_api_url="http://127.0.0.1:6716/api/miniProgram/account/binding"
+#手机号绑定接口[由公众号服务提供]
+xone_phone_number_binding_api_url="http://127.0.0.1:6716/api/miniProgram/phone-number/binding"
+#是否启用查询x1合约数据缓存
+cache_x1_contract_enable = true
+#查询x1合约数据缓存有效时间（秒）
+cache_x1_contract_expire = 3600
+#公众号账号绑定接口(由公众号服务提供)
+officialaccount_binding_api_url = "http://127.0.0.1:6716/account/newBinding/HandleBanging"
+#公众号授权页面Url
+officialaccount_auth_url = "https://open.weixin.qq.com/connect/oauth2/authorize?appid=wx*****&redirect_uri=https://weixin.*****qh.com/login&response_type=code&scope=snsapi_userinfo&state=STATE#wechat_redirect"
+#[公众号服务地址message_manage_server地址]
+xone_address="http://127.0.0.1:6711"
+
+[wechat]
+#微信查询session接口
+wechat_login_api_url = "https://api.weixin.qq.com/sns/jscode2session"
+#微信验证手机号接口
+wechat_get_user_phone_number_url = "https://api.weixin.qq.com/wxa/business/getuserphonenumber"
+#客户的微信小程序账号appid和secret
+wechat_login_appid  = "wx26****************"
+wechat_login_secret = "d4fd931c8***************"
+wechat_grant_type = "authorization_code"
+#刷新accesstoken的运行模式：主MASTER(含单机版)、从SLAVE。
+access_token_update_mode = "MASTER"
+#微信查询用户token接口(稳定版接口,使用POST方式)
+access_token_api_url = "https://api.weixin.qq.com/cgi-bin/stable_token"
+#微信查询用户token接口(GET方式)
+#access_token_api_url = "https://api.weixin.qq.com/cgi-bin/token"
+#web接口的访问方式，GET、POST、PUT等
+#access_token_api_method = "GET"
+access_token_api_method = "POST"
+#access token有效期 （单位：秒），在期满前需要再次刷新
+access_token_expire = 7200
+#微信查询user_id_key接口
+user_id_key_api_url = "https://api.weixin.qq.com/cityservice/face/identify/getuseridkey"
+#微信查询用户信息接口
+verify_user_api_url = "https://api.weixin.qq.com/cityservice/face/identify/getinfo"
+#查询人脸识别上传的视频接口(若为空则不下载人脸识别视频)
+face_identify_video_api_url = "https://api.weixin.qq.com/cityservice/face/identify/getvideo"
+#人脸识别数据上传路径
+video_dir = "/file/identifyvideo"
+mini_server_path = "/home/dfitc/xone-mtp/server_mini/miniinfo/bin"
+#微信身份校验是否强制进行,用在绑定及掌厅业务中。true校验，false不校验
+wx_identify_before_binding = true
+#微信身份证识别接口OCR
+idcard_ocr_api_url = "https://api.weixin.qq.com/cv/ocr/idcard"
+#微信银行卡识别接口OCR
+bankcard_ocr_api_url = "https://api.weixin.qq.com/cv/ocr/bankcard"
+#根据卡号查银行信息接口
+bankinfo_query_api_url ="https://api.weixin.qq.com/shop/funds/getbankbynum"
+
+[enterprise_wechat]
+#企微 access token有效期 （单位：秒），在期满前需要再次刷新，若为0或空则不运行定时刷新
+access_token_expire = 7200
+#企微 企业ticket有效期 （单位：秒），在期满前需要再次刷新，若为0或空则不运行定时刷新
+enterprise_ticket_expire = 7200
+#企微 应用ticket有效期 （单位：秒），在期满前需要再次刷新，若为0或空则不运行定时刷新
+application_ticket_expire = 7200
+# 参见https://developer.work.weixin.qq.com/document/path/97164
+enterprise_wc_access_token_api_url="https://qyapi.weixin.qq.com/cgi-bin/gettoken"
+#企微的appid(客户的)
+corpid="wx4745************"
+corpsecret="Vp6RfJ_iT****-******_******************"
+#应用的appid
+agentid="1000023"
+#获取应用的jsapi_ticket
+application_jsapi_ticket_api_url="https://qyapi.weixin.qq.com/cgi-bin/ticket/get"
+#获取企业的jsapi_ticket
+enterprise_jsapi_ticket_api_url="https://qyapi.weixin.qq.com/cgi-bin/get_jsapi_ticket"
+#查询外部联系人信息 for unionId
+query_externaluserinfo_api_url="https://qyapi.weixin.qq.com/cgi-bin/externalcontact/get"
+#发送企微微信组消息接口[post]
+send_group_message_api_url="https://qyapi.weixin.qq.com/cgi-bin/webhook/send"
+#获取企业客服url接口
+get_kf_url = "https://qyapi.weixin.qq.com/cgi-bin/kf/add_contact_way"
+#获取企业客服列表接口
+get_kf_account_list = "https://qyapi.weixin.qq.com/cgi-bin/kf/account/list"
+#企业客服读取消息接口
+get_kf_msg_list = "https://qyapi.weixin.qq.com/cgi-bin/kf/sync_msg"
+#企业客服获取客户基础信息接口
+get_kf_customer_list = "https://qyapi.weixin.qq.com/cgi-bin/kf/customer/batchget"
+#企微微信组聊天机器人key
+qywx_group_robot_key="e6bd37fc-2ab8-4617-*****-***********"
+#企业微信业务通知消息模板1
+qywx_group_notify_template = "客户{1}【资金账号{2}】提交{3}业务办理，申请编号{4}，请及时查看处理"
+#企业微信业务通知消息模板2
+qywx_group_notify_template2 = "客户{1}提交{3}业务办理，申请编号{4}，请及时查看处理"
+#企业微信客服事件token
+qywx_token="C2V25EUGKe"
+#企业微信客服事件aes_key
+qywx_aes_key="IHBPi2MNWGJ*******************"
+#企业微信客服聊天场景值
+qywx_kf_chat_scene="scene-kf-chat"
+
+
+#资讯展示中的配置
+[article]
+#水印设置
+water_marked_text = "www.futureqh.com"
+water_marked_image = "../static/img/hyqh_watermark.png"
+#需要配置水印的栏目
+columns_with_watermarked="1-1,1-2,1-3,1-4,1-5,1-6,1-7,2-1,2-2,2-3,2-4,2-5,3-1,3-2,3-3,4-1,4-2,4-3,4-4,5-1,5-2"
+#每次点击阅读数增加数值最大范围
+views_inc_max_range = 10
+#第三方提供的查询关联资讯接口访问签名
+hyqh_appid ="x5mQ***********"
+hyqh_secret ="bbfb*****************"
+pem_path = "/home/dfitc/xone-mtp/server_mini/miniinfo/bin/public-key.pem"
+#缺省文章来源
+DefaultOrigin = "**期货"
+
+
+[cronTask]
+#查询全部合约定时任务——周一至五.晚间20：30更新，任务完成后还要触发删除过期合约的任务
+query_contract_from_x1 = "0 30 20 * * 1,2,3,4,5"
+filter_expired_contract = "0 34 20 * * 1,2,3,4,5"
+#针对行情推荐合约功能，定时从行情代理查询行情快照，目前针对期货查询。开盘时段每小时查询一次
+#热门合约功能，定时计算查询行情快照，默认每二十秒查询一次
+query_quot_snapshot = 1
+#热门合约功能，涨跌幅判断阈值，默认2%
+chg = 2
+#热门合约最大数量
+maxContract = 10
+#热门合约订阅普通合约
+subNormalContract = false
+#热门合约功能，行情源的IP地址
+[proxy]
+ipAddr = "172.23.1.2"
+port = 6001
+
+[LiveBoardcast]
+#鹅直播的ID
+xiaoeAppId = ""
+
+[sms]
+#冻结时间 单位秒
+freeze_time = 600
+#短信发送次数 单位次数 当超限后,就冻结1800秒
+duration_send_time = 20
+#最大发送时间窗口 比如半小时超过20次在开始冻结冻结时间发送函数  单位秒
+duration_max_time = 300
+#短信验证码有效时间 单位秒
+valid_time = 300
+#短信发送错误次数 单位次数
+wrong_time = 3
+#短信验证码发送间隔 单位秒
+send_time = 60
+sms_platform="msg_51welink"
+
+
+[msg_mengwang]
+#梦网——账号配置
+apiurl = "http://****/sms/v2/std/single_send"
+pwd = ""
+userid = ""
+name = "**期货"
+
+
+[msg_51welink]
+#微网通联短信平台——账号配置
+apiurl = "https://api.51welink.com/EncryptionSubmit/SendSms.ashx"
+pwd = ""
+userid = ""
+name = "***期货"
+#验证码类产品id
+productid=1012***
+#通知类产品id
+notice_productid=1012###
+
+
+[msg_xuanwu]
+#玄武云短信平台——账号配置 http(s)://{host}:{port}/api/{version}/{domain}/{type}/{function}
+apiurl = "https://hd.mosapi.cn:9000/api/v1.0.0/message/mass/send"
+pwd = ""
+userid = ""
+name = "**期货"
+rsa_public_key=""
+sm2_public_key=""
+
+
+#组合类型一：资金账号+交易密码
+#组合类型二：资金账号+密码+手机号验证码
+#组合类型三：资金账号+密码+手机号验证码
+#可选项：人脸识别
+[binding_step]
+setting="[{\"Type\":1,\"Title\":\"资金账号密码\",\"FaceRecognition\":false,\"ImageCode\":true,\"Readme\":\"资金账号+交易密码\"},{\"Type\":2,\"Title\":\"手机号验证码\",\"FaceRecognition\":false,\"ImageCode\":true,\"Readme\":\"开户预留手机号+验证码\"}]"
+icp_info="**期货有限公司 京ICP备123456789号-0"
+#    [step]
+#    type=1
+#    face_recognition=true
+#    image_code=true
+#    readme="组合类型1：资金账号+交易密码"
+
+#客户经理配置
+[staff]
+#中台查询接口
+cmi_query_api_url=""
+cmi_token=""
+default_staff_name="**期货客户经理"
+default_staff_id="0102"
+#企业ID
+enterprise_id="wx474**************"
+#缺省的客服链接，当没有对应营业部的客服时，使用总部的缺省客服
+default_customer_link = "https://work.weixin.qq.com/kfid/kfc87ceaf428ff73c44"
+
+[tencent_sign]
+[tencent_sign.callback]
+aes_key="958219238D784**************"
+[tencent_sign.api]
+tencent_app_secret_id = "AKyD*******************"
+tencent_app_secret_key = "SKzP48*******************"
+#生产：ess.tencentcloudapi.com
+#测试：ess.test.ess.tencent.cn
+host = "ess.test.ess.tencent.cn"
+organization_name = "****有限公司测试" # 电子签时甲方企业名称
+elec_signature_id = "yDtByUUckpxwhp7gUxwyod5R6wx59Jrk" #电子签章ID
+contract_content = "我随便输入的支付方式"
+pay_type = "电子支付"
+arbi = "北京"
+
+[tencent_trtc]
+#数字类型
+sdk_app_id = 0
+sdk_app_key = ""
+
+[mobile_business]
+#掌厅业务配置
+#是否允许同时提交申请多个交易权限申请[必须在配置中显示声明才有效，默认为不允许]
+multiple_tradeauth_apply=false
+#交易权限开发期的模拟测试标识
+demo_data = true
+
+[filing]
+filing_name = "XXX期货有限公司"
+filing_no = "京ICP备XXXXXXXXXX号-X"
+filing_url = "https://www.xxxx.com/"
+company_name = "XXX期货"
+
+[fadada]
+fadada_appId = "80******"
+fadada_app_secret = "Y9219GS7X********************"
+fadada_open_corpid = "cc5c2b8d***********************"
+fadada_api_url = "https://uat-api.fadada.com/api/v5/"
+fadada_callback_url = "http://"
+#设置签署参与方
+fadada_template_actor = "actor"
+#创建交易权限申请，使用的模板id
+fadada_template_id = "175738**************"

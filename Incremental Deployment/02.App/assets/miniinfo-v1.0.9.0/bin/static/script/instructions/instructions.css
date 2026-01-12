@@ -1,0 +1,403 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+html,body{
+    font-family: "微软雅黑", arial, helvetica, sans-serif;
+}
+
+ul,ol,li{
+    list-style: none;
+}
+
+a{
+    text-decoration: none;
+}
+
+.body {
+    min-width: 980px;
+    /*max-width:1276px;*/
+    overflow: visible;
+    width: auto;
+}
+
+.top {
+    width: 100%;
+    height: 78px;
+    background-color: #2363aa;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 99999;
+}
+
+#topFrame {
+    width: 100%;
+    height: 78px;
+    overflow: hidden;
+    border: none;
+}
+
+#mainFrame {
+    width: 100%;
+    height: 100%;
+}
+
+.main {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.main .left {
+    width: 225px;
+    position: fixed;
+    left: 0;
+    top: 78px;
+    font-weight: 700;
+    font-family: "微软雅黑", Terminal, Arial;
+    background-color: #dddddd;
+    height: 700px;
+    *zoom: 1;
+    z-index: 9999999;
+}
+
+.main .right {
+    float: left;
+    width: 100%;
+    overflow: visible;
+}
+
+.main .left .bottom {
+    width: 225px;
+    height: 21px;
+    background: url(../../img/instructions/bottom.gif) no-repeat 0 0;
+}
+
+.main .left .title {
+    background: url(../../img/instructions/title.gif) no-repeat 0 0;
+    width: 223px;
+    height: 44px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #324d70;
+    line-height: 44px;
+    text-indent: 70px;
+}
+
+.main .left .title:hover,
+.main .left .title a:hover {
+    color: #0054ba;
+}
+
+.main .left .title a {
+    color: #324d70;
+    width: 100%;
+    height: 100%;
+    display: block;
+    line-height: 44px;
+    text-indent: 70px;
+}
+
+.main .left .title .jiben {
+    background: url(../../img/instructions/jiben_1.png) no-repeat 30px 14px;
+    display: block;
+}
+
+.main .left .title .jiben:hover {
+    background-image: url(../../img/instructions/jiben.png);
+}
+
+.main .left .title .xuangu {
+    background: url(../../img/instructions/xuangu_1.png) no-repeat 30px 14px;
+    display: block;
+}
+
+.main .left .title .xuangu:hover {
+    background-image: url(../../img/instructions/xuangu.png);
+}
+
+.main .left .item {
+    display: none;
+    text-indent: 70px;
+}
+
+.main .left .item_last {
+    position: absolute;
+    left: 223px;
+    background-color: #2f4e70!important;
+    z-index: 1000;
+}
+
+.main .left .item_last div {
+    display: none;
+    width: 165px;
+}
+
+.main .left .item_last div ul li {
+    height: 41px;
+    margin-left: 0px;
+    line-height: 41px;
+    width: 165px;
+    text-align: left;
+    font-size: 12px;
+    text-indent: 15px;
+    background: url(../../img/instructions/line.gif) no-repeat 0 38px;
+    _margin-left: 0px;
+}
+
+.main .left .item_last div ul li a {
+    color: #dad8d9;
+}
+
+.main .left .item_last div ul li:hover,
+.main .left .item_last div ul li a:hover {
+    color: #fefac3
+}
+
+.main .left .item ul {
+    margin-left: 0px;
+    width: 223px;
+    _margin-left: 0px;
+    *margin-left: 0px;
+}
+
+.main .left .item ul li {
+    width: 223px;
+    height: 41px;
+    background: url(../../img/instructions/item.png) no-repeat 0 0;
+    line-height: 41px;
+    color: #bfd9fa;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.main .left .item ul li a {
+    color: #bfd9fa;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.main .left .item ul li a:hover {
+    color: #ffffff;
+}
+
+.main .left .item ul li:hover {
+    background: url(../../img/instructions/item1_1.png) no-repeat 0 0;
+    color: #ffffff;
+}
+
+/*.main .left .item .multi li:hover,
+.main .left .item .multi_select {
+    background: url(../../img/instructions/item_1.gif) no-repeat 0 0;
+    color: #ffffff;
+}
+
+.main .left .item .multi li {
+    background: url(../../img/instructions/anniu4_2.gif) no-repeat 0 0;
+}*/
+
+.download {
+    text-indent: 30px;
+    line-height: 450%;
+    font-size: 12px;
+    font-family: Tahoma, "微软雅黑";
+}
+
+.download a {
+    color: #324d70;
+    text-decoration: underline;
+}
+
+.download a:hover {
+    color: #eb9700;
+}
+
+
+.content{
+    width: 1050px;
+    margin: 0 auto;
+}
+
+.content_title{
+    text-align: center;
+    color: #9B0000;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.contenter{
+    /*background: #F0F0F0;*/
+    margin: 21px 0;
+}
+
+.con_title{
+    height: 40px;
+}
+
+span.tt{
+    padding: 8px 30px;
+    height: 40px;
+    line-height: 40px;
+    font-weight: bold;
+    color: #FFFFFF;
+    font-size: 18px;
+    background: #9B0000;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+
+.con_content{
+    padding: 0 27px;
+}
+
+.contenter .style1{
+    font-size: 13px;
+    color: #424242;
+    background-color: #FFFFFF;
+}
+
+.contenter .style1 td{
+    padding: 5px;
+}
+
+p.zw,
+p.zw_img,
+p.zw_tt,
+p.zw_st,
+span.zw_st{
+    margin: 15px 0;
+    color: #424242;
+    font-size: 15px;
+    line-height: 150%;
+}
+
+p.zw{
+    text-indent: 2em;
+}
+
+p.zw_img{
+    padding-bottom: 20px;
+    max-width: 650px;
+}
+
+p.zw_img img{
+    display: block;
+    margin: 0 auto;
+}
+
+p.zw_st img{
+    display: inline-block;
+    vertical-align: middle;
+}
+
+p.zw_tt{
+    font-weight: bold;
+    font-size: 16px;
+    color: #000;
+}
+p.zw_a{
+    font-size: 15px;
+    line-height: 175%;
+    margin: 0;
+}
+
+p a{
+    color: #0000FF;
+    text-decoration: none;
+}
+
+p a:hover{
+    color: #AF0000;
+    text-decoration: underline;
+}
+
+p a:visited{
+    color: #810081;
+    text-decoration: none;
+}
+
+p.zw_a a,p.zw_st a{
+    color: #1E5096;
+    text-decoration: none;
+}
+
+p.zw_a a:hover,p.zw_st a:hover{
+    color: #AF0000;
+    text-decoration: underline;
+}
+
+p.zw_a a:visited,p.zw_st a:visited{
+    color: #810081;
+    text-decoration: none;
+}
+
+p.no{
+    margin: 0;
+}
+
+.b{
+    font-weight: bold;
+}
+
+.center{
+    text-align: center;
+}
+
+.inline{
+    display: inline-block;
+    margin: 0!important;
+}
+
+.blue{
+    color: #0000FF!important;
+}
+
+.green{
+    color: #108632!important;
+}
+
+.red{
+    color: #9B0000!important;
+}
+
+.tb_table{
+    border-color: #9B0000;
+}
+
+.tb_table p{
+    font-size: 15px;
+    line-height: 150%;
+    margin: 15px 0;
+}
+
+.tb_table tr:nth-child(1) p{
+    font-weight: bold;
+}
+
+.gotop{
+    width: 34px;
+    height: 91px;
+    background: url(../../img/instructions/gotop.gif) no-repeat 0 0;
+    cursor: pointer;
+    position: fixed;
+    right: 8px;
+    bottom: 50px;
+}
+
+p{
+    *zoom: 1;
+    position: relative;
+}
+
+.div-page {
+    display: none;
+}
+
+.div-page-show{
+    display: block;
+}

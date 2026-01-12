@@ -1,0 +1,24 @@
+[0;34m[INFO][0m 加载配置文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/hosts.ini
+[0;32m[SUCCESS][0m 配置文件加载成功
+[0;34m[INFO][0m 源文件路径: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets
+[0;34m[INFO][0m 日志文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/log/deploy_app_20260112085927.log
+[0;32m[SUCCESS][0m 已选择：全量部署
+
+[0;34m================================================================[0m
+[0;34m[INFO][0m 部署任务初始化完成，准备执行...
+[0;34m----------------------------------------------------------------[0m
+[0;34m[INFO][0m 配置文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/hosts.ini
+[0;34m[INFO][0m 部署模式: full
+[0;34m[INFO][0m 系统架构: x86_64
+[0;34m[INFO][0m 操作系统: linux
+[0;34m[INFO][0m 日志路径: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/log/deploy_app_20260112085927.log
+[0;34m================================================================[0m
+
+[0;34m[INFO][0m 清空安装目录: /home/dfitc/xone-mtp/server_mini
+[0;32m[SUCCESS][0m 基础目录准备完成: /home/dfitc/xone-mtp/server_mini
+[0;34m[INFO][0m 查找组件目录...
+[0;34m[INFO][0m 源文件目录: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets
+[0;34m[INFO][0m 启用的组件: message_manage_server, miniinfo, minimanage, message_distribution, control_script, collection, nginx, simulateTrade
+[0;34m[INFO][0m 未找到目录，尝试解压 app.tar 以获取组件包
+[0;32m[SUCCESS][0m app.tar 解压完成: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/app
+[0;34m[INFO][0m 未找到目录，解压 app.tar 后在 assets 中发现压缩包 /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/app/message_manage_server.zip，开始解压

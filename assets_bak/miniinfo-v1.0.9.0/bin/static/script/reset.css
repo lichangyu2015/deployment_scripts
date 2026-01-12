@@ -1,0 +1,87 @@
+* {
+    font-family: 'Microsoft YaHei' !important;
+    margin: 0;
+    padding: 0;
+    outline: none !important;
+}
+
+html,body,.content p,.content ul,.content ol,
+.content li,.content a,.content div,
+.content inout,.content dl,.content dt,
+.content dd,.content td,.content th,
+.content label,.content span,.content strong,.content em {
+    font-size: 17px !important;
+    font-family: 'Microsoft YaHei' !important;
+    -webkit-text-size-adjust: none;
+}
+
+@font-face {
+    font-family: 'Georgia Pro Cond';
+    font-style: normal;
+    font-weight: normal;
+    src: url('./web-font/GeorgiaPro-CondRegular.woff') format('woff');
+}
+html,body,.content.en p,.content.en ul,.content.en ol,
+.content.en li,.content.en a,.content.en div,
+.content.en inout,.content.en dl,.content.en dt,
+.content.en dd,.content.en td,.content.en th,
+.content.en label,.content.en span,.content.en strong,.content.en em,
+.summary-content.en pre {
+    font-family: 'Georgia Pro Cond' !important;
+}
+
+
+body {
+    padding: 12px;
+    background-color: #f7f7ff;
+    position: relative;
+}
+
+ul{
+    margin: 0 12px;
+}
+ol {
+    margin: 0 12px;
+}
+.content{
+    text-align: justify;
+    line-height: 28px !important;
+    word-break: break-word;
+}
+.content img,.content video,.content audio{
+    max-width: 100%;
+}
+.content video{
+    object-fit: fill;
+}
+table >tr >td{
+    border:1px solid #ffffff !important;
+}
+.content > p,.content > div,.content > br{
+    line-height: 28px !important;
+    /*margin-bottom: 28px !important;*/
+    /*background-color: #f7f7ff !important;*/
+}
+.content td{
+    /*white-space: nowrap;*/
+}
+input[type=date]::-webkit-calendar-picker-indicator{
+    display: none;
+}
+input[type=date]::-webkit-clear-button{
+    display: none;
+}
+
+.bottom-div-views-shares {
+    position:relative;
+    bottom:0;
+    width: 100vw;
+    font-size: 11px;
+    color: #999999;
+    text-align: center;
+    background-color: #F0F0F8;
+    margin-left: -12px;
+    margin-right: -12px;
+    height: 6vh;
+    line-height: 6vh;
+}

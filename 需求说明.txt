@@ -1,0 +1,76 @@
+需求说明（反向梳理）
+
+1. 背景与范围
+- 提供全量部署（Full Deployment/02.App）与增量部署（Incremental Deployment/02.App）两套脚本，用于服务组件的安装、升级与补丁分发。
+- 组件范围：message_manage_server、miniinfo、minimanage、collection、message_distribution、control_script、nginx、simulateTrade 等。
+
+2. 环境要求
+- 操作系统：信创-麒麟 v10 SP2 或 CentOS 7.6（兼容 bash/sh 环境）。
+- Python 版本：2.6+ 或 3.x（建议 Python 3）。
+- 权限：需具备基础文件写权限；禁止使用 root 账户执行。
+
+3. 安全性强化
+- 支持多用户使用脚本（包括control_scripts/里的脚本），但每次执行的用户必须与脚本所在路径包含的用户名一致：
+  示例：/home/dfitc/... 路径必须由 dfitc 用户执行。
+- 校验失败或检测到 root 时立即退出。
+
+4. 配置输入
+- 全量：`hosts.ini`（base_dir、source_file、组件开关、组件安装路径）。
+- 增量：`incremental_hosts.ini`（base_dir、source_file、组件开关、组件安装路径、组件原始路径 original_path、统一备份目录 backup_base_path）。
+
+5. 组件源发现与 app.tar 处理（全量/增量一致）
+- 搜索顺序：
+  1) assets 下同名目录；
+  2) assets 根目录下同名 zip；
+  3) 解压 app.tar 至 assets/app；
+  4) 在 assets/app 内查找同名目录；
+  5) 在 assets/app 内查找同名 zip 并解压。
+- 未找到对应目录或压缩包则报错退出。
+
+6. 全量部署行为
+- base_dir 若存在且非空，会提示确认后清空并重建；不做任何备份。
+- 组件复制：按配置启用的组件复制到安装路径。
+- Nginx 必要改写（否则退出）：
+  * nginx/conf/nginx.conf 中 location /file/ 的 root 统一为 <base_dir>/miniinfo/bin，至少替换 2 处。
+  * location /.well-known/pki-validation/ 的 root 改为 <base_dir>。
+  * location /minitrade 的 alias 改为 <base_dir>/simulateTrade/。
+  * nginx/sbin/start.sh 与 nginx/sbin/stop.sh 重写为当前安装目录（仅全量部署）：
+    - start.sh：`./nginx -c <nginx_home>/conf/nginx.conf -p <nginx_home>`
+    - stop.sh：`./nginx -p <nginx_home> -s stop`
+    - 若脚本中现有 `-p` 路径与 `base_dir` 相同（忽略末尾斜杠），则仅打印日志并跳过重写，避免无意义覆盖。
+    - 重写后为两个脚本设置可执行权限。
+    - 额外日志：打印目标脚本路径与将写入的完整命令，便于排查（示例：`准备更新 sbin/start.sh -> <绝对路径>`、`start.sh 写入命令: ./nginx -c ...`）。
+- miniinfo 配置改写：conf/mini_info.toml 的 sign_url_prefix、mini_server_path 指向 <base_dir>/miniinfo/bin。
+- minimanage 配置改写：conf/mini_server.toml 的 dir 指向 base_dir 同级 db_backup，upload_dir 和 mini_server_path 指向 <base_dir>/miniinfo/bin。
+- 敏感信息替换：message_manage_server、miniinfo、minimanage、collection 的数据库账号/密码做正则安全替换。
+
+7. 增量部署行为
+- 启动前校验 original_path：列出缺失/空目录，询问是否继续。
+- 备份：对存在的原始目录复制到 backup_base_path/back_up_时间戳/组件名/；失败的组件跳过并告警。
+- 部署：清空目标安装路径后复制新版本组件文件。
+- 组件专项还原：
+  * miniinfo：还原 conf/、bin/log。
+  * minimanage：还原 conf/、bin/log。
+  * collection：还原 conf/。
+  * message_manage_server：还原 message_server/conf、message_server/log。
+  * nginx：还原 nginx/conf/（包含 *.key、*.crt）；不改写 nginx.conf，二进制/静态文件由主流程复制。
+  * control_script：目录扁平化；将 single/control.sh 的 fip_path 替换为 <base_dir> 并确保脚本可执行。
+  * message_distribution：还原 server_message_distribution/conf、server_message_distribution/log、server_message_distribution/bin/_log。
+  * simulateTrade：无额外处理。
+- legacy simulateTrade 路径清理：
+  * 当前正式安装路径为 <base_dir>/minitrade/simulateTrade。
+  * 若检测到历史遗留的 <base_dir>/simulateTrade 目录（路径不同于当前安装路径），在清空并复制新版本前会先递归删除该旧目录，避免遗留文件影响部署。
+  * 若旧目录不存在则跳过，不影响后续流程。
+
+8. 日志
+- 全量/增量均在各自项目下的 log/ 目录生成 deploy_app_时间戳.log。
+
+9. 失败与退出条件
+- 运行用户为 root 或与路径用户不一致。
+- 缺少必需配置（如 base_dir、source_file）。
+- 组件未找到对应目录/压缩包。
+- 全量 Nginx 关键配置改写未满足要求（直接退出）。
+
+10. 边界与兼容性
+- 支持 Python 2/3，适配 Linux 环境的大小写和路径分隔符差异。
+- app.tar 解压目标固定为 assets/app，避免污染 assets 根目录。（注：全量1090版本的组件放在了assets/app.tar,后续版本的组件以文件夹格式放在assets/）

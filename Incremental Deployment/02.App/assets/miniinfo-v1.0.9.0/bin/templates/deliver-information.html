@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>交割信息</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/volume.css">
+    <link rel="stylesheet" href="../static/script/calendar/LCalendar.css">
+    <link rel="stylesheet" href="../static/script/exchange/LArea.css">
+</head>
+<body >
+<div class="tabs">
+{{if (eq .indexSelected "0")}}
+    <div class="tabD tab-var checked" style="border-right: none">交割数据</div>
+    <div class="tabD tab-var">交割配对</div>
+{{else if (eq .indexSelected "1")}}
+    <div class="tabD tab-var" style="border-right: none">交割数据</div>
+    <div class="tabD tab-var checked">交割配对</div>
+{{end}}
+</div>
+<div>
+
+    <div id="exchangeId" class="exchange-time" style="display: none;">
+
+        <div class="exchange">
+            <div class="name">交易所</div>
+            <div class="detail over" style="width: 100%">
+            {{$exchangeNum := .exchangeSelected}}
+                {{if eq $exchangeNum "1"}}
+                    <input id="exchange-select" value="大商所" type="text" readonly="readonly"></input>
+                {{else if eq $exchangeNum "3"}}
+                    <input id="exchange-select" value="郑商所" type="text" readonly="readonly"></input>
+                {{else if eq $exchangeNum "2"}}
+                    <input id="exchange-select" value="上期所/能源中心" type="text" readonly="readonly"></input>
+                {{else if eq $exchangeNum "4"}}
+                    <input id="exchange-select" value="中金所" type="text" readonly="readonly"></input>
+                {{end}}
+            </div>
+        </div>
+
+        <div style="float: right;width: 180px">
+            <div class="time" style="float: left;">
+                {{/*<div class="nameclass" style="margin-left: -28px;" >日期</div>*/}}
+                <div class="detail over">
+                    <div id="curr_date">{{.dateSelected}}</div>
+                </div>
+            </div>
+
+            <div class="time" style="float: right;margin-right: -10px" >
+                <div class="nameclass" >~</div>
+                <div class="detail over">
+                    <div id="curr_date_end">{{.dateSelectedEnd}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="load" style="width:calc(100vw - 24px);" action="../../report/delivery-information">
+    <div>
+        <div class="split-line"></div><!--空格线-->
+        <div id="dataInvalidShow" style="text-align: center;margin: 140px auto;width: 50%; display: none">
+            <img src="../static/img/fut-exp-empty.png" style="width: 100%" alt="">
+        </div>
+        <div id="dataValidShow" style="display:block;">
+            <div id="chartDiv" class="chart">
+                <div class="tabs over-variety">
+                    <span id="mask-left"></span>
+                {{$specie := .specieSelected}}
+                {{range $i,$v := .varietyName}}
+                {{if (eq $i $specie)}}
+                    <span class="variety chart-var selected">{{$v}}</span>
+                {{else}}
+                    <span class="variety chart-var">{{$v}}</span>
+                {{end}}
+                {{end}}
+                    <span id="mask-right" class="transparent-right"></span>
+                </div>
+            </div>
+            <!--期货公司饼图-->
+            {{if (eq .indexSelected "0")}}
+            <div class="chart" id="chartClick">
+                <div class="chart-line"></div>
+                <div id="member_rank" style="width:calc(100vw - 24px);height: 300px"></div>
+            </div>
+            {{end}}
+            <!--会员排名-->
+
+            <div class="chart">
+                <div class="grid-info grid-info-show">
+                    <div id="tablelockDiv" class="lock-col" style="display: none;">
+                        <table>
+                            <thead>
+                            <th>序号</th>
+                            <th>合约</th>
+                            </thead>
+                            <tbody>
+                            {{$listNum :=.listNum }}
+                            {{range $i,$v:= .listData}}
+                            {{if (le $i 18)}}
+                            <tr>
+                                <td class="ranknb-td">{{.rankNum}}</td>
+                                <td class="text-td">{{.contractId}}</td>
+                            </tr>
+                            {{else if and (eq $i 19) (gt $listNum 20)}}
+                            <tr>
+                                <td class="ranknb-td">{{.rankNum}}</td>
+                                <td class="text-td">{{.contractId}}</td>
+                            </tr>
+                            <tr id="more" class="more">
+                                <td colspan="2" style="border-right: none"><div class="more-btn" style="padding-left: 55px">查看更多</div></td>
+                            </tr>
+                            {{else if and (eq $i 19) (le $listNum 20)}}
+                            <tr>
+                                <td class="ranknb-td">{{.rankNum}}</td>
+                                <td class="text-td">{{.contractId}}</td>
+                            </tr>
+                            {{else if and (gt $i 19) (lt $i $listNum)}}
+                            <tr class="hide-tr">
+                                <td class="ranknb-td">{{.rankNum}}</td>
+                                <td class="text-td">{{.contractId}}</td>
+                            </tr>
+                            {{else if (eq $i $listNum)}}
+                            <tr>
+                                <td class="ranknb-td">{{.rankNum}}</td>
+                                <td class="text-td">{{.contractId}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="tableothDiv" class="oth-col" style="display: none;">
+                        {{if (eq .indexSelected "0")}}
+                        <table style="width: 300px">
+                        {{else if (eq .indexSelected "1")}}
+                        <table style="width: 500px">
+                        {{end}}
+                            <thead>
+                            {{if (eq .indexSelected "0")}}
+                            <th style="border-left: none;">交割日期</th>
+                            <th>交割量</th>
+                            <th>交割金额(元)</th>
+                            {{else if (eq .indexSelected "1")}}
+                            <th style="border-left: none">配对日期</th>
+                            <th>买会员号</th>
+                            <th>配对手数</th>
+                            <th>卖会员号</th>
+                            <th>交割结算价(元)</th>
+                            {{end}}
+                            </thead>
+                            <tbody>
+                            {{$listNum :=.listNum }}
+                            {{$indexSelected := .indexSelected}}
+                            {{range $i,$v:= .listData}}
+                            {{if (le $i 18)}}
+                            <tr>
+                                {{if (eq $indexSelected "0")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="num-td">{{.deliveryNumValue}}</td>
+                                <td class="num-td">{{.deliveryMoneyValue}}</td>
+                                {{else if (eq $indexSelected "1")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="data-td">{{.buyerId}}</td>
+                                <td class="num-tds">{{.pairedNumValue}}</td>
+                                <td class="data-td">{{.sellerId}}</td>
+                                <td class="num-td">{{.deliverySettlementValue}}</td>
+                                {{end}}
+                            </tr>
+                            {{else if and (eq $i 19) (gt $listNum 20)}}
+                            <tr>
+                            {{if (eq $indexSelected "0")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="num-td">{{.deliveryNumValue}}</td>
+                                <td class="num-td">{{.deliveryMoneyValue}}</td>
+                            {{else if (eq $indexSelected "1")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="data-td">{{.buyerId}}</td>
+                                <td class="num-tds">{{.pairedNumValue}}</td>
+                                <td class="data-td">{{.sellerId}}</td>
+                                <td class="num-td">{{.deliverySettlementValue}}</td>
+                            {{end}}
+                            </tr>
+                            <tr id="more" class="more">
+                                <td colspan="4" style="border-left: none"><div class="more-btn" ></div></td>
+                            </tr>
+                            {{else if and (eq $i 19) (le $listNum 20)}}
+                            <tr>
+                            {{if (eq $indexSelected "0")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="num-td">{{.deliveryNumValue}}</td>
+                                <td class="num-td">{{.deliveryMoneyValue}}</td>
+                            {{else if (eq $indexSelected "1")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="data-td">{{.buyerId}}</td>
+                                <td class="num-tds">{{.pairedNumValue}}</td>
+                                <td class="data-td">{{.sellerId}}</td>
+                                <td class="num-td">{{.deliverySettlementValue}}</td>
+                            {{end}}
+                            </tr>
+                            {{else if and (gt $i 19) (lt $i $listNum)}}
+                            <tr class="hide-tr">
+                            {{if (eq $indexSelected "0")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="num-td">{{.deliveryNumValue}}</td>
+                                <td class="num-td">{{.deliveryMoneyValue}}</td>
+                            {{else if (eq $indexSelected "1")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="data-td">{{.buyerId}}</td>
+                                <td class="num-tds">{{.pairedNumValue}}</td>
+                                <td class="data-td">{{.sellerId}}</td>
+                                <td class="num-td">{{.deliverySettlementValue}}</td>
+                            {{end}}
+                            </tr>
+                            {{else if (eq $i $listNum)}}
+                            <tr>
+                            {{if (eq $indexSelected "0")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="num-td">{{.deliveryNumValue}}</td>
+                                <td class="num-td">{{.deliveryMoneyValue}}</td>
+                            {{else if (eq $indexSelected "1")}}
+                                <td class="data-td"  style="border-left: none">{{.deliveryDate}}</td>
+                                <td class="data-td">{{.buyerId}}</td>
+                                <td class="num-tds">{{.pairedNumValue}}</td>
+                                <td class="data-td">{{.sellerId}}</td>
+                                <td class="num-td">{{.deliverySettlementValue}}</td>
+                            {{end}}
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scroll-tip"></div>
+                    <div class="scroll-tip-left" style="display: none;"></div>
+                    {{if (eq $indexSelected "0")}}
+                        {{if eq $exchangeNum "1"}}
+                            <div id="infoDiv" style="display: none;" class="info">统计单位 （手）</div>
+                        {{else if eq $exchangeNum "3"}}
+                            <div id="infoDiv" style="display: none;" class="info">统计单位 （张）</div>
+                        {{else if eq $exchangeNum "2"}}
+                            <div id="infoDiv" style="display: none;" class="info">统计单位 吨（沪金、沪银，单位千克;原油，单位桶）</div>
+                        {{end}}
+                    {{else if (eq $indexSelected "1")}}
+                        <div id="infoDiv" style="display: none;" class="info">说明：配对手数（手），交割结算价（元/吨）,注:*为非期货公司会员</div>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/echarts.common.min.js"></script>
+<script src="../static/script/calendar/LCalendar.js"></script>
+<script src="../static/script/exchange/LArea.js"></script>
+<script>
+    var isAuth = {{.isAuth}}
+    var index= {{.indexSelected}};
+    var exchange ={{.exchangeSelected}};
+    var tradeDate={{.dateSelected}};
+    var tradeDateEnd={{.dateSelectedEnd}};
+    var valid={{.valid}}
+    var specieList={{.varietyName}}
+    var list = {{.listData}}
+    var listnum = {{.listNum}}
+    var exchangeToIndex=new Map([["1",0],["3",1],["2",2],["4",3]])
+    var selectedIndex;
+    var name;
+    /*根据后台返回的数据判断是否正常显示页面*/
+    if(valid) {
+        // document.getElementById("dataInvalidShow").style.display = "none";
+        // document.getElementById("dataValidShow").style.display = "block";
+        var specie ={{.specieSelected}};
+        var left ={{.leftScroll}};
+        //console.log(left);
+        /*品种选择条框的滤镜效果*/
+        $.each($('.over-variety'), function (indexX, obj) {
+            var curr = $(obj)
+            var maskL = curr.parent().find('#mask-left');
+            var maskR = curr.parent().find('#mask-right');
+            curr.on('click', function () {
+                var diff = curr[0].scrollWidth - curr.width()
+                left = curr.scrollLeft()
+                if (left == 0) {
+                    maskR.addClass('transparent-right');
+                    /*右侧显示*/
+                    if (maskL.hasClass('transparent-left')) {
+                        maskL.removeClass('transparent-left');
+                        /*左侧消失*/
+                    }
+                }
+                else if (Math.abs(left - diff) == 0) {
+                    maskL.addClass('transparent-left');
+                    /*左侧显示*/
+                    if (maskR.hasClass('transparent-right')) {
+                        maskR.removeClass('transparent-right');
+                        /*右侧消失*/
+                    }
+                }
+                else {
+                    maskL.addClass('transparent-left');
+                    /*左侧显示*/
+                    maskR.addClass('transparent-right');
+                    /*右侧显示*/
+                }
+                if (selectedIndex != undefined || !isNaN(selectedIndex)) {
+                    window.location.href = '/report/delivery-information' + '?index=' + index + '&' + 'exchange=' + exchange + '&' + 'tradeDate=' + tradeDate + '&tradeDateEnd=' + tradeDateEnd + '&specie=' + selectedIndex + '&left=' + left + '&name=' + name;
+                }
+            })
+
+        })
+        /*品种选中显示，页面刷新*/
+        $('.chart-var').on('click', function () {
+            var curr = $(this)
+            curr.addClass('selected').siblings().removeClass('selected')
+            //var value=$('.selected')
+            selectedIndex = $(this).index()- 1;
+            name = curr[0].innerText;
+        })
+        /*控制品种被选中时显示位置*/
+        calScrollPosition();
+
+        function calScrollPosition()//显示在可视区域中间位置
+        {
+            //console.log($('.over-variety').scrollLeft(left));
+            $('.over-variety').scrollLeft(left);
+        }
+
+        /*增减值正负颜色控制*/
+        var incDecValue = document.getElementsByClassName("inc-dec");
+        for (var i = 0; i < incDecValue.length; i++) {
+            var num = Number(incDecValue[i].innerHTML);
+            if (num > 0) {
+                incDecValue[i].style.color = 'red';
+                incDecValue[i].innerHTML = "+" + num;
+            } else if (num < 0) {
+                incDecValue[i].style.color = 'green';
+            }
+        }
+        /*列表中数据千分位显示*/
+        var nodes = document.getElementsByClassName("num-td");
+        $.map(nodes, function (item, index) {
+            var result = '';
+            var content = item.innerHTML;
+            if (content !="0"){
+                while ((content.length > 3 && content[0] !== '-' && content[0] !== '+') ||
+                (content.length > 4 && (content[0] !== '-' || content[0] !== '+'))) {
+                    result = ',' + content.slice(-3) + result;
+                    content = content.slice(0, content.length - 3);
+                }
+                if (content) {
+                    result = content + result;
+                }
+                item.innerHTML = result;
+            }else{
+                item.innerHTML = "-";
+            }
+
+        })
+
+        /*点击会员单位，制作一个超链接*/
+
+        var indexSelected = 0;
+        var end;
+        if (index == "0"){
+            var memberRank = echarts.init(document.getElementById("member_rank"));
+            var renderChart = function () {
+                var lineDate ={{.lineList}};
+                var booliang = checkLeft(lineDate[0].data);
+
+                var boo = checkMax(lineDate[1].data);
+                var danwei;
+                var fenmu;
+                if (boo == false){
+                    danwei = "交割金额:万元"
+                    fenmu = 10000;
+                }else{
+                    danwei = "交割金额:亿元"
+                    fenmu = 100000000;
+                }
+                var danweileft;
+                var fenmuleft;
+                if (booliang == false){
+                    danweileft = "交割量:万";
+                    fenmuleft = 10000;
+                }else{
+                    danweileft = "交割量";
+                    fenmuleft = 1;
+                }
+                var listnum = lineDate[0].name.length
+                //console.log(listnum)
+                if(listnum<80 &&listnum>=60){
+                    end = 5;
+                }else if(listnum<60 &&listnum>=40){
+                    end = 10;
+                }else if (listnum<40 && listnum>=20){
+                    end = 15;
+                }else if(listnum<20 && listnum>10){
+                    end = 30;
+                }else if(listnum<=10 && listnum>5){
+                    end = 60;
+                }else if (listnum<=5){
+                    end = 100;
+                }
+
+                var lineDataArray = lineDate;
+                var memberRankOpt = {
+                    noDataLoadingOption: {
+                        text:"暂无数据",
+                        effect:'bubble',
+                        effectOption:{
+                            effect:{
+                                n:0
+                            }
+                        }
+                    },
+                    tooltip: {
+                        trigger:'axis',
+                        show:true,
+                        triggerOn:'mousemove',
+                        showDelay:0,
+                        hideDelay:0,
+                        transitionDuration:0,
+                        borderRadius:8,
+                        borderWidth:2,
+                        padding:10,
+                        position:[50,50],
+                        axisPointer:{
+                            type:'shadow',
+                            label:{
+                                show:true
+                            }
+                        }
+                    },
+                    color:['red','green'],
+                    legend: {
+                        data: ['交割量','交割金额'],
+                        left:'25%',
+                        bottom:'13%',
+                        itemWidth:15,
+                        itemHeight:12,
+                        itemGap:12,
+                        orient: 'horizontal',
+                        align:'left'
+                    },
+                    xAxis: [
+                        {
+                            type:'',
+                            data:lineDataArray[0].name,
+                            axisLabel:{
+                                show:true,
+                                fontSize:10,
+                                interval:0
+                            }
+                        }
+                    ],
+                    yAxis: [
+                        {
+                            name:danweileft,
+                            type:'value',
+                            splitNumber:6,
+                            axisTick:{
+                                show:false,
+                            },
+                            splitLine:{
+                                show:false,
+                            },
+                            axisLabel:{
+                                show:true,
+                                formatter:function(params){
+                                    var newParamsName = params/fenmuleft;
+                                    return newParamsName
+                                }
+                            },
+                            splitArea:{
+                                show:true,
+                            },
+                        },
+                        {
+                            name:danwei,
+                            type:'value',
+                            splitNumber:6,
+                            // max:'100000000000',
+                            axisLabel:{
+                                show:true,
+                                formatter:function(params){
+                                    var newParamsName = params/fenmu;
+                                    return newParamsName
+                                }
+                            },
+                            splitLine:{
+                                show:false,
+                            },
+                            axisTick:{
+                                show:false,
+                            }
+                        }
+                    ],
+                    grid: {
+                        bottom:"30%",
+                        top:"30px",
+                        left:"55px",
+                        right:"38px"
+
+                    },
+                    dataZoom: [
+                        {
+                            show: true,
+                            start:0,
+                            end:end,
+                            type:'inside',
+                            zoomLock:true,
+                            textStyle:false,
+                            showDataShadow:false
+                        }
+                    ],
+                    series: [
+                        {
+                            name:"交割量",
+                            type:"bar",
+                            data:lineDataArray[0].data,
+                            barGap:'30%',
+                            yAxisIndex:0
+                        },
+                        {
+                            name:"交割金额",
+                            type:"bar",
+                            data:lineDataArray[1].data,
+                            barGap:'30%',
+                            yAxisIndex:1
+                        }
+                    ]
+                };
+                memberRank.setOption(memberRankOpt);
+
+                $.each($('.oth-col'), function (index, obj) {
+                    var curr = $(obj)
+                    var tip = curr.parent().find('.scroll-tip')
+                    var tipLeft = curr.parent().find('.scroll-tip-left')
+                    curr.on('touchmove', function (e) {
+                        var diff = curr[0].scrollWidth - curr.width()
+                        var left = curr.scrollLeft()
+                        if (Math.abs(left - diff) == 0) {
+                            tip.hide()
+                            tipLeft.show()
+                        }else {
+                            if (left == "0"){
+                                tip.show()
+                                tipLeft.hide()
+                            }
+
+                        }
+                    })
+                })
+            }
+        }else if (index == "1"){
+            var renderChart=function(){
+                $.each($('.oth-col'), function (index, obj) {
+                    var curr = $(obj)
+                    var tip = curr.parent().find('.scroll-tip')
+                    var tipLeft = curr.parent().find('.scroll-tip-left')
+                    curr.on('touchmove', function (e) {
+                        var diff = curr[0].scrollWidth - curr.width()
+                        var left = curr.scrollLeft()
+                        if (Math.abs(left - diff) == 0) {
+                            tip.hide()
+                            tipLeft.show()
+                        }else {
+                            if (left == "0"){
+                                tip.show()
+                                tipLeft.hide()
+                            }
+                        }
+                    })
+                })
+            };
+        }
+
+    }else {
+        //document.getElementById("dataInvalidShow").style.display="block";
+        //document.getElementById("dataValidShow").style.display="none";
+        var renderChart=function(){};
+    }
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+    /*点击选择交割数据/交割配对，变色和刷新页面*/
+    $('.tab-var').on('click', function (e) {
+        if (index == $(this).index()){
+            return
+        }else{
+            index=$(this).index();
+            if (index == "1"){
+                if (exchange == "2"){
+                    exchange = "1"
+                }
+            }
+            window.location.href='/report/delivery-information'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDate='+tradeDate+'&tradeDateEnd='+tradeDateEnd+'&'+'specie='+ 0+'&'+'left='+left;
+        }
+    })
+    /*交易所显示控件*/
+    if (index == "0"){
+        var exchangeList=[
+            [
+                {
+                    "text":" 大商所",/*选择列表中显示的内容*/
+                    "value":"大商所"/*交易所显示框中显示的内容*/
+                },
+                {
+                    "text":" 郑商所",
+                    "value":"郑商所"
+                },
+                {
+                    "text":" 上期所/能源中心",
+                    "value":"上期所/能源中心"
+                }
+                // {
+                //     "text":" 中金所",
+                //     "value":"中金所"
+                // }
+            ],
+        ];
+    }else if(index == "1"){
+        var exchangeList=[
+            [
+                {
+                    "text":" 大商所",/*选择列表中显示的内容*/
+                    "value":"大商所"/*交易所显示框中显示的内容*/
+                },
+                {
+                    "text":" 郑商所",
+                    "value":"郑商所"
+                }
+                // {
+                //     "text":" 中金所",
+                //     "value":"中金所"
+                // }
+            ],
+        ];
+    }
+
+
+    var exchangeSelector=new LArea();
+    exchangeSelector.init({
+        'trigger':"#exchange-select",
+        'valueTo':"#exchange-select",
+        'type':2,
+        'keys':{
+            id:'value',
+            name:'text'
+        },
+        'data':exchangeList
+    });
+    exchangeSelector.value=[exchangeToIndex.get(exchange)];
+
+    /*选择交易所刷新页面*/
+    $("#exchange-select").on('click',function (e) {
+        $(".larea_finish").on('touchend',function (e) {
+            var node=exchangeSelector.valueTo.value;
+            switch (node){
+                case "大商所":
+                {
+                    exchange=1;
+                    break;
+                }
+
+                case "郑商所":
+                {
+                    exchange=3;
+                    break;
+                }
+
+                case "上期所/能源中心":
+                {
+                    exchange=2;
+                    break;
+                }
+
+                case "中金所":
+                {
+                    exchange=4;
+                    break;
+                }
+            }
+
+            if(valid) {
+                window.location.href='/report/delivery-information'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDate='+tradeDate+'&'+'tradeDateEnd='+tradeDateEnd+'&'+'specie='+ specieList[0];
+            } else {
+                window.location.href='/report/delivery-information'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDate='+tradeDate+'&'+'tradeDateEnd='+tradeDateEnd+'&'+'specie='+ specie;
+            }
+        })
+    })
+
+    $('.more-btn').on('click', function () {
+        var curr = $(this)
+        var hideTr = $('.grid-info table tr.hide-tr')
+        hideTr.removeClass('hide-tr')
+        var more = $('.grid-info table tr.more')
+        more.remove()
+        //curr.hide().parent().parent().parent().parent().find('.grid-info table tr.hide-tr').removeClass('hide-tr')
+        //curr.parent().parent().remove()
+        //console.log(more)
+    })
+
+    /*日历显示控件*/
+    var calendarStart = new LCalendar();
+    calendarStart.init({
+        'trigger': '#curr_date',
+        'type': 'ym',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+        },
+        /*选择日期刷新页面*/
+        onSelected: function (val) {
+            if (tradeDate == val) {
+                return
+            }
+            if(valid) {
+                window.location.href='/report/delivery-information'+ '?index=' +
+                        index+'&'+'exchange='+exchange+'&'+'tradeDate='+val+'&'+'tradeDateEnd='+tradeDateEnd;
+            } else {
+                window.location.href='/report/delivery-information'+ '?index=' +
+                        index+'&'+'exchange='+exchange+'&'+'tradeDate='+val+'&'+'tradeDateEnd='+tradeDateEnd;
+            }
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+        },
+        maxDate:{{.maxDate}}
+    })
+    calendarStart.trigger.value = tradeDate//点选下拉时默认选择的日期
+    var calendarEnd = new LCalendar();
+    calendarEnd.init({
+        'trigger': '#curr_date_end',
+        'type': 'ym',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+        },
+        /*选择日期刷新页面*/
+        onSelected: function (val) {
+            if (tradeDateEnd == val) {
+                return
+            }
+            if(valid) {
+                window.location.href='/report/delivery-information'+ '?index=' +
+                        index+'&'+'exchange='+exchange+'&'+'tradeDate='+tradeDate+'&tradeDateEnd='+val;
+            } else {
+                window.location.href='/report/delivery-information'+ '?index=' +
+                        index+'&'+'exchange='+exchange+'&'+'tradeDate='+tradeDate+'&tradeDateEnd='+val;
+            }
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+        },
+        maxDate:{{.maxDate}}
+    })
+    calendarEnd.trigger.value = tradeDateEnd//点选下拉时默认选择的日期
+    function checkMax(arr) {
+
+        var max = false;
+        for (var i=0;i<arr.length;i++){
+             if (arr[i] > 100000000){
+                 max = true
+                 return max;
+             }
+        }
+        return max;
+    }
+
+    function checkLeft(arr) {
+        var cleft = false;
+        var max = arr[0];
+        for (var i=0;i<arr.length;i++){
+            if (parseInt(arr[i])> parseInt(max)){
+                max = arr[i];
+            }
+        }
+
+        if (parseInt(max) < 10000){
+            cleft = true;
+        }
+        return cleft;
+    }
+
+    window.onload=function (){
+        //$('#exchange-select').hide();
+        renderChart();
+         $('body').show();
+        $('#exchangeId').show();
+        if(valid) {
+            $("#dataInvalidShow").hide();
+            $("#dataValidShow").show();
+            //$("#chartDiv").show();
+            $("#tablelockDiv").show();
+            $("#tableothDiv").show();
+            $("#infoDiv").show();
+        }else{
+            $("#dataInvalidShow").show();
+            $("#dataValidShow").hide();
+            // $("#chartDiv").hide();
+            $("#tablelockDiv").hide();
+            $("#tableothDiv").hide();
+            $("#infoDiv").hide();
+        }
+
+    }
+
+
+</script>
+
+<style>
+    body{
+        display:none;
+    }
+    input{
+        width: 50px;
+    }
+    .grid-info {
+        display: none;
+        margin: 14px -12px;
+        position: relative;
+    }
+
+    .chart .grid-title {
+        font-size: 12px;
+        margin-top: 14px;
+    }
+
+    .chart .grid-focus-title {
+        font-size: 15px;
+        color: #ee3333;
+        margin-top: 6px;
+    }
+    .tab-page-show{
+        display: block;
+    }
+    .grid-info-show {
+        display: block;
+    }
+
+    .grid-info table {
+        border-spacing: 0;
+        border-collapse: collapse;
+        box-sizing: border-box;
+    }
+
+    .grid-info table th, .grid-info table td {
+        height: 41px;
+        font-size: 15px;
+        border: 1px solid #e5e5e5;
+        box-sizing: border-box;
+    }
+
+    .grid-info table th {
+        background-color: #eeeef4;
+    }
+
+    .grid-info table tr.hide-tr {
+        display: none;
+    }
+
+    .grid-info table td.text-td {
+        text-align: center;
+        padding-left: 8px;
+        width: 80px;
+    }
+    .grid-info table td.num-td {
+        text-align: right;
+        width: 40px;
+    }
+    .grid-info table td.num-tds {
+        text-align: center;
+        width: 50px;
+    }
+
+    .grid-info table td.data-td {
+        text-align: center;
+        width: 55px;
+    }
+
+    .grid-info .lock-col {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .grid-info .oth-col {
+        margin-left: 119px;
+        overflow: auto;
+    }
+
+    .grid-info .scroll-tip {
+        position: absolute;
+        right: 0;
+        top: 0;
+        border-left: 1px solid #e5e5e5;
+        background-color: #eeeef4;
+        width: 15px;
+        height: 40px;
+        background-image: url("/static/img/scroll-right.png");
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 5px 9px;
+    }
+    .grid-info .scroll-tip-left {
+        position: absolute;
+        right: 0;
+        top: 0;
+        border-left: 1px solid #e5e5e5;
+        background-color: #eeeef4;
+        width: 15px;
+        height: 40px;
+        background-image: url("/static/img/scroll-left.png");
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 5px 9px;
+    }
+    .grid-info .ranknb-td{
+        text-align: center;
+        width: 40px;
+    }
+
+    .tabs .tabD {
+        color: #1279a0;
+        display: inline-block;
+        width: calc(100%/2);
+        text-align: center;
+        border: 1px solid #1279a0;
+        height: 40px;
+        line-height: 40px;
+        box-sizing: border-box;
+        font-size: 17px;
+    }
+    .exchange-time .exchange{
+        display: inline-block;
+        width: 30%;
+        position: relative;
+    }
+    .exchange-time .time{
+        display: inline-block;
+        /*width: 100%;*/
+        position: relative;
+    }
+    .time .detail{
+        margin-left: 0px;
+    }
+    .exchange-time .name{
+        font-size: 13px;
+        color: #666666;
+        position: absolute;
+        top:0;
+        margin-left: -5px;
+    }
+    .nameclass{
+        font-size: 18px;
+        color: #666666;
+        position: absolute;
+        top:-2px;
+        margin-left: -18px;
+
+    }
+    .exchange .detail{
+        margin-left: 45%;
+    }
+    .exchange-time .detail div,.exchange-time .detail input {
+        color: #666666;
+        border: 0;
+        background-color: #f7f7ff;
+        font-size: 17px;
+        line-height: 21px;
+        background-image: url("../static/img/date-select.png");
+        background-repeat: no-repeat;
+        background-position: center right;
+        background-size: 8px 5px;
+        display: inline-block;
+        padding-right: 10px;
+    }
+</style>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>期市速递</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/express.css">
+    <link rel="stylesheet" href="../static/script/calendar/LCalendar.css">
+</head>
+<body>
+<div class="tabs">
+    {{if (eq .index "0")}}
+        <div class="tab tab-main checked">期货</div>
+        <div class="tab tab-main">期权</div>
+    {{end}}
+    {{if (eq .index "1")}}
+        <div class="tab tab-main ">期货</div>
+        <div class="tab tab-main checked">期权</div>
+    {{end}}
+</div>
+<div class="source-time">
+    <div class="source">
+        <div class="lab">来源</div>
+        <div class="detail over">大连飞创</div>
+    </div>
+    <div class="time">
+        <div class="lab">日期</div>
+        <div class="detail over" style="margin-left: 45px;">
+            <div id="curr_date">{{.date}}</div>
+        </div>
+    </div>
+</div>
+<div class="load" style="width:calc(100vw - 24px);" action="../mkt-exp-all/">
+    <div class="split-line"></div>
+    <div style="text-align: center;margin: 140px auto;width: 50%;">
+        <img src="../static/img/fut-exp-empty.png" style="width: 100%" alt="">
+    </div>
+</div>
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/calendar/LCalendar.js"></script>
+<script>
+    var isAuth = {{.isAuth}}
+    $(function () {
+        $('.tab-main').on('click', function () {
+            $(this).addClass('checked').siblings().removeClass('checked')
+            var index = $(this).index()
+            var page = $('.tab-page').eq(index)
+            page.addClass('tab-page-show').siblings().removeClass('tab-page-show')
+        })
+    })
+    var currDate = {{.date}}
+    var calendar = new LCalendar();
+    calendar.init({
+        'trigger': '#curr_date',
+        'type': 'date',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+        },
+        onSelected: function (val) {
+            if (currDate == val) {
+                return
+            }
+            var index = $('.checked').index()
+            window.location.href = '/mkt-exp-all/' + val.replace(/-/g, '') + '?index=' + index
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+        },
+        maxDate:{{.maxDate}}
+    })
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+</script>
+</body>
+</html>
+

@@ -1,0 +1,144 @@
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <style>
+        body{
+            background-color: #F0F0F8;
+        }
+        .div-news-title {
+            font-size: 17px;
+            color: #333333;
+            margin-left: 37%;
+            margin-top: 85%;
+        }
+        .div-news-title-vice {
+            font-size: 15px;
+            color: #999999;
+            margin-left: 20%;
+            margin-top: 10px;
+        }
+
+        @media only screen and (min-width: 320px) and (max-width: 374px) {
+            .div-news-title {
+                font-size: 17px;
+                color: #333333;
+                margin-left: 35%;
+                margin-top: 85%;
+            }
+            .div-news-title-vice {
+                font-size: 15px;
+                color: #999999;
+                margin-left: 20%;
+                margin-top: 10px;
+            }
+        }
+
+        @media only screen and (min-width: 375px) and (max-width: 413px) and (height: 812px) {
+            .div-news-title {
+                font-size: 17px;
+                color: #333333;
+                margin-left: 37%;
+                margin-top: 90%;
+            }
+            .div-news-title-vice {
+                font-size: 15px;
+                color: #999999;
+                margin-left: 25%;
+                margin-top: 10px;
+            }
+        }
+
+        @media only screen and (min-width: 375px) and (max-width: 413px) and (height: 667px) {
+            .div-news-title {
+                font-size: 17px;
+                color: #333333;
+                margin-left: 37%;
+                margin-top: 80%;
+            }
+            .div-news-title-vice {
+                font-size: 15px;
+                color: #999999;
+                margin-left: 25%;
+                margin-top: 10px;
+            }
+        }
+
+        @media only screen and (min-width: 414px) and (max-width: 767px){
+            .div-news-title {
+                font-size: 17px;
+                color: #333333;
+                margin-left: 38%;
+                margin-top: 75%;
+            }
+            .div-news-title-vice {
+                font-size: 15px;
+                color: #999999;
+                margin-left: 27%;
+                margin-top: 10px;
+            }
+        }
+
+        @media only screen and (min-width: 768px) {
+            .div-news-title {
+                font-size: 17px;
+                color: #333333;
+                margin-left: 45%;
+                margin-top: 52%;
+            }
+            .div-news-title-vice {
+                font-size: 15px;
+                color: #999999;
+                margin-left: 39%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div >
+    <img src="/static/img/noAuth.png"
+         style="position: absolute;left: 0;right: 0;top: -40%;bottom:0;margin: auto;width: 177px;height: 131px;">
+</div>
+<div class="div-news-title">暂无访问权限</div>
+<div class="div-news-title-vice">赶快提醒管理员打开权限吧</div>
+<script src="/static/script/zepto.min.js"></script>
+<script src="/static/script/mescroll.min.js"></script>
+<script>
+
+    $(function () {
+        ToCheck();
+    })
+    //判断是否为ios端访问
+    function IsIOS() {
+        if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    //判断是否为android端访问
+    function IsAndroid() {
+        if (/(Android|Adr)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function ToCheck() {
+        if (IsIOS()) {
+            checkNoAuth(false);
+        } else if (IsAndroid()) {
+            window.smartinfo.checkNoAuth(false);
+        }
+    }
+
+    function ToCheckEmp() {
+        return false;
+    }
+</script>
+</body>
+
+</html>

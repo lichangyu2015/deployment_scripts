@@ -1,0 +1,55 @@
+全量部署脚本使用手册
+
+一、适用范围
+- 适用于全新安装或重置安装目录的场景。
+- 不做备份，直接清空并重建安装目录。
+
+二、环境要求
+- 信创-麒麟 v10 SP2、非信创-CentOS 7.6 。
+ - Python 2.6+ 或 3.x（建议 Python3）。
+ - 具备 sh/bash 执行环境与基本文件写权限。
+ - 禁止使用 root 用户运行（脚本检测到 root 会直接退出）。
+ - 执行用户必须与脚本路径中的用户名一致，例如 /home/dfitc/... 路径必须由 dfitc 运行（install.sh 已校验，不符即退出）。
+
+三、文件清单
+- install.sh：全量部署启动脚本。
+- scripts/：部署主程序与组件处理器。
+- hosts.ini：全量部署配置。
+- assets/：组件源文件目录（可为解压目录或 zip 包，脚本会自动解压并识别）。
+
+四、快速开始
+1) 编辑 hosts.ini，设置 base_dir、source_file 及各组件开关与安装路径。
+2) 在目标服务器上执行：
+   sh install.sh
+
+五、配置说明（hosts.ini）
+- base_dir：基础安装目录，所有组件安装路径相对它解析。
+- source_file：源文件目录（相对于项目根目录或绝对路径），通常为 assets。
+- enable_组件名：是否启用某组件（true/false）。
+- 组件_install_path：组件安装路径（相对 base_dir 或绝对路径）。
+
+六、行为与规则（重要）
+- 目录处理：清空 base_dir 后重建（若 base_dir 存在且非空，会提示并要求确认）。
+- 组件发现：按顺序查找 assets 下同名目录 → assets 根下 zip → 解压 app.tar 到 assets/app → 在 app 内查找同名目录 → 解压 app 内 zip，未找到则报错。
+- Nginx 配置改写（必须满足，否则退出）：
+  * 在 nginx/conf/nginx.conf 中：
+    - location /file/：将 root 统一改为 <base_dir>/miniinfo/bin，且至少替换到 2 处；少于 2 处直接退出。
+    - location /.well-known/pki-validation/：将 root 改为 <base_dir>。
+    - location /minitrade：将 alias 改为 <base_dir>/simulateTrade/（注意末尾斜杠）。
+  * 会为 nginx/sbin/nginx 设置可执行权限（类 Unix）。
+- miniinfo 配置改写：
+  * conf/mini_info.toml：
+    - sign_url_prefix = <base_dir>/miniinfo/bin
+    - mini_server_path = <base_dir>/miniinfo/bin
+- minimanage 配置改写：
+  * conf/mini_server.toml：
+    - dir = 父目录(base_dir)/db_backup（例如 base_dir=/home/dfitc/xone-mtp/server_mini，则为 /home/dfitc/xone-mtp/db_backup）
+    - upload_dir = <base_dir>/miniinfo/bin
+    - mini_server_path = <base_dir>/miniinfo/bin
+- 敏感信息替换：
+  * message_manage_server、miniinfo、minimanage、collection 中的数据库账号/密码替换使用正则安全模式（支持以数字开头的密码）。
+- 缺少关键配置文件将直接退出（miniinfo/minimanage/collection/message_manage_server）。
+ - control_script：消除嵌套目录，并将 single/control.sh 的 fip_path 替换为 <base_dir>，确保脚本可执行。
+
+七、日志
+- 执行时在 log/ 目录生成日志文件：deploy_app_YYYYMMDDHHMMSS.log。

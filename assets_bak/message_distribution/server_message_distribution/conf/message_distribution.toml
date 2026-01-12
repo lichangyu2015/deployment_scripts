@@ -1,0 +1,131 @@
+﻿[log]
+#Debug > Info > Warn > Error > Fatal
+level = "info"
+path = "../log"
+log_name = "message_distribution"
+console = true
+
+[server]
+port = 6711
+token_expire = 30
+cookie_domains = ['localhost','124.93.32.65','baidubaidu.com.cn']
+concurrent_volume = 100000
+message_day_limit = 50
+fault_day_limit = 20
+company_name = "XX期货"
+#配置获取微信access_token时间间隔，单位为分钟
+get_wx_token_interval = 115
+no_timer_start = false
+authorization="cb5f1151deae499edd6b4c297c0a559a"
+
+[filing]
+filing_name = "XX期货有限公司"
+filing_no = "京ICP备15045533号-1"
+filing_url = "https://beian.miit.gov.cn/"
+
+[short_message]
+enable=false
+web_server="http://120.133.237.118:8901/sms/v2/std/single_send"
+userid="7KzjRYDg1gBK3eV7CXuJZA=="
+pwd="n4LzpHucqZkDA/xUy0K2+w=="
+content="尊敬的XX期货客户，您的手机号%s，验证码是%s，10分钟内有效。任何人索取验证码均为诈骗，切勿泄露！"
+useSvrType=false
+svrType="1"
+[short_message.jinrui]
+url="http://127.0.0.1:6656/sendsms"
+# 字符串 1（金慧盈通），2（高斯通） 短信服务提供商
+serviceprovider="1"
+# 字符串 发送人
+sender=""
+# 字符串 发送人部门
+department=""
+# 字符串 用途purpose
+purpose=""
+timeout=5
+[short_message.zhongliang]
+url="http://127.0.0.1:6656/json/sms/submit"
+timeout=5
+# account用户账号
+account=""
+# 接口token需采用MD5加密(32位小写)
+password=""
+# 产品ID,必填
+businesstype=""
+# 短信标题,用于查询批次短信，不超过10
+title=""
+# 短信签名，该签名需要提前报备，生效后方可使用，不可修改，必填，示例如：【5G融合通信】，必填
+sign=""
+[short_message.gaositong]
+url="http://gateway.iems.net.cn/GsmsHttp"
+# 登录名，由机构ID和登录名组成。例：机构ID为10001登录用户名为admin则username为10001:admin
+username="机构ID:登录名"
+# ISP登陆密码(公司分配给ISP)
+password=""
+timeout=5
+[short_message.boshitong]
+url="http://bst.8315.cn:9892/cmppweb/sendsms"
+#用户账号,由运营人员提供
+uid=""
+pwd=""
+timeout=5
+#发送长号,由运营人员提供，用户可以增加扩展。
+srcphone=""
+[message_manage]
+security=false
+message_manage_server="127.0.0.1:6716"
+account_binding_api="/account/binding"
+account_unbinding_api="/account/unbinding"
+#小程序绑定
+program_account_binding_api="/miniProgram/account/binding"
+account_newbinding_api = "/account/newBinding/CheckAndGetInfo"
+account_newbinding2_api = "/account/newBinding/HandleBanging"
+#公众号同步绑定接口
+program_account_binding_api_ex="/miniProgram/account/bindingEx"
+#公众号绑定成功跳转页面
+jump_url = "https://mp.weixin.qq.com/s/zdrG9rkwkEJMI3_nqZ10vg"
+#企业微信应用ID
+agent_id = 1000023
+#企业微信部门ID
+department_id="63,64"
+#获取Token 
+#get_wx_token_url = "https://api.weixin.qq.com/cgi-bin/token"
+#获取Token 仿真备用
+get_wx_token_url = "https://api.weixin.qq.com/cgi-bin/stable_token"
+app_id = "xxxxxxxxxxxxxxxxxx"
+secret = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+app_name = "XXXXXXXXXXXXXXXXXX"
+#app类型，app_id所对应的类型：公众号或者小程序
+source_type = "公众号"
+#微信企业接口配置
+corp_id = ""
+corp_secret = ""
+
+[manage_address]
+manage_addr = "http://127.0.0.1:9001/binding/success"
+manage_faddr = "http://127.0.0.1:9001/binding/unsuccess"
+
+[wx_face]
+app_id="xxxxxxxxxx"
+rule_id="1"
+secret_id="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+secret_key="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+video_dir = "/file/identifyvideo"
+mini_server_path = "/home/message/message_distribution/server_message_distribution/bin"
+
+[mail]
+host = "smtp.xxxx.com"
+port = "587"
+fromemail = "vB6Q0NZ2QvzUFaFFtgopW5tIoD2KmCh3hbvqXXpwmKY="
+frompassword = "y0Hnr8LV9q1PLbBIW/6sSXvoWEcEgKcBvclyshNwCag="
+isTLS = false
+isInner = false
+
+#业务柜台相关配置
+[counter]
+tencent_secret_id = ""
+tencent_secret_key = ""
+ocr_host = "ocr.tencentcloudapi.com" #证件ocr识别地址
+faceid_host = "faceid.tencentcloudapi.com" #人脸识别地址
+merchant_id = "" #人脸识别配置的商户ID
+redirect_url = "https://demo.abc.com/counter_faceid_callback" #人脸识别后回调地址
+counter_url = "https://counter.abc.com/counter" #人脸识别成功后通知业务柜台地址

@@ -1,0 +1,118 @@
+
+body{
+    padding: 12px 12px 0 12px;
+    background-color: #0d0d0d;
+    color: #ababab;
+}
+
+.tabs {
+    font-size: 0;
+}
+
+.tabs .tab {
+    display: inline-block;
+    width: calc(100%/3);
+    text-align: center;
+    border: 1px solid rgba(102, 102, 102, 0.38);
+    height: 40px;
+    line-height: 40px;
+    box-sizing: border-box;
+    font-size: 17px;
+}
+
+.tabs .tab:first-of-type {
+    border-right: 0;
+    border-top-left-radius:2px;
+    border-bottom-left-radius: 2px;
+}
+
+.tabs .tab:last-of-type {
+    border-left:0;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+.tabs .checked {
+    background: #23abdf;
+    color: #FFFFFF;
+}
+
+.time {
+    height: 22px;
+    line-height: 22px;
+    margin-top: 22px;
+    display: inline-block;
+    font-size: 17px;
+    margin-left: 60%;
+}
+
+.time  div{
+    background-image: url("../img/date-select.png");
+    background-repeat: no-repeat;
+    background-position: center right;
+    background-size: 8px 5px;
+    padding-right: 20px;
+}
+.tip{
+    margin-bottom:12px;
+    font-size:12px;
+    text-align: center;
+}
+.grid-info {
+    display: none;
+    margin: 14px -12px;
+    position: relative;
+}
+.grid-info-show {
+   display: block;
+}
+
+.grid-info table {
+    border-collapse: collapse;
+    box-sizing: border-box;
+}
+
+.grid-info table th,.grid-info table td{
+    height: 40px;
+    font-size: 15px;
+    border: 1px solid rgba(102, 102, 102, 0.38);;
+    box-sizing: border-box;
+}
+
+.grid-info table th {
+    background-color: rgba(102, 102, 102, 0.38);
+    color:#ababab;
+}
+
+.grid-info .ranknb-td{
+    text-align: center;
+    width: 19%;
+    color: white;
+}
+.grid-info .text-td{
+    text-align: left;
+    width: 27%;
+    color: #23abdf;
+    text-align: center;
+}
+.grid-info .num-td{
+    text-align: right;
+    width: 27%;
+    padding-right: 8%;
+    color: white;
+}
+.grid-info table .selector{
+    border: 0;
+    background-color: transparent;
+    font-size: 15px;
+}
+.grid-info .info{
+    margin-left: 5%;
+    font-size: 15px;
+    padding-top: 7px;
+}
+
+.load {
+    position: relative;
+    width: calc(100vw - 24px);
+
+}

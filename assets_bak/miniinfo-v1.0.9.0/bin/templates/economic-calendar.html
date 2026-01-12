@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>财经日历</title>
+    <link rel="stylesheet" href="../../static/script/reset.css">
+    <link rel="stylesheet" href="../../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/economic-calendar.css">
+    <link rel="stylesheet" href="../../static/script/calendar/LCalendar.css">
+    <link rel="stylesheet" href="../../static/script/exchange/LArea.css">
+    <link rel="stylesheet" href="../static/script/mescroll.min.css">
+
+</head>
+<body >
+<div>
+    <div class="exchange-detail" style="float: left;width: 15%;">
+        <div class="time">
+            <div class="detailInput over">
+                <div id="curr_date">
+                    <div style="float: left;padding-left: -20px">
+                        <img src="../static/img/calendar.png" style="width:18px;height: 18px; "/>
+                    </div>
+                    <div style="float: left;padding-top: 5px;margin-left: -10px">{{.monthStr}}月</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="float: left;margin-top: 0px;width: 70%;height:0px;margin-left: -3px">
+        <div class="tabs">
+        {{if (eq .indexSelected "0")}}
+            <div class="tab tab-var checked" style="border-right: none">数据</div>
+            <div class="tab tab-var">事件</div>
+            <div class="tab tab-var">假期</div>
+        {{else if (eq .indexSelected "1")}}
+            <div class="tab tab-var" style="border-right: none">数据</div>
+            <div class="tab tab-var checked">事件</div>
+            <div class="tab tab-var">假期</div>
+        {{else if (eq .indexSelected "2")}}
+            <div class="tab tab-var" style="border-right: none">数据</div>
+            <div class="tab tab-var">事件</div>
+            <div class="tab tab-var checked">假期</div>
+        {{end}}
+        </div>
+    </div>
+
+    <div class="exchange-time" style="float: right;width: 15%;margin-top: 10px;">
+        <div class="exchange">
+            <div class="detail over">
+            {{$economicsNum := .economicsTypeSelected}}
+                {{if (ne .indexSelected "2")}}
+                    {{if eq $economicsNum "0"}}
+                        <input id="exchange-select" value="全部" type="text" readonly="readonly"></input>
+                    {{else if eq $economicsNum "2"}}
+                        <input id="exchange-select" value="财经" type="text" readonly="readonly"></input>
+                    {{else if eq $economicsNum "1"}}
+                        <input id="exchange-select" value="期货" type="text" readonly="readonly"></input>
+                    {{end}}
+                {{end}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="load" style="width:calc(100vw - 24px);" action="../../report/seat-analysis">
+    <div style="margin-top: 60px;">
+        <div id="dataInvalidShow" style="text-align: center;margin: 140px auto;width: 50%; display: none">
+            <img src="../static/img/fut-exp-empty.png" style="width: 100%" alt="">
+        </div>
+        <div id="dataValidShow" style="display:block;">
+            <div class="chart">
+                <div class="tabs over-variety">
+                    <span id="mask-left"></span>
+                {{$day := .daySelected}}
+                {{range $i,$v := .rankDatas}}
+                    {{range $k,$l := $v.oldDayArray}}
+                        {{if eq $k $day}}
+                            <span class="variety chart-var selected" style="background-color: #F0F0F8">
+                                <div style="height: 50px">
+                                    <div style="height: 18px">
+                                        <label style="font-size: 18px;color: #23abdf">
+                                        {{$l}}
+                                        </label>
+                                    {{range $a,$b := $v.oldWeekDayArray}}
+                                    {{if eq $k $a}}
+                                        <label style="font-size: 10px;color: #23abdf">{{$b}}</label>
+                                    {{end}}
+                                    {{end}}
+                                    </div>
+                                <div style="height: 20px;">
+                                {{range $c,$d := $v.oldMonthArray}}
+                                {{if eq $k $c}}
+                                    <label style="font-size: 10px;color: #23abdf;bottom: 0px;">{{$d}}</label>
+                                {{end}}
+                                {{end}}
+                                </div>
+                            </div>
+                            </span>
+                        {{else}}
+                            <span class="variety chart-var"  style="background-color: #F0F0F8">
+                                <div style="height: 50px">
+                                    <div style="height: 18px">
+                                    <label style="font-size: 18px">{{$l}}</label>
+                                  {{range $a,$b := $v.oldWeekDayArray}}
+                                  {{if eq $k $a}}
+                                      <label style="font-size: 10px">{{$b}}</label>
+                                  {{end}}
+                                  {{end}}
+                                </div>
+                                    <div style="height: 20px">
+                                    {{range $c,$d := $v.oldMonthArray}}
+                                    {{if eq $k $c}}
+                                        <label style="font-size: 10px">{{$d}}</label>
+                                    {{end}}
+                                    {{end}}
+                                    </div>
+                                </div>
+                            </span>
+                        {{end}}
+                    {{end}}
+                {{end}}
+                    <span id="mask-right" class="transparent-right"></span>
+                </div>
+            </div>
+        </div>
+        <div id="mescroll" class="mescroll" style="height: calc( 75vh );">
+            <div class="">
+                <ul id="dataList" style="min-height: 500px;">
+
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script src="../../static/script/zepto.min.js"></script>
+<script src="../../static/script/calendar/LCalendar.js"></script>
+<script src="../../static/script/exchange/LArea.js"></script>
+<script src="../../static/script/mescroll.min.js"></script>
+<script>
+    var isAuth = {{.isAuth}}
+    var tradeDateTempStr = {{.tradeDateTempStr}}
+    var index= {{.indexSelected}};
+    var exchange ={{.economicsTypeSelected}};
+    var tradeDate={{.dateSelected}};
+    var left={{.leftScroll}};
+    var valid={{.valid}}
+    var exchangeToIndex=new Map([["0",0],["1",1],["2",2]])
+    var daySelected = {{.daySelected}}
+    $(function () {
+        document.body.style.touchAction = 'none'
+        var curNavIndex = 0;
+        var mescrollArr = new Array(3);
+        mescrollArr[0] = initMescroll("mescroll", "dataList");
+
+        function initMescroll(mescrollId, clearEmptyId) {
+            var mescroll = new MeScroll(mescrollId, {
+                up: {
+                    callback: getListData, //上拉回调,此处可简写; 相当于 callback: function (page) { getListData(page); }
+                    noMoreSize: 4, //如果列表已无数据,可设置列表的总数量要大于半页才显示无更多数据;避免列表数据过少(比如只有一条数据),显示无更多数据会不好看; 默认5
+                    empty: {
+                        tip: "暂无相关数据~"
+                    },
+                    clearEmptyId: clearEmptyId, //相当于同时设置了clearId和empty.warpId; 简化写法;默认null
+                    toTop: { //配置回到顶部按钮
+                        src: "../static/img/mescroll-totop.png", //默认滚动到1000px显示,可配置offset修改
+                        //offset : 1000
+                    }
+                }
+            });
+            return mescroll;
+        }
+
+        function getListData(page) {
+            var dataIndex = curNavIndex;
+            getListDataFromNet(dataIndex, page.num, page.size, function (pageData) {
+                mescrollArr[dataIndex].endSuccess(pageData.length);
+
+                //设置列表数据
+                setListData(pageData, dataIndex);
+            }, function () {
+                mescrollArr[dataIndex].endErr();
+            });
+        }
+
+        function setListData(pageData, dataIndex) {
+            var listDom = document.getElementById("dataList");
+            for (var i = 0; i < pageData.length; i++) {
+                var random = new Date().getTime()
+                var pd = pageData[i];
+                if (index == "0"){
+                    var revisedStr;
+                    if (pd.Revised == ""){
+                        revisedStr = "--"
+                    }else{
+                        revisedStr = pd.Revised
+                    }
+                    var imgStr;
+                    if(pd.ImgUrl == ""){
+                        imgStr="";
+                    }else{
+                        if (pd.DataSource == "1") {
+                            imgStr = '<img src="' + pd.ImgUrl + '"width="25px" height="25px" ' +
+                                    'onerror="noFind()"/>';
+                        }else{
+                            imgStr = '<img src="'+ pd.ImgUrl +'"width="37.5px" height="25px" style="margin-left: -6px;" ' +
+                                    'onerror="noFind()"/>';
+                        }
+
+                    }
+                    var str ='<div class="article-item article-type"><div style="width: 100%; height: 100%;position: relative;margin-top: 0px;margin-left: -10px;"><div><div style="width: 20%;float: left;font-size: 12px;padding-top: 20px;"><span">'+pd.TimeShow+'</span><div align="left" style="margin-left: 3px; margin-top: 10px; ">'+imgStr+'</div></div><div style="width: 60%;float: left;"><div class="item-title" style="font-size:15px;color:#333333;position: absolute;padding-top: 15px;width: 70%;">'+pd.Content+'</div><div style="position: absolute; font-size: 12px;color: #666666;bottom: 0px;">前值: '+pd.Previous +'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;预期: '+revisedStr+'</div></div><div style="width: 20%;float: left"><div style="width:50px;heigth:35px;position: absolute; font-size: 11px;color: #ffffff;right:-30px;bottom: 10px;" align="center"><div style="font-size:10px;background-color: #edbc1d;height: 15px;border-top-left-radius:2px;border-top-right-radius:2px;"><span style="font-size:10px;color: #ffffff;">公布值</span></div><div style="border: #edbc1d 1px solid;color: #333333;height: 18px;border-bottom-left-radius:2px;border-bottom-right-radius:2px;"><span style="font-size: 10px;">'+pd.Actual+'</span></div></div></div></div></div></div><div class="split-line"></div>';
+
+                }
+                if (index == "1"){
+                    var imgStr;
+                    if(pd.ImgUrl == ""){
+                        imgStr="";
+                    }else{
+                        if (pd.DataSource == "3") {
+                            imgStr = '<img src="'+ pd.ImgUrl +'"width="37.5px" height="25px" style="margin-left: -7px;" ' +
+                                    'onerror="noFind()"/>';
+                        }else{
+                            imgStr = '<img src="' + pd.ImgUrl + '"width="30px" height="30px" ' +
+                                    'onerror="noFind()"/>';
+                        }
+
+                    }
+                    var str = '<div class="article-item article-type"><div style="width: 100%; height: 100%;position: relative;margin-top: 0px;margin-left: -10px;"><div><div style="width: 20%;float: left;font-size: 12px;padding-top: 20px;"><span>'+pd.TimeShow+'</span><div align="left" style="margin-left: 3px; margin-top: 10px; ">'+imgStr+'</div></div><div style="width: 80%;float: left"><div class="item-title-event" style="font-size:15px;color:#333333;position: absolute;padding-top: 12px;width: 90%;">'+pd.Content+'</div><div style="position: absolute; font-size: 12px;color: #666666;bottom: -5px;"></div></div></div></div></div><div class="split-line"></div>';
+                }else if (index == "2"){
+                    var eName
+                    if(pd.ExchangeName !=""){
+                        eName = pd.ExchangeName+":";
+                    }
+                    var str = '<div class="article-item-holiday article-type" style="width:100%;margin-left: -20px;"><div style="float: left;font-size:15px;padding-top: 5px;margin-left:-5px;color: #e96300">' +pd.HolidayName+ '</div><div style="float: right;font-size:12px;padding-top: 5px;margin-right:-15px;color: #666666"><img src="../static/img/mark.png" width="11px" height="11px" style="padding-right: 5px;padding-top: 2px;"/>'+pd.Country+'</div></div><div class="item-title" style="font-size:15px;color:#333333;padding-bottom: 0px;margin-left:-10px;width: 105%;">'+ eName + pd.Content + '</div><div class="split-line" style="margin-top: 5px;"></div>';
+                }
+
+                var liDom = document.createElement("li");
+                liDom.style.listStyleType = 'none';
+                liDom.innerHTML = str;
+                listDom.appendChild(liDom);
+            }
+        }
+
+        function getListDataFromNet(curNavIndex, pageNum, pageSize, successCallback, errorCallback) {
+            setTimeout(function () {
+                $.ajax({
+                    type: 'GET',
+                    url: '../report/economic-calendar-news?pageSize=40' + '&page=' + pageNum + '&tradeDate=' +tradeDate+'&index='+index+'&economicsType='+exchange+'&tradeDateTempStr='+tradeDateTempStr,
+                    dataType: 'json',
+                    success: function (data) {
+                        data = data.Object ? data.Object : []
+                        successCallback(data);
+                    },
+                    error: errorCallback
+                });
+            }, 500)
+        }
+    })
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+    //if(valid){
+        //document.getElementById("dataInvalidShow").style.display="none";
+        //document.getElementById("dataValidShow").style.display="block";
+        //var left={{.leftScroll}};
+    //}else{
+        //document.getElementById("dataInvalidShow").style.display="block";
+        //document.getElementById("dataValidShow").style.display="none";
+        //var renderChart=function(){};
+    //}
+    /*点击选择数据/事件/假期，变色和刷新页面*/
+    $('.tab-var').on('click', function (e) {
+        var curr = $(this)
+        curr.addClass('checked').siblings().removeClass('checked');
+        index=$(this).index();
+
+        if (index!="2"){
+            if (tradeDateTempStr ==""){
+                window.location.href='/report/economic-calendar'+ '?index=' + index+'&'+'economicsType='+exchange+'&tradeDate='+tradeDate;
+            }else{
+                window.location.href='/report/economic-calendar'+ '?index=' + index+'&economicsType='+exchange+'&selectedIndex='+daySelected+'&left='+left+'&tradeDateTempStr='+tradeDateTempStr+'&tradeDate='+tradeDate;
+            }
+        }else{
+            if (tradeDateTempStr ==""){
+                window.location.href='/report/economic-calendar'+ '?index=' + index+'&tradeDate='+tradeDate+'&economicsType='+exchange;
+            }else{
+                window.location.href='/report/economic-calendar'+ '?index=' + index+'&tradeDate='+tradeDate+'&selectedIndex='+daySelected+'&left='+left+'&tradeDateTempStr='+tradeDateTempStr+'&economicsType='+exchange;
+            }
+        }
+
+    })
+    if (index != "2"){
+    var exchangeList=[
+        [   {
+                "text":" 全部",/*选择列表中显示的内容*/
+                "value":"全部"/*交易所显示框中显示的内容*/
+            },
+            {
+                "text":" 期货",
+                "value":"期货"
+            },
+            {
+                "text":" 财经",
+                "value":"财经"
+            }
+        ],
+    ];
+    var exchangeSelector=new LArea();
+    exchangeSelector.init({
+        'trigger':"#exchange-select",
+        'valueTo':"#exchange-select",
+        'type':2,
+        'keys':{
+            id:'value',
+            name:'text'
+        },
+        'data':exchangeList
+    })
+    exchangeSelector.value=[exchangeToIndex.get(exchange)];
+
+    /*选择全部、财经、期货刷新页面*/
+
+        $("#exchange-select").on('click',function (e) {
+            $(".larea_finish").on('touchend',function (e) {
+                var node=exchangeSelector.valueTo.value;
+                var economics = checkNodeName(node)
+                if (tradeDateTempStr == "") {
+                    window.location.href='/report/economic-calendar'+ '?index=' + index+'&'+'economicsType='+economics+'&tradeDate='+tradeDate;
+                }else{
+                    window.location.href='/report/economic-calendar'+ '?index=' + index+'&'+'economicsType='+economics+'&tradeDate='+tradeDate+'&selectedIndex='+daySelected+'&left='+left+'&tradeDateTempStr='+tradeDateTempStr;
+                }
+
+            })
+        })
+    }
+
+
+    /*日历显示控件*/
+    var calendar = new LCalendar();
+    calendar.init({
+        'trigger': '#curr_date',
+        'type': 'date',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+        },
+        /*选择日期刷新页面*/
+        onSelected: function (val) {
+            // if (tradeDate == val) {
+            //     return
+            // }
+            var economics=exchangeSelector.valueTo.value;
+            var nodeName = checkNodeName(economics)
+            window.location.href='/report/economic-calendar'+ '?index=' + index+'&'+'economicsType='+nodeName+'&'+'tradeDate='+val;
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+        }
+    })
+    calendar.trigger.value = tradeDate//点选下拉时默认选择的日期
+    /*日期选择条框的滤镜效果*/
+    $.each($('.over-variety'), function (index, obj) {
+        var curr = $(obj)
+
+        var maskL=curr.parent().find('#mask-left');
+        var maskR=curr.parent().find('#mask-right');
+        curr.on('touchmove', function ( ) {
+            var diff = curr[0].scrollWidth - curr.width()
+
+            left = curr.scrollLeft()
+            if(left==0){
+                maskR.addClass('transparent-right');/*右侧显示*/
+                if(maskL.hasClass('transparent-left')){
+                    maskL.removeClass('transparent-left');/*左侧消失*/
+                }
+            }
+            else if(Math.abs(left-diff) ==0)
+            {
+                maskL.addClass('transparent-left');/*左侧显示*/
+                if(maskR.hasClass('transparent-right')){
+                    maskR.removeClass('transparent-right');/*右侧消失*/
+                }
+            }
+            else
+            {
+                maskL.addClass('transparent-left');/*左侧显示*/
+                maskR.addClass('transparent-right');/*右侧显示*/
+            }
+        })
+
+    })
+    /*滑动日期选中显示，页面刷新*/
+    $('.chart-var').on('click', function () {
+        var curr = $(this)
+
+        testStr = curr[0].innerText
+        var resultStr = testStr.replace(/\ +/g,",");
+        resultStr = resultStr.replace(/[\r\n]/g,",");
+
+        if (index != "2"){
+            var node=exchangeSelector.valueTo.value;
+            var economics = checkNodeName(node)
+        }
+        curr.addClass('selected').siblings().removeClass('selected')
+        var selectedIndex =$(this).index();
+        var timeStr = tradeDate.split("-")
+        var selectStr = resultStr.split(",")
+        var monthStr = checkMonth(selectStr[2])
+
+        tradeDateTempStr = timeStr[0]+monthStr+selectStr[0]
+        //return
+        if(index != "2"){
+            window.location.href='/report/economic-calendar'+ '?index=' + index+'&economicsType='+economics+'&tradeDate='+tradeDate +'&selectedIndex='+(selectedIndex-1)+'&left='+left+'&tradeDateTempStr='+tradeDateTempStr;
+        }else{
+            window.location.href='/report/economic-calendar'+ '?index=' + index+'&tradeDate='+tradeDate +'&selectedIndex='+(selectedIndex-1)+'&left='+left+'&tradeDateTempStr='+tradeDateTempStr;
+        }
+    })
+    /*控制品种被选中时显示位置*/
+    calScrollPosition();
+    function calScrollPosition()//显示在可视区域中间位置
+    {
+        if (left == 0){
+            if (320<=$(window).width() && $(window).width() <375) {
+                left = 13*60
+            }else if(375<=$(window).width() && $(window).width() <414){
+                left = 12.6*60
+            }else if(414<=$(window).width() && $(window).width() <768){
+                left = 12.2*60
+            }else if(768<=$(window).width() && $(window).width() <1024){
+                left =  9.5*60
+            }else{
+                left = 7*60
+            }
+        }
+
+        $('.over-variety').scrollLeft(left);
+    }
+
+    $('.more-btn').on('click', function () {
+        var curr = $(this)
+
+        curr.hide().parent().parent().parent().parent().find('.grid-info table tr.hide-tr').removeClass('hide-tr')
+        curr.parent().parent().remove()
+    })
+
+    function checkNodeName(node){
+        switch (node){
+            case "全部":
+            {
+                exchange=0;
+                break;
+            }
+            case "财经":
+            {
+                exchange=2;
+                break;
+            }
+            case "期货":
+            {
+                exchange=1;
+                break;
+            }
+        }
+        return exchange;
+    }
+    var indexSelected = 0;
+
+    var renderChart=function(){}
+
+    function checkMonth(str) {
+        var month;
+        switch (str){
+            case "一月":{
+                month = "01"
+                break;
+            }
+            case "二月":{
+                month = "02"
+                break;
+            }
+            case "三月":{
+                month = "03"
+                break;
+            }
+            case "四月":{
+                month = "04"
+                break;
+            }
+            case "五月":{
+                month = "05"
+                break;
+            }
+            case "六月":{
+                month = "06"
+                break;
+            }
+            case "七月":{
+                month = "07"
+                break;
+            }
+            case "八月":{
+                month = "08"
+                break;
+            }
+            case "九月":{
+                month = "09"
+                break;
+            }
+            case "十月":{
+                month = "10"
+                break;
+            }
+            case "十一月":{
+                month = "11"
+                break;
+            }
+            case "十二月":{
+                month = "12"
+                break;
+            }
+            default:""
+        }
+        return month;
+    }
+    function checkDay(str) {
+        var day;
+        if (str<10){
+            day="0"+str
+        }else{
+            day = str
+        }
+        return day
+    }
+    //找不到图片时的onerror回调函数
+    function noFind() {
+        var img = event.srcElement;
+        img.src='../static/img/pic_default_info_list.png';
+        $(img).css('margin-left', '-7px');
+    }
+</script>
+
+</body>
+</html>

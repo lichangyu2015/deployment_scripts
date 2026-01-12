@@ -1,0 +1,453 @@
+<div class="split-line"></div>
+<div class="chart">
+    <div class="chart-title"><span>期权收盘行情</span></div>
+    <div class="chart-line"></div>
+    <div class="tabs">
+        <div class="tab tab50 tab-var checked">大商所</div>
+        <div class="tab tab50 tab-var">上期所</div>
+        <div class="tab tab50 tab-var">郑商所</div>
+    </div>
+    <div class="grid-info grid-info-show">
+        <div class="lock-col">
+            <table>
+                <thead>
+                <th>品种</th>
+                <th>统计项目</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="opt-text-td" style="text-align: center" rowspan="6">豆粕</td>
+                    <td class="text-td">期货总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                </tr>
+                <tr>
+                    <td class="opt-text-td" style="text-align: center" rowspan="6">玉米</td>
+                    <td class="text-td">期货总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="opt-oth-col">
+            <table style="width: 360px">
+                <thead>
+                <th>成交量/比</th>
+                <th>持仓量/比</th>
+                <th>成交额/比</th>
+                <th>持仓额/比</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.dpqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.futuresOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.futuresTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.futuresChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.dpqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.optionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.optionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.optionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.dpqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.upOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.upOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.upOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.dpqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.downOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.downOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.downOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.dpqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.OpenInterestPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.turnoverPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.chicangEPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.dpqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.OpenInterestPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.turnoverPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.chicangEPercentAboutDownUp}}</td>
+                </tr>
+
+                <tr>
+                    <td class="num-td">{{.OptionMarket.ymqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.futuresOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.futuresTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.futuresChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.ymqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.optionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.optionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.optionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.ymqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.upOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.upOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.upOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.ymqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.downOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.downOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.downOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.ymqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.OpenInterestPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.turnoverPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.chicangEPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.ymqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.OpenInterestPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.turnoverPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.chicangEPercentAboutDownUp}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="scroll-tip"></div>
+    </div>
+    <div class="grid-info">
+        <div class="lock-col">
+            <table>
+                <thead>
+                <th>品种</th>
+                <th>统计项目</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="opt-text-td" style="text-align: center" rowspan="6">沪铜</td>
+                    <td class="text-td">期货总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                </tr>
+                <tr>
+                    <td class="opt-text-td" style="text-align: center" rowspan="6">橡胶</td>
+                    <td class="text-td">期货总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="opt-oth-col">
+            <table style="width: 360px">
+                <thead>
+                <th>成交量/比</th>
+                <th>持仓量/比</th>
+                <th>成交额/比</th>
+                <th>持仓额/比</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.htqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.futuresOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.futuresTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.futuresChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.htqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.optionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.optionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.optionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.htqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.upOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.upOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.upOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.htqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.downOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.downOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.downOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.htqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.OpenInterestPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.turnoverPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.chicangEPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.htqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.OpenInterestPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.turnoverPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.htqq.chicangEPercentAboutDownUp}}</td>
+                </tr>
+
+                <tr>
+                    <td class="num-td">{{.OptionMarket.hjqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.futuresOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.futuresTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.futuresChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.hjqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.optionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.optionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.optionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.hjqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.upOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.upOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.upOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.hjqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.downOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.downOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.downOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.hjqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.OpenInterestPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.turnoverPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.chicangEPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.hjqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.OpenInterestPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.turnoverPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.hjqq.chicangEPercentAboutDownUp}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="scroll-tip"></div>
+    </div>
+    <div class="grid-info">
+        <div class="lock-col">
+            <table>
+                <thead>
+                <th>品种</th>
+                <th>统计项目</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="opt-text-td" style="text-align: center" rowspan="6">白糖</td>
+                    <td class="text-td">期货总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                </tr>
+                <tr>
+                    <td class="opt-text-td" style="text-align: center" rowspan="6">棉花</td>
+                    <td class="text-td">期货总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="opt-oth-col">
+            <table style="width: 360px">
+                <thead>
+                <th>成交量/比</th>
+                <th>持仓量/比</th>
+                <th>成交额/比</th>
+                <th>持仓额/比</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.btqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.futuresOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.futuresTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.futuresChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.btqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.optionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.optionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.optionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.btqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.upOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.upOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.upOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.btqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.downOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.downOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.downOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.btqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.OpenInterestPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.turnoverPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.chicangEPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.btqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.OpenInterestPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.turnoverPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.chicangEPercentAboutDownUp}}</td>
+                </tr>
+
+                <tr>
+                    <td class="num-td">{{.OptionMarket.zmqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.futuresOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.futuresTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.futuresChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.zmqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.optionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.optionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.optionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.zmqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.upOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.upOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.upOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.zmqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.downOptionOpenInterest}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.downOptionTurnover}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.downOptionChicangE}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.zmqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.OpenInterestPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.turnoverPercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.chicangEPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="num-td">{{.OptionMarket.zmqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.OpenInterestPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.turnoverPercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.chicangEPercentAboutDownUp}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="scroll-tip"></div>
+    </div>
+</div>
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script>
+    var isAuth = {{.isAuth}}
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+    $('.tab50').on('click', function () {
+        var curr = $(this)
+        curr.addClass('checked').siblings().removeClass('checked')
+        var index = curr.index()
+        var parents = curr.parents('.chart')
+        parents.find('.grid-info-show').removeClass('grid-info-show')
+        parents.find('.grid-info').eq(index).addClass('grid-info-show')
+    })
+
+    function scrollBarCb(index, obj) {
+        var curr = $(obj)
+        var tip = curr.parent().find('.scroll-tip')
+        curr.on('touchmove', function (e) {
+            var diff = curr[0].scrollWidth - curr.width()
+            var left = curr.scrollLeft()
+            if (Math.abs(left - diff) == 0) {
+                tip.hide()
+            }
+            else {
+                tip.show()
+            }
+        })
+    }
+    $.each($('.opt-oth-col'), scrollBarCb)
+</script>

@@ -1,0 +1,42 @@
+/* 编辑框默认样式(.deatail_content是大商所资讯容器默认样式，这里用body的默认样式代替) */
+.ke-content {
+  padding: 0 70px 40px;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  line-height: 150%;
+  font-family: "微软雅黑", "宋体", arial, verdana, sans-serif;
+  color: #333;
+  font-size: 14px;
+}
+
+.ke-content p {
+  min-height: 0;
+  margin: 0 0 0 0;
+}
+
+.ke-content div:not([class]) {
+  padding: 5px 0;
+}
+
+.ke-content table {
+  margin: auto;
+}
+
+.ke-content .MsoNormal {
+  margin: 0pt !important;
+  padding: 0pt !important;
+}
+
+.ke-content .detail_content_footer {
+  display: block;
+  text-align: center;
+  padding: 20px 0 0 400px;
+}
+
+.ke-content p {
+  min-height: 21px;
+}
+
+.highlight-words {
+  background-color: gold;
+}

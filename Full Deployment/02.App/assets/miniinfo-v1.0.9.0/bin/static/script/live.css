@@ -1,0 +1,470 @@
+/*@import url(http://weloveiconfonts.com/api/?family=fontawesome);
+@import url(http://weloveiconfonts.com/api/?family=entypo);*/
+@import url(./weloveiconfonts-fontawesome.css);
+@import url(./weloveiconfonts-entypo.css);
+
+[class*="fontawesome-"] {
+    font-family: 'FontAwesome', sans-serif;
+}
+
+[class*="entypo-"]:before {
+    font-family: 'entypo', sans-serif;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    margin: 0px;
+    padding: 12px 12px 0px 12px;
+    font-size: 1.2rem;
+    overflow: hidden;
+}
+
+.live-div {
+    position: relative;
+    width: 100vw;
+    height: calc(100vw * 9 / 16);
+    display: flex;
+    max-height: 600px;
+    background-color: #7F8391;
+    margin: -12px 0px 0px -12px;
+}
+
+.live-div .tips {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 2rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+.live-div .tips .tips-container {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 999;
+}
+
+.live-div .container-mask {
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 99;
+}
+
+.live-div .tips .continue-btn {
+    text-align: center;
+    padding: 0.5rem 0;
+    font-size: 1.7rem;
+    color: #D08B22;
+    border: 1px solid #D08B22;
+    border-radius: 0.4rem;
+    margin: auto;
+    width: 8rem;
+}
+
+.vjs-poster {
+    background-size: 100% 100% !important;
+}
+
+/*.live-div .playPause {*/
+/*position: absolute;*/
+/*top: 0px;*/
+/*left: 0px;*/
+/*right: 0px;*/
+/*display: block;*/
+/*width: auto;*/
+/*bottom: -1px;*/
+/*background: transparent url('../img/live-bg.png') 50% 50% no-repeat;*/
+/*background-size: cover;*/
+/*}*/
+
+.live-div .history {
+    position: absolute;
+    font-style: normal;
+    left: 1rem;
+    top: 1rem;
+    display: flex;
+    width: 10vw;
+    height: 1.4rem;
+    line-height: 1.4rem;
+    text-align: left;
+    cursor: pointer;
+    -moz-transition: color 0.3s;
+    -o-transition: color 0.3s;
+    -webkit-transition: color 0.3s;
+    transition: color 0.3s;
+}
+
+.history-full {
+    position: absolute;
+    font-style: normal;
+    left: 1rem;
+    top: 4rem;
+    display: flex;
+    width: 10vw;
+    height: 1.4rem;
+    line-height: 1.4rem;
+    text-align: left;
+    cursor: pointer;
+    -moz-transition: color 0.3s;
+    -o-transition: color 0.3s;
+    -webkit-transition: color 0.3s;
+    transition: color 0.3s;
+}
+
+.live-div .history:before {
+    font-size: 2rem;
+}
+
+.live-div .history .live-title {
+    height: 1.4rem;
+    line-height: 1.4rem;
+    margin-left: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.live-div .video-content {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/*.live-div .video-content:hover:before {
+  color: rgba(255, 255, 255, 0.5);
+}
+*/
+.live-div .share {
+    position: absolute;
+    font-style: normal;
+    right: 1rem;
+    top: 0.8rem;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+    -moz-transition: color 0.3s;
+    -o-transition: color 0.3s;
+    -webkit-transition: color 0.3s;
+    transition: color 0.3s;
+    font-size: 2rem;
+    width: 2rem;
+    text-align: right;
+}
+
+.share-full {
+    position: absolute;
+    font-style: normal;
+    right: 1rem;
+    top: 4rem;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+    -moz-transition: color 0.3s;
+    -o-transition: color 0.3s;
+    -webkit-transition: color 0.3s;
+    transition: color 0.3s;
+    font-size: 6rem;
+    width: 6rem;
+    text-align: right;
+}
+.live-div .room-number {
+    position: absolute;
+    font-style: normal;
+    left: 1rem;
+    bottom: 1rem;
+    display: block;
+    width: 10rem;
+    text-align: left;
+    cursor: pointer;
+    -moz-transition: color 0.3s;
+    -o-transition: color 0.3s;
+    -webkit-transition: color 0.3s;
+    transition: color 0.3s;
+}
+
+.live-div .room-number:before {
+    color: rgba(255, 255, 255, 0.7);
+    content: "房间号";
+}
+
+.live-div .room-number .number {
+    margin-left: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.live-div .online {
+    position: absolute;
+    font-style: normal;
+    left: 11rem;
+    bottom: 1rem;
+    display: block;
+    width: 10rem;
+    text-align: left;
+    cursor: pointer;
+    -moz-transition: color 0.3s;
+    -o-transition: color 0.3s;
+    -webkit-transition: color 0.3s;
+    transition: color 0.3s;
+}
+
+.live-div .online:before {
+    color: rgba(255, 255, 255, 0.7);
+    content: "在线";
+}
+
+.live-div .online .number {
+    margin-left: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.live-div .fullscreen {
+    position: absolute;
+    font-style: normal;
+    right: 1rem;
+    bottom: 0.6rem;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+    -moz-transition: color 0.3s;
+    -o-transition: color 0.3s;
+    -webkit-transition: color 0.3s;
+    transition: color 0.3s;
+    font-size: 2.5rem;
+    width: 2.5rem;
+    text-align: right;
+}
+
+.tabs {
+    position: relative;
+    left: -12px;
+    margin-top: 8px;
+    width: 100vw;
+    height: 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 1.8rem;
+    color: #333333;
+    border-bottom: 1px solid #d5d5d5;
+}
+
+.tab {
+    height: 40px;
+    line-height: 40px;
+    width: 80px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.tab.selected {
+    border-bottom: 5px solid #4593E2;
+    margin-bottom: 3px;
+}
+
+.livecontent {
+    height: calc(100vh - 100vw * 9 / 16 - 22px);
+    overflow: hidden;
+    margin: 0 -12px;
+    padding: 0 12px;
+}
+
+.content {
+    font-size: 1rem;
+    padding-top: 12px;
+}
+
+.content#clock {
+    height: 80%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content .clock-body {
+    height: 120px;
+    font-size: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.content .clock-body .clock-detail {
+    height: 60px;
+    width: 160px;
+    line-height: 30px;
+    font-size: 2.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content .clock-body .clock-detail .clock-num {
+}
+
+.content .clock-body .clock-detail .clock-unit {
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.content#message {
+    position: absolute;
+    left: -12px;
+    height: calc(100vh - 100vw * 9 / 16 - 58px);
+    background: #f5f5f5;
+    overflow: scroll;
+    color: #666666;
+    font-family: PingFang-SC-Regular;
+}
+
+.content .message-top {
+    padding-left: 20px;
+    padding-right: 6px;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.content .message-body {
+    font-size: 1.4rem;
+    position: relative;
+    left: 12px;
+    width: 100vw;
+    margin-top: 12px;
+    line-height: 20px;
+}
+
+.content .inline-msg {
+    margin: 0 0 6px 12px;
+}
+
+.content#message .message-subscribe {
+    position: absolute;
+    bottom: 20px;
+    right: -10px;
+}
+
+.content .summary-top {
+    display: flex;
+    flex-wrap: wrap;
+    height: 22vw;
+    color: #333333;
+}
+
+.content .summary-top .summary-logo {
+    width: 22vw;
+    height: 22vw;
+    max-height: 100%;
+}
+
+.content .summary-top .summary-detail {
+    font-size: 16px;
+    width: calc(75vw - 32px);
+    height: 21vw;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-left: 1rem;
+}
+
+.content .summary-top .summary-detail .summary-title {
+    font-size: 20px;
+    font-weight: bold;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.content .summary-top .summary-subscribe {
+    position: absolute;
+    right: 12px;
+    width: 100%;
+    text-align: right;
+}
+
+.content .summary-body {
+    color: #333333;
+    font-size: 12px;
+    margin-top: 20px;
+    width: calc(100vw - 24px);
+    height: calc(100vh - 100vw * 9 / 16 - 22vw - 120px);
+    overflow: scroll;
+}
+
+.bom-footer {
+    position: absolute;
+    margin-top: 8px;
+    bottom: 0;
+    left: -12px;
+    padding-left: 12px;
+    height: 70px;
+    width: 100vw;
+    border-top: 0.5px solid #d5d5d5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inline-btn {
+    height: 40px;
+    line-height: 40px;
+    padding: 5px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 2rem;
+    color: white;
+    border-radius: 5px;
+    background-color: #4593E2;
+}
+
+.button {
+    display: inline-block;
+    position: relative;
+    padding: 5px 20px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, .22);
+
+    -webkit-border-radis: 30px;
+    -moz-border-radius: 30px;
+    border-radius: 30px;
+
+    -webkit-box-shadow: 1px 1px 1px rgba(0, 0, 0, .29), inset 1px 1px 1px rgba(255, 255, 255, .44);
+    -moz-box-shadow: 1px 1px 1px rgba(0, 0, 0, .29), inset 1px 1px 1px rgba(255, 255, 255, .44);
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, .29), inset 1px 1px 1px rgba(255, 255, 255, .44);
+
+    -webkit-transition: all 0.15s ease;
+    -moz-transition: all 0.15s ease;
+    -o-transition: all 0.15s ease;
+    -ms-translation: all 0.15s ease;
+    transition: all 0.15s ease;
+}
+
+.button:hover {
+    -webkit-box-shadow: 1px 1px 1px rgba(0, 0, 0, .29), inset 0px 0px 2px rgba(0, 0, 0, .5);
+    -moz-box-shadow: 1px 1px 1px rgba(0, 0, 0, .29), inset 0px 0px 2px rgba(0, 0, 0, .5);
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, .29), inset 0px 0px 2px rgba(0, 0, 0, .5);
+}
+
+.button:active {
+    -webkit-box-shadow: inset 0px 0px 3px rgba(0, 0, 0, .8);
+    -moz-box-shadow: inset 0px 0px 3px rgba(0, 0, 0, .8);
+    box-shadow: inset 0px 0px 3px rgba(0, 0, 0, .8);
+}
+
+.red {
+    color: #FFFFFF;
+    background: #ee5026;
+    background: -moz-linear-gradient(top, #ee5026 0%, #ee7816 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #ee5026), color-stop(100%, #ee7816));
+    background: -webkit-linear-gradient(top, #ee5026 0%, #ee7816 100%);
+    background: -o-linear-gradient(top, #ee5026 0%, #ee7816 100%);
+    background: -ms-linear-gradient(top, #ee5026 0%, #ee7816 100%);
+    background: linear-gradient(top, #ee5026 0%, #ee7816 100%);
+}

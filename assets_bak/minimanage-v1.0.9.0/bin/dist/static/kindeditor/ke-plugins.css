@@ -1,0 +1,84 @@
+/* 自定义插件的工具栏图标 */
+.ke-icon-quickformatCustom {
+  background-image: url("../../src/assets/kindeditor/ke-plugins.png") !important;
+  /*background-position: 0px -1136px !important;*/
+  background-position: 0px -16px !important;
+  width: 70px !important;
+  height: 16px;
+}
+
+.ke-icon-quickformatCustom:after {
+  content: "自动排版";
+  font-size: 10px;
+  line-height: 14px;
+  padding-left: 21px;
+}
+
+.ke-icon-chart {
+  background-image: url("../../src/assets/kindeditor/ke-plugins.png") !important;
+  background-position: 0px 0px;
+  width: 16px;
+  height: 16px;
+}
+
+.ke-icon-imageCustom {
+  background-position: 0px -496px;
+  width: 16px;
+  height: 16px;
+}
+
+.ke-image-refresh {
+  background-image: url("../../src/assets/kindeditor/refresh.png");
+  background-position: 0px 0px;
+  overflow: hidden;
+  width: 16px;
+  height: 16px;
+}
+
+.ke-image-align_top {
+  background-image: url("../../src/assets/kindeditor/align_top.gif");
+  background-position: 0px 0px;
+  overflow: hidden;
+  width: 23px;
+  height: 25px;
+}
+
+.ke-image-align_left {
+  background-image: url("../../src/assets/kindeditor/align_left.gif");
+  background-position: 0px 0px;
+  overflow: hidden;
+  width: 23px;
+  height: 25px;
+}
+
+.ke-image-align_right {
+  background-image: url("../../src/assets/kindeditor/align_right.gif");
+  background-position: 0px 0px;
+  overflow: hidden;
+  width: 23px;
+  height: 25px;
+}
+
+.ke-icon-mediaCustom {
+  background-position: 0px -528px;
+  width: 16px;
+  height: 16px;
+}
+
+.ke-icon-tableCustom {
+  background-position: 0px -784px;
+  width: 16px;
+  height: 16px;
+}
+
+.ke-icon-multiimageCustom {
+  background-position: 0px -1232px;
+  width: 16px;
+  height: 16px;
+}
+
+.ke-icon-attachment {
+  background-position: 0px -1040px;
+  width: 16px;
+  height: 16px;
+}

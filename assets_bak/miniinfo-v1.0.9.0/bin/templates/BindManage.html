@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta name="viewport"
+          content="width=device-width, target-densitydpi=high-dpi, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+    <meta content="telephone=no" name="format-detection"/>
+    <meta name="keywords" content="seokeywords"/>
+    <meta name="description" content="seodescription"/>
+    <title id="titleTxt">客户登记</title>
+    <style>
+        body {
+            margin:0;
+            padding:0;
+            background-color: #f7f7ff;
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 5000;
+            font-size: 10px;
+            width: 13.6em;
+            height: 13.6em;
+            top: 40%;
+            left: 50%;
+            -webkit-transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%);
+            text-align: center;
+            border-radius: 12px;
+            color: hsla(0, 0%, 100%, .9);
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            align-items: center;
+            -webkit-box-pack: center;
+            justify-content: center;
+            background-color: #4c4c4c;
+            box-sizing: border-box;
+            line-height: 1.4;
+        }
+
+        .scale img {
+            background-size: contain;
+            width: 100%;
+            height: auto;
+        }
+
+        .circle {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            -moz-border-radius: 50%;
+            -webkit-border-radius: 50%;
+            border: 1px #0575f2 solid;
+        }
+
+        .circle-del {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            -moz-border-radius: 50%;
+            -webkit-border-radius: 50%;
+            border: 1px red solid;
+        }
+
+        .split-line {
+            height: 8px;
+            background-color: #f0f0f8;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+            margin: 14px -20px 0 -20px;
+        }
+
+        .split-line-label {
+            position: absolute;
+            z-index: 99;
+            border: none;
+            width: 90%;
+            height: 1px;
+            /*background-color: #f0f0f8;*/
+            border-top: 1px solid #dddddd;
+            margin: 35px 0 0 0;
+        }
+
+        .signup-div {
+            font-size: 12px;
+            border: 1px #c5cfee solid;
+            width: 99%;
+            height: 300px;
+            background-color: #f0f0f8;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            border-radius: 5px;
+        }
+
+        .signup-div-row {
+            width: 100%;
+            height: 40px;
+            float: left;
+            line-height: 16px;
+            margin-left: 5px;
+            margin-bottom: 5px;
+        }
+
+        .signup-div-row-add {
+            width: 100%;
+            height: 28px;
+            padding-bottom: 0;
+            float: left;
+            line-height: 16px;
+            margin-bottom: 10px;
+
+        }
+
+        .signup-div-row-label {
+            width: 80px;
+            float: left;
+            font-size: 16px;
+            padding-top: 7px;
+        }
+
+        .signup-div-row-input-default {
+            border: none;
+            color: #3e6ac5;
+            font-size: 16px;
+            line-height: 16px;
+        }
+
+        .signup-div-row-input {
+            border: none;
+            color: #3e6ac5;
+            background-color: #f7f7ff;
+            font-size: 16px;
+            padding-top: 7px;
+            line-height: 16px;
+        }
+
+        .addDivStyle {
+            padding-bottom: 10px;
+        }
+
+        .spanStyle {
+            font-size: 17px;
+            text-align: center;
+        }
+
+        .columnStyle {
+            float: left;
+            border-left: #0575f2 5px solid;
+            height: 15px;
+            padding-left: 10px;
+            margin-top: 4px;
+        }
+
+        .columnStyle2 {
+            float: left;
+            border-left: rgba(80, 80, 80, 0.39) 2px solid;
+            height: 20px;
+            padding-right: 5px;
+            padding-left: 5px;
+            margin-top: 4px;
+            margin-left: 5px;
+        }
+
+        .divInputStyle {
+            color: #DDDDDD;
+            float: left;
+            padding-left: 0;
+            padding-top: 0;
+        }
+
+        .previewImgStyle {
+            width: 100%;
+            border: 1px;
+        }
+
+        input {
+            outline: none;
+        }
+
+        .mark {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            margin: auto;
+            height: 16%;
+            line-height: 50px;
+            width: 88%;
+            text-align: center;
+            font-size: 16px;
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            box-shadow: 1px 1px 1px 1px;
+            -moz-box-shadow: 1px 1px 1px 1px;
+            -webkit-box-shadow: 1px 1px 1px 1px;
+        }
+
+        .mes {
+            height: 55%;
+            line-height: 50px;
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .mongolian {
+            display: none;
+            position: fixed;
+            z-index: 99;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            margin: auto;
+            height: 100%;
+            width: 100%;
+            opacity: 0.5;
+            background-color: black;
+
+        }
+    </style>
+</head>
+<body onload="getImgCode();checkstatus(status,checkTourist)">
+
+<div class="bindingManage">
+    <img id="topImg" src="../static/img/bindingmanage.png" alt=""
+         style="width: 100%; height: 50%;display: none;">
+
+    <img id="topImg-1" src="../static/img/bindingsuccess.png" alt=""
+         style="display: none;width: 100%;height: 50%">
+
+    <img id="topImg-2" src="../static/img/bindingfail.png" alt=""
+         style="display: none;width: 100%;height: 75%">
+</div>
+
+
+
+<div id="div1" style="margin: 20px;display: none;">
+    <div class="signup-div-row">
+        <div class="signup-div-row-label">
+            <span>手机号:</span>
+        </div>
+        <div class="divInputStyle" style="max-width: 120px;padding-top:0;overflow: hidden;">
+            <input id="phoneNumber" class="signup-div-row-input" placeholder="输入您的手机号"
+                   oninput="value=value.replace(/[^\d]/g,'')" style="width: 120px;" maxlength="17" type="tel"/>
+        </div>
+    </div>
+    <div style="margin:0 0 10px 0;padding:0; width:100%;height:1px;background-color:#e5e5e5;overflow:hidden;"></div>
+
+    <div class="signup-div-row">
+        <div class="signup-div-row-label"><span>图形码:</span></div>
+        <div class="divInputStyle" style="max-width: 120px;padding-top:0;overflow: hidden;">
+            <input id="imgCodeInput" class="signup-div-row-input" placeholder="输入图形验证码" maxlength="6" type="number"/>
+        </div>
+        <div class="columnStyle2"></div>
+        <a href="javascript:void(0)" class="refresh-link" @click="getImgCode"
+           style="width: 100px;padding-top:-5px;overflow: hidden;">
+            <img src="" id="randomImg" onclick="getImgCode()">
+        </a>
+    </div>
+    <div style="margin:0 0 10px 0;padding:0; width:100%;height:1px;background-color:#e5e5e5;overflow:hidden;"></div>
+
+    <div class="signup-div-row">
+        <div class="signup-div-row-label"><span>验证码 :</span></div>
+        <div class="divInputStyle" style="max-width: 120px;padding-top:0;overflow: hidden;">
+            <input id="msgCodeInput" class="signup-div-row-input" placeholder="输入短信验证码"
+                   maxlength="6" type="number" oninput="if(value.length>6)value=value.slice(0,6)"/>
+        </div>
+        <div class="columnStyle2"></div>
+        <div class="divInputStyle" style="max-width: 100px;padding-top:4px;overflow: hidden;">
+            <button id="msgButton"
+                    style="background-color: rgba(153,195,223,0); border: none;font-size:12px;
+                    color: #46a7ff;width: 90px;height: 25px;border-radius: 3px;align:center;"
+                    onclick="getMsgCode()">获取验证码
+            </button>
+        </div>
+    </div>
+    <div style="margin:0 0 10px 0;padding:0; width:100%;height:1px;background-color:#e5e5e5;overflow:hidden;"></div>
+</div>
+
+
+
+<div id="div1-1" style="margin-top: 60px;display: none">
+    <div class="signup-div-row">
+        <div class="bind-success" style="margin: 20px 40px;font-size: 17px;">
+            <span style="letter-spacing:1px;color: #666666;line-height: normal">
+                您已经与徽商期货{{.departmentManageName}}客户经理{{.accountManageName}}建立绑定关系
+            </span>
+        </div>
+    </div>
+</div>
+
+<div id="div1-2" style="margin-top: 80px;display: none">
+    <div class="signup-div-row">
+        <div class="bind-fail" style="margin: 20px 40px;font-size: 17px;">
+            <span style="letter-spacing:1px;color: #666666;line-height: normal">
+                您已绑定了其他的客户经理，如需更换，请联系客户经理解绑后重新扫码进行绑定
+            </span>
+        </div>
+    </div>
+</div>
+
+<div id="div1-3" style="margin-top: 80px;display: none">
+    <div class="signup-div-row">
+        <div class="bind-fail" style="margin: 20px 40px;font-size: 17px;">
+            <span style="letter-spacing:1px;color: #666666;line-height: normal">
+                您扫描的二维码已过期，请联系客户经理重新进行扫码绑定
+            </span>
+        </div>
+    </div>
+</div>
+
+<div id="div2" style="margin:20px; padding-top: 20px;">
+
+    <div id="div2_0">
+        <div align="center">
+            <button id="submitBtn" style="background-color: #23abdf; border: none;color: white;width: 99%;height: 50px;
+                        -webkit-border-radius: 5px;-moz-border-radius: 5px;margin-bottom: 10px;font-size: 20px;display: none;
+                        border-radius: 5px;outline:none;" onclick="subDataFrom()">提 交
+            </button>
+        </div>
+    </div>
+
+</div>
+
+
+
+<div id="div2-1" style="margin: 20px; padding-top: 20px;">
+    <div id="div2_1" style="margin-top: 70px;">
+        <div align="center">
+            <button id="gotoBtn" style="background-color: #23abdf; border: none;color: white;width: 99%;height: 50px;
+                   -webkit-border-radius: 5px;-moz-border-radius: 5px;margin-bottom: 10px;font-size: 20px;display: none;
+                   border-radius: 5px;outline:none;" onclick="gotoAccount()">前往开户
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="div2-2" style="margin: 20px; padding-top: 20px;">
+    <div id="div2_2" style="margin-top: 0px;">
+        <div align="center">
+            <button id="downloadBtn" style="background-color: #23abdf; border: none;color: white;width: 99%;height: 50px;
+                   -webkit-border-radius: 5px;-moz-border-radius: 5px;margin-bottom: 10px;font-size: 20px;display: none;
+                   border-radius: 5px;outline:none;" onclick="downloadApp()">下载徽商期货财讯通
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/instructions/jquery-1.11.0.min.js"></script>
+<script charset="UTF-8" src="../static/script/sensorsdata.min.js"></script>
+<script charset="UTF-8">
+    var sensors = window['sensorsDataAnalytic201505'];
+    sensors.init({
+        server_url: 'https://fipfenxi.dfitc.com.cn:1443/sa?project=default',
+        app_js_bridge: true,
+        heatmap: {scroll_notice_map: 'default'},
+        is_track_single_page: true,
+        use_client_time: true,
+        send_type: 'beacon'
+    });
+    sensors.quick('autoTrack');
+</script>
+
+<script>
+    let deviceNo = {{.deviceNo}};                           // 设备号
+    let companyCode = {{.companyCode}};                     // 期货公司编号
+    let accountManageCode = {{.accountManageCode}};         // 客户经理编号
+    let accountManageName = {{.accountManageName}};         // 客户经理姓名
+    let departmentManageName = {{.departmentManageName}};   // 营业部名称
+    let departmentManageCode = {{.departmentManageCode}};   // 营业部编号
+    let status = {{.status}};                               // 状态
+    let checkTourist = {{.checkTourist}};                       // 检测是否为第三方扫码
+    let verCodeImg = '';                                    // 验证码图片url
+
+    // 根据status判断显示模板
+    function checkstatus(status,checkTourist) {
+        console.log(checkTourist)
+        if (status === "0" && checkTourist !== "0" ) {
+            // app扫码显示绑定成功界面（包含前往开户按钮）
+            // 隐藏上方图片
+            let imgTopDiv = document.getElementById("topImg");
+            if (imgTopDiv) {
+                imgTopDiv.style.display = "none";
+            }
+            // 显示解绑界面上部图片
+            let imgTop = document.getElementById("topImg-1");
+            if (imgTop) {
+                imgTop.style.display = "block";
+            }
+            // 隐藏校验码区域 div1
+            let chkCodeDiv = document.getElementById("div1");
+            if (chkCodeDiv) {
+                chkCodeDiv.style.display = "none";
+            }
+            // 显示绑定成功界面 div1-1
+            let bindingSuccessDiv = document.getElementById("div1-1");
+            if (bindingSuccessDiv) {
+                bindingSuccessDiv.style.display = "block";
+            }
+            // 隐藏提交按钮
+            document.getElementById("submitBtn").style.display = "none";
+            // 显示前去开户按钮
+            document.getElementById("gotoBtn").style.display = "block";
+        } else if (status === "1") {
+            // 获取手机号界面
+            let imgTopDiv = document.getElementById("topImg");
+            if (imgTopDiv) {
+                imgTopDiv.style.display = "block";
+            }
+            // 显示校验码栏
+            let chkCodeDiv = document.getElementById("div1");
+            if (chkCodeDiv) {
+                chkCodeDiv.style.display = "block";
+            }
+            // 显示提交按钮
+            document.getElementById("submitBtn").style.display = "block";
+        } else if (status === "2") {
+            // 显示换绑界面
+            // 隐藏上方图片
+            let imgTopDiv = document.getElementById("topImg");
+            if (imgTopDiv) {
+                imgTopDiv.style.display = "none";
+            }
+            // 显示解绑界面上部图片
+            let imgTop = document.getElementById("topImg-2");
+            if (imgTop) {
+                imgTop.style.display = "block";
+            }
+            // 隐藏校验码区域 div1
+            let chkCodeDiv = document.getElementById("div1");
+            if (chkCodeDiv) {
+                chkCodeDiv.style.display = "none";
+            }
+            // 显示解绑界面 div1-2
+            let bindingFailDiv = document.getElementById("div1-2");
+            if (bindingFailDiv) {
+                bindingFailDiv.style.display = "block";
+            }
+            // 隐藏提交按钮
+            document.getElementById("submitBtn").style.display = "none";
+
+        } else if (status === "0" && checkTourist === "0") {
+            // 显示绑定成功界面(不包含前往开户按钮)
+            // 隐藏上方图片
+            let imgTopDiv = document.getElementById("topImg");
+            if (imgTopDiv) {
+                imgTopDiv.style.display = "none";
+            }
+            // 显示解绑界面上部图片
+            let imgTop = document.getElementById("topImg-1");
+            if (imgTop) {
+                imgTop.style.display = "block";
+            }
+            // 隐藏校验码区域 div1
+            let chkCodeDiv = document.getElementById("div1");
+            if (chkCodeDiv) {
+                chkCodeDiv.style.display = "none";
+            }
+            // 显示绑定成功界面 div1-1
+            let bindingSuccessDiv = document.getElementById("div1-1");
+            if (bindingSuccessDiv) {
+                bindingSuccessDiv.style.display = "block";
+            }
+            // 隐藏提交按钮
+            document.getElementById("submitBtn").style.display = "none";
+            // 显示下载app按钮
+            document.getElementById("downloadBtn").style.display = "block";
+        } else if (status === "3") {
+            // 显示二维码过期界面
+            let imgTopDiv = document.getElementById("topImg");
+            if (imgTopDiv) {
+                imgTopDiv.style.display = "none";
+            }
+            // 显示解绑界面上部图片
+            let imgTop = document.getElementById("topImg-2");
+            if (imgTop) {
+                imgTop.style.display = "block";
+            }
+            // 隐藏校验码区域 div1
+            let chkCodeDiv = document.getElementById("div1");
+            if (chkCodeDiv) {
+                chkCodeDiv.style.display = "none";
+            }
+            // 显示解绑界面 div1-3
+            let bindingFailDiv = document.getElementById("div1-3");
+            if (bindingFailDiv) {
+                bindingFailDiv.style.display = "block";
+            }
+            // 隐藏提交按钮
+            document.getElementById("submitBtn").style.display = "none";
+        }
+    }
+
+    // 获取图形验证码
+    function getImgCode() {
+        console.log("getImgCode deviceNo = ", deviceNo)
+        if (deviceNo === ""){
+            deviceNo = accountManageCode
+            console.log("deviceNo = ",deviceNo)
+        }
+        let fipInfoUrl = window.location.origin + '/img-code/100/32/' + deviceNo + "?makeUrlChange=" + new Date().getTime().toString()
+        $("#randomImg").attr("src", fipInfoUrl);
+    }
+
+    // 获取短信验证码
+    function getMsgCode() {
+        let phoneInput = document.getElementById("phoneNumber")
+        //console.log("phoneInput = ", phoneInput)
+        if (phoneInput == null) {
+            toastMessage("手机号不能为空")
+            console.log("getMsgCode() failed: no find phoneNumber ")
+            return
+        }
+        let mobile = phoneInput.value
+        if (mobile.length < 11) {
+            toastMessage("请输入正确的手机号")
+            return
+        }
+        console.log("getMsgCode() mobile = ", mobile)
+
+        let fipInfoUrl = window.location.origin + '/msg-code'
+        //let fipInfoUrl = "http://localhost:8081" + '/msg-code'
+        console.log("MSG code fipLoginUrl = ", fipInfoUrl)
+        xmlHttpReq = new XMLHttpRequest();
+        if (xmlHttpReq) {
+            let postData = {
+                "mobile": mobile,
+                "template": "1"
+            };
+            postData = (function (obj) { // 转成post需要的字符串.
+                let str = "";
+                for (let prop in obj) {
+                    str += prop + "=" + obj[prop] + "&"
+                }
+                return str;
+            })(postData);
+            xmlHttpReq.open("POST", fipInfoUrl, true)
+            xmlHttpReq.setRequestHeader("Content-Type", "application/x-www-form-urlencoded")
+            xmlHttpReq.onreadystatechange = function () {
+                requestMsgCallback();
+            }
+            console.log("post formdata = ", postData)
+            xmlHttpReq.send(postData);
+        }
+
+        function requestMsgCallback() {
+            console.log("requestMsgCallback = ", xmlHttpReq.responseText)
+            if (xmlHttpReq.readyState == 4 && xmlHttpReq.status == 200) {
+                let jsonObjs = JSON.parse(xmlHttpReq.responseText);
+                if (jsonObjs.Message != "短信验证码发送成功") {
+                    toastMessage("短信验证码发送失败")
+                    console.log("http require failed : ", jsonObjs.Message)
+                    return
+                }
+                smsCountdown()
+                toastMessage("短信验证码发送成功")
+            }
+        }
+    }
+
+    // 短信按钮 倒计时
+    function smsCountdown() {
+        let time = 60;
+        let msgBtn = document.getElementById("msgButton");
+        if (msgBtn) {
+            if (msgBtn.disabled === false) {
+                msgBtn.disabled = true
+                let timer = setInterval(function () {
+                    console.log(" count down: ", time)
+                    if (time === 0) {
+                        clearInterval(timer);
+                        msgBtn.disabled = false
+                        msgBtn.innerText = "获取验证码"
+                    } else {
+                        msgBtn.innerText = time + "秒后重发"
+                        time--;
+                    }
+                }, 1000);
+            }
+        }
+    }
+
+    // 提交
+    function subDataFrom() {
+        let phoneInput = document.getElementById("phoneNumber")
+        if (phoneInput == null) {
+            toastMessage("手机号不能为空")
+            console.log("subDataFrom() failed: no find phoneNumber ")
+            return
+        }
+        let phoneNumber = phoneInput.value
+        if (phoneNumber === "") {
+            toastMessage("手机号不能为空")
+            return
+        }
+        if (phoneNumber.length < 11) {
+            toastMessage("手机号不正确，请输入手机号")
+            return
+        }
+        if (deviceNo === ""){
+            deviceNo = phoneNumber
+            console.log("deviceNo = ",deviceNo)
+        }
+        console.log("subDataFrom() phoneNumber = ", phoneNumber)
+        //--获取图形code
+        let imgInput = document.getElementById("imgCodeInput")
+        if (imgInput == null) {
+            toastMessage("请输入正确的图形验证码")
+            return
+        }
+        let imgCode = imgInput.value
+        if (imgCode === "") {
+            toastMessage("请输入正确的图形验证码")
+            return
+        }
+        //--获取msg code
+        let msgCodeInput = document.getElementById("msgCodeInput")
+        if (msgCodeInput == null) {
+            toastMessage("请输入短信验证码")
+            return
+        }
+        let msgCode = msgCodeInput.value
+        if (msgCode === "") {
+            toastMessage("请输入短信验证码")
+            return
+        }
+        let fipInfoUrl = window.location.origin + '/account-manage/submit-binding-request'
+        let xmlHttpReq = new XMLHttpRequest();
+        if (xmlHttpReq) {
+            let postData = {
+                "deviceNo": deviceNo,
+                "accountManageCode": accountManageCode,
+                "mobile": phoneNumber,
+                "imgCode": imgCode,
+                "msgCode": msgCode,
+            };
+
+            postData = (function (obj) { // 转成post需要的字符串.
+                let str = "";
+                for (let prop in obj) {
+                    str += prop + "=" + obj[prop] + "&"
+                }
+                return str;
+            })(postData);
+
+            xmlHttpReq.open("POST", fipInfoUrl, true)
+            xmlHttpReq.setRequestHeader("Content-Type", "application/x-www-form-urlencoded")
+            xmlHttpReq.onreadystatechange = requestBindingCallback;
+            xmlHttpReq.send(postData);
+        }
+
+        function requestBindingCallback() {
+            console.log("requestBindingCallback = ", xmlHttpReq.responseText)
+            if (xmlHttpReq.readyState === 4 && xmlHttpReq.status === 200) {
+                let jsonObjs = JSON.parse(xmlHttpReq.responseText);
+                if (jsonObjs.Status !== "success") {
+                    toastMessage(jsonObjs.Message)
+                    if (jsonObjs.Message === "请输入正确的图形验证码") {
+                        getImgCode()
+                    }
+                    return
+                }
+                let status = jsonObjs.Object
+                checkstatus(status,checkTourist)
+            }
+        }
+    }
+
+    //android/IOS 提示信息
+    function toastMessage(msg) {
+        console.log("photoReadyCallback btn push down", msg);
+        if (msg.length < 1) {
+            return
+        }
+        if (IsIOS()) {
+            if (deviceNo === accountManageCode) {
+                // 第三方扫码提示
+                alert(msg)
+            } else {
+                // app扫码提示
+                toToast(msg);
+            }
+        } else if (IsAndroid()) {
+            if (deviceNo === accountManageCode) {
+                // 第三方扫码提示
+                alert(msg)
+            } else {
+                // app扫码提示
+                window.smartinfo.toToast(msg);
+            }
+        } else {
+            alert(msg)
+        }
+    }
+
+    //判断是否为ios端访问
+    function IsIOS() {
+        if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    //判断是否为android端访问
+    function IsAndroid() {
+        if (/(Android|Adr)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    // 开户按钮
+    function gotoAccount() {
+        let type = "9910"
+        let channel = "@" + departmentManageCode + "$" + accountManageCode
+        let phoneInput = document.getElementById("phoneNumber")
+        let mobile = phoneInput.value
+        console.log(type,channel,mobile)
+        if (IsIOS()) {
+            window.webkit.messageHandlers.LinkToDfitcNativeFunction.postMessage(new Array(type,channel,mobile))
+        } else if (IsAndroid()) {
+            window.smartinfo.LinkToDfitcNativeFunction(type,channel,mobile)
+        }
+    }
+
+    // 下载徽商期货APP按钮
+    function downloadApp() {
+        let url = "https://zg.founderfu.com/cxtAPP/index.html"
+        window.open(url)
+    }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>运营数据统计</title>
+</head>
+<body>
+<div style="margin-left: -8px;margin-top: -8px;">
+    <div style="width: 100vw;height: 150px;background-image: url('/static/img/opeaDatabg.png');background-size: 100% 150px;">
+
+    </div>
+
+
+    <div class="div-tag" style="margin-top: -40px;">
+        <div style="text-align: center;">
+            <div class="div-title">飞创财讯通终端运营数据</div>
+            <div class="radius-line"></div>
+            <div class="div-title-vice">(不包含定制版)</div>
+
+            <div style="text-align: center;width: 90vw;height:26vw;margin-top: 5vw;">
+                <div class="circle-div circle"><span id="regnunms" class="font-tag-nums-A"></span></div>
+                <div class="circle-div circle"><span id="onlinenums" class="font-tag-nums-A"></span></div>
+                <div class="circle-div circle"><span id="downloadnums" class="font-tag-nums-A"></span></div>
+            </div>
+            <div style="text-align: center;width: 90vw;height:15px;">
+                <div class="font-tag-words-A">注册人数</div>
+                <div class="font-tag-words-A">在线人数</div>
+                <div class="font-tag-words-A">终端下载量</div>
+            </div>
+        </div>
+        <div style="height: 10px;"></div>
+    </div>
+
+    <div class="div-tag" style="margin-top: 10px;">
+        <div style="text-align: center;">
+            <div class="div-title">飞创财讯通会员试用数据</div>
+            <div class="radius-line"></div>
+            <div class="div-title-vice">(市场初步推广阶段)</div>
+            <div style="text-align: center;width: 90vw;height:15px;margin-top: 25px;">
+                <div class="font-tag-words-B-1">拜访会员总数</div>
+                <div class="font-tag-words-B-1">仿真试用家数</div>
+                <div class="font-tag-words-B-1">实盘申请家数</div>
+            </div>
+
+            <div style="text-align: center;width: 90vw;height:15vw;">
+                <div><span class="font-tag-nums-B">{{.member.MemberVisitNums}}</span></div>
+                <div><span class="font-tag-nums-B">{{.member.MemberTrialNums}}</span></div>
+                <div><span id="applynums" class="font-tag-nums-B"></span></div>
+            </div>
+
+            <div style="text-align: center;width: 90vw;height:15px;margin-top: 15px;">
+                <div class="font-tag-words-B-2">实盘上线家数</div>
+                <div class="font-tag-words-B-2">实盘标准版家数</div>
+                <div class="font-tag-words-B-2">实盘定制版家数</div>
+            </div>
+
+            <div style="text-align: center;width: 90vw;height:15vw;">
+                <div><span class="font-tag-nums-B">{{.member.MemberOnlineNums}}</span></div>
+                <div><span class="font-tag-nums-B">{{.member.MemberStandardNums}}</span></div>
+                <div><span class="font-tag-nums-B">{{.member.MemberCustNums}}</span></div>
+            </div>
+            <div style="height: 10px;"></div>
+        </div>
+    </div>
+
+    <div class="div-tag" style="margin-top: 10px;">
+        <div style="text-align: center;">
+            <div class="div-title">飞创财讯通会员名单</div>
+            <div class="radius-line"></div>
+            <div class="div-title-vice" style="color: red">(名单不分先后，以字母顺序为主)</div>
+
+            <div class="font-bar-bgi">实盘上线会员名单</div>
+
+            <div id="memberOnline" style="text-align: center;width: 90vw;overflow: hidden;">
+
+            </div>
+
+            <div class="font-bar-bgi">实盘标准版会员名单</div>
+
+            <div id="memberStandard" style="text-align: center;width: 90vw;overflow: hidden;">
+
+            </div>
+
+            <div class="font-bar-bgi">实盘定制版会员名单</div>
+
+            <div id="memberCust" style="text-align: center;width: 90vw;overflow: hidden;">
+
+            </div>
+
+
+
+            <div class="font-bar-bgi">仿真试用会员名单</div>
+
+            <div id="memberTrial" style="text-align: center;width: 90vw;overflow: hidden;">
+
+            </div>
+
+    </div>
+
+        <div style="height: 20px;"></div>
+</div>
+
+    <div style="height: 15px;"></div>
+</div>
+
+<script src="../static/script/zepto.min.js"></script>
+<script>
+        init();
+        function init(){
+            var summary = {{.summary}}
+            if (summary != ""){
+                if (summary.RegNum == undefined) {
+                    $('#regnunms').text("0")
+                }else{
+                    $('#regnunms').text(summary.RegNum)
+                }
+
+                if(summary.OnlineNum == undefined){
+                    $('#onlinenums').text("0")
+                }else{
+                    $('#onlinenums').text(summary.OnlineNum)
+                }
+
+                if(summary.DownNum == undefined){
+                    $('#downloadnums').text("0")
+                }else{
+                    $('#downloadnums').text(summary.DownNum)
+                }
+            }else{
+                $('#regnunms').text("0")
+                $('#onlinenums').text("0")
+                $('#downloadnums').text("0")
+            }
+            $('#applynums').text({{.member.MemberStandardNums}}+{{.member.MemberCustNums}})
+
+            var memberOnline = {{.member.MemberOnline}}
+            var memberOnlineLists = memberOnline.split(",")
+            for (let memberOnlineList of memberOnlineLists){
+                html = '<div class="font-tag-words-C">'+memberOnlineList+'</div>'
+                $('#memberOnline').append(html);
+            }
+
+            var memberStandard = {{.member.MemberStandard}}
+            var memberStandardLists = memberStandard.split(",")
+            for (let memberStandardList of memberStandardLists){
+                html = '<div class="font-tag-words-C">'+memberStandardList+'</div>'
+                $('#memberStandard').append(html);
+            }
+
+            var memberCust = {{.member.MemberCust}}
+            var memberCustLists = memberCust.split(",")
+            for (let memberCustList of memberCustLists){
+                html = '<div class="font-tag-words-C">'+memberCustList+'</div>'
+                $('#memberCust').append(html);
+            }
+
+            var memberTrial = {{.member.MemberTrial}}
+            var memberTrialLists = memberTrial.split(",")
+            for (let memberTrialList of memberTrialLists){
+                html = '<div class="font-tag-words-C">'+memberTrialList+'</div>'
+                $('#memberTrial').append(html);
+            }
+        }
+
+
+
+</script>
+
+<style>
+    .div-tag {
+        background-color: #fefafa;
+        border-radius: 10px;
+        margin: 0 auto;
+        width: 92vw;
+        margin-left: 4vw;
+        height: auto;
+        box-shadow: darkgrey 2px 3px 10px 0px;
+    }
+
+    .div-title {
+        padding-top: 25px;
+        font-size: 20px;
+        line-height: 20px;
+        color: #E44D52;
+        /*background-size:  20px 20px;*/
+        /*background-image: -webkit-gradient(linear, left 0,  right 0, from(rgb(255,154,88)), to(rgba(288,77,82,1)));*/
+        /*-webkit-background-clip: text;*/
+        /*-webkit-text-fill-color: transparent;*/
+    }
+
+    .div-title-vice {
+        font-size: 15px;
+        line-height: 15px;
+        color: #444444;
+        padding-top: 10px;
+    }
+
+    .radius-line {
+        border-radius: 5px;
+        height: 10px;
+        background-color: #FAD2D0;
+        width: 220px;
+        margin: 0 auto;
+        margin-top: -5px;
+    }
+
+    .circle {
+        width: 26vw;
+        height: 26vw;
+        line-height: 26vw;
+        background: red;
+        -moz-border-radius: 26vw;
+        -webkit-border-radius: 26vw;
+        border-radius: 26vw;
+        background: -webkit-linear-gradient(rgba(250,210,208,1),rgba(0,0,0,0));
+        background: -moz-repeating-linear-gradient(top,rgba(250,210,208,1) 100%,rgba(0,0,0,0) 100%);
+        background: -o-linear-gradient(top,rgba(250,210,208,1) 100%,rgba(0,0,0,0) 0%);
+        background: -ms-linear-gradient(rgba(250,210,208,1),rgba(0,0,0,0));
+
+    }
+
+    .circle-div {
+        float: left;
+        margin-left: 3.2vw;
+    }
+
+    .font-tag-words-A {
+         float: left;
+         margin-left: 3.2vw;
+         height: 15px;
+         line-height: 15px;
+         width: 26vw;
+         font-size: 15px;
+         color: #444444;
+     }
+
+    .font-tag-nums-A {
+        font-size: 30px;
+        color: #E44D52;
+        background-size:  20px 20px;
+        background-image: -webkit-gradient(linear, left 1,  right 1, from(rgb(255,154,88)), to(rgba(288,77,82,1)));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .font-tag-words-B-1 {
+        float: left;
+        margin-left: 1vw;
+        height: 15px;
+        line-height: 15px;
+        width: 29vw;
+        font-size: 13px;
+        color: #444444;
+    }
+
+    .font-tag-words-B-2 {
+        float: left;
+        margin-left: 1vw;
+        height: 15px;
+        line-height: 15px;
+        width: 29vw;
+        font-size: 13px;
+        color: #444444;
+    }
+
+    .font-tag-nums-B {
+        font-size: 30px;
+        color: #E44D52;
+        float: left;
+        margin-left: 1vw;
+        width: 29vw;
+        background-size:  30px 30px;
+        background-image: -webkit-gradient(linear, left 0,  right 0, from(rgb(255,154,88)), to(rgba(288,77,82,1)));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .font-tag-words-C {
+        float: left;
+        margin-left: 3px;
+        margin-top: 10px;
+        height: 15px;
+        line-height: 15px;
+        width: 21.5vw;
+        font-size: 15px;
+        color: #444444;
+    }
+    @media only screen and (min-width: 320px) and (max-width: 374px) {
+        .font-tag-words-C {
+            float: left;
+            margin-left: 3px;
+            margin-top: 10px;
+            height: 15px;
+            line-height: 15px;
+            width: 21.5vw;
+            font-size: 13px;
+            color: #444444;
+        }
+    }
+
+    .font-bar-bgi {
+        margin-top: 25px;
+        margin-left: 10px;
+        background-image: url('/static/img/gradient.png');
+        background-size: 100% 25px;
+        width: 150px;
+        height: 25px;
+        border-radius: 10px;
+        color: #FFFFFF;
+        font-size: 15px;
+        line-height: 25px;
+    }
+</style>
+</body>
+</html>

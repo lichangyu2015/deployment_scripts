@@ -1,0 +1,2990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>期市速递</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/express.css">
+    <link rel="stylesheet" href="../static/script/calendar/LCalendar.css">
+</head>
+<body onload="renderChart()">
+<div class="up-top"></div>
+<div class="tabs">
+{{if (eq .index "0")}}
+    <div class="tab tab-main checked">期货</div>
+    <div class="tab tab-main">期权</div>
+{{end}}
+{{if (eq .index "1")}}
+    <div class="tab tab-main ">期货</div>
+    <div class="tab tab-main checked">期权</div>
+{{end}}
+</div>
+<div class="source-time">
+    <div class="source">
+        <div class="lab">来源</div>
+        <div class="detail over">大连飞创</div>
+    </div>
+    <div class="time">
+        <div class="lab">日期</div>
+        <div class="detail over" style="margin-left: 45px;">
+            <div id="curr_date">{{.date}}</div>
+        </div>
+    </div>
+</div>
+<div class="load" style="width:calc(100vw - 24px);" action="../mkt-exp-all/">
+{{if (eq .index "0")}}
+    <div class="tab-page tab-page-show">
+        <!--收盘行情-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div id="quotationDiv" class="chart-title"><span>收盘行情报告</span></div>
+            <div class="chart-line"></div>
+            <div class="chart-info" id="close_report" style="width:calc(100vw - 24px);height: 250px"></div>
+            <div class="hide-info">
+                <div class="grid-title">统计单位 (手) (亿元)</div>
+                <div class="grid-info grid-info-show">
+                    <table style="width: 100%;">
+                        <thead>
+                        <th></th>
+                        <th>成交量</th>
+                        <th>成交量占比</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t1}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid-info grid-info-show">
+                    <div class="lock-col">
+                        <table>
+                            <thead>
+                            <th></th>
+                            </thead>
+                            <tbody>
+                            {{range .CloseReport.t2}}
+                            <tr>
+                                <td class="text-td">{{index . 0}}</td>
+                            </tr>
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="oth-col">
+                        <table style="width: 360px">
+                            <thead>
+                            <th>成交额</th>
+                            <th>成交额占比</th>
+                            <th>持仓金额</th>
+                            <th>资金流动</th>
+                            </thead>
+                            <tbody>
+                            {{range .CloseReport.t2}}
+                            <tr>
+                                <td class="num-td">{{index . 1}}</td>
+                                <td class="num-td">{{index . 2}}</td>
+                                <td class="num-td">{{index . 3}}</td>
+                                <td class="num-td">{{index . 4}}</td>
+                            </tr>
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scroll-tip"></div>
+                </div>
+                <div class="grid-info grid-info-show">
+                    <table style="width: 100%">
+                        <thead>
+                        <th></th>
+                        <th>持仓量</th>
+                        <th>持仓量占比</th>
+                        <th>日增仓</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t3}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                            <td class="num-td">{{index . 3}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid-title grid-focus-title">年度累计收盘行情</div>
+                <div class="grid-info grid-info-show">
+                    <table style="width: 100%">
+                        <thead>
+                        <th></th>
+                        <th>本年累计成交量</th>
+                        <th>累计占比</th>
+                        <th>日均成交量</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t4}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                            <td class="num-td">{{index . 3}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid-title grid-focus-title">指数行情</div>
+                <div class="grid-info grid-info-show">
+                    <table style="width: 100%">
+                        <thead>
+                        <th></th>
+                        <th>收盘价</th>
+                        <th>涨跌</th>
+                        <th>成交额</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t5}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                            <td class="num-td">{{index . 3}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="open-close show-more">
+                <span>展开图表详情</span>
+                <i></i>
+            </div>
+
+        </div>
+        <!--各品种主力-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>各品种主力</span></div>
+            <div class="chart-line"></div>
+            <div class="tabs">
+                <div class="tab tab-var checked">大商所</div>
+                <div class="tab tab-var">上期所</div>
+                <div class="tab tab-var">郑商所</div>
+                <div class="tab tab-var">中金所</div>
+            </div>
+            <!--大商所主力合约-->
+            <div class="grid-info grid-info-show">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>合约名称</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.dceData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 450px">
+                        <thead>
+                        <th>成交量</th>
+                        <th>持仓量</th>
+                        <th>成交额</th>
+                        <th>结算价</th>
+                        <th>涨跌</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.dceData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <!--上期所主力合约-->
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>合约名称</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.shfeData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 450px">
+                        <thead>
+                        <th>成交量</th>
+                        <th>持仓量</th>
+                        <th>成交额</th>
+                        <th>结算价</th>
+                        <th>涨跌</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.shfeData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <!--郑商所主力合约-->
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>合约名称</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.czceData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 450px">
+                        <thead>
+                        <th>成交量</th>
+                        <th>持仓量</th>
+                        <th>成交额</th>
+                        <th>结算价</th>
+                        <th>涨跌</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.czceData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <!--中金所主力合约-->
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>合约名称</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.cffeData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 450px">
+                        <thead>
+                        <th>成交量</th>
+                        <th>持仓量</th>
+                        <th>成交额</th>
+                        <th>结算价</th>
+                        <th>涨跌</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.cffeData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+        {{/*<div class="grid-info">
+            <div class="lock-col">
+                <table>
+                    <thead>
+                    <th>合约名称</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    <tr>
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="oth-col">
+                <table style="width: 450px">
+                    <thead>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    <th>成交额</th>
+                    <th>结算价</th>
+                    <th>涨跌</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="scroll-tip"></div>
+        </div>
+        <div class="grid-info">
+            <div class="lock-col">
+                <table>
+                    <thead>
+                    <th>合约名称</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr>
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="oth-col">
+                <table style="width: 450px">
+                    <thead>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    <th>成交额</th>
+                    <th>结算价</th>
+                    <th>涨跌</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="scroll-tip"></div>
+        </div>
+        <div class="grid-info">
+            <div class="lock-col">
+                <table>
+                    <thead>
+                    <th>合约名称</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr>
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="oth-col">
+                <table style="width: 450px">
+                    <thead>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    <th>成交额</th>
+                    <th>结算价</th>
+                    <th>涨跌</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="scroll-tip"></div>
+        </div>*/}}
+            <div class="desc">
+                <ol>
+                    <li>(1) 价格：元/吨，鸡蛋为元/500千克，纤维板、胶合板为元/张</li>
+                    <li>(2) 成交量、持仓量：手 (按单边计算)</li>
+                    <li>(3) 成交额：万元 (按单边计算)</li>
+                    <li>(4) 涨跌=今结算价-前结算价</li>
+                </ol>
+            </div>
+            <div class="more-btn">查看更多</div>
+        </div>
+        <!--成交量前十排名-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>成交量前十排名</span></div>
+            <div class="chart-line"></div>
+            <div class="chart-info" id="top10_rank" style="width:calc(100vw - 24px);height: 300px"></div>
+        </div>
+        <!--持仓流入流出-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>持仓资金流入流出</span><span class="chart-title-sub">单位：亿元</span></div>
+            <div class="chart-line"></div>
+            <div class="chart-info" id="in_out" style="width:calc(100vw - 24px);height: 560px"></div>
+        </div>
+        <!--期货市场行情-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>期货市场行情</span></div>
+            <div class="chart-line"></div>
+            <div class="tabs">
+                <div class="tab tab-var checked">大商所</div>
+                <div class="tab tab-var">上期所</div>
+                <div class="tab tab-var">郑商所</div>
+                <div class="tab tab-var">中金所</div>
+            </div>
+            <div class="grid-info grid-info-show">
+                <table style="width: 100%">
+                    <thead>
+                    <th>品种</th>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .FutureMarket.dceSpeciesData}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-info">
+                <table style="width: 100%">
+                    <thead>
+                    <th>品种</th>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .FutureMarket.shfeSpeciesData}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-info">
+                <table style="width: 100%">
+                    <thead>
+                    <th>品种</th>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .FutureMarket.czceSpeciesData}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-info">
+                <table style="width: 100%">
+                    <thead>
+                    <th>品种</th>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .FutureMarket.cffeSpeciesData}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="more-btn">查看更多</div>
+        </div>
+    </div>
+    <div class="tab-page">
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>期权收盘行情</span></div>
+            <div class="chart-line"></div>
+            <div class="tabs">
+                <div class="tab tab50 tab-var checked">大商所</div>
+                <div class="tab tab50 tab-var">上期所</div>
+                <div class="tab tab50 tab-var">郑商所</div>
+            </div>
+            <div class="grid-info grid-info-show">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>品种</th>
+                        <th>统计项目</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">豆粕</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">玉米</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="opt-oth-col">
+                    <table style="width: 360px">
+                        <thead>
+                        <th>成交量/比</th>
+                        <th>持仓量/比</th>
+                        <th>成交额/比</th>
+                        <th>持仓额/比</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>品种</th>
+                        <th>统计项目</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">沪铜</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">橡胶</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="opt-oth-col">
+                    <table style="width: 360px">
+                        <thead>
+                        <th>成交量/比</th>
+                        <th>持仓量/比</th>
+                        <th>成交额/比</th>
+                        <th>持仓额/比</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>品种</th>
+                        <th>统计项目</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">白糖</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">棉花</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="opt-oth-col">
+                    <table style="width: 360px">
+                        <thead>
+                        <th>成交量/比</th>
+                        <th>持仓量/比</th>
+                        <th>成交额/比</th>
+                        <th>持仓额/比</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+        </div>
+    </div>
+{{end}}
+{{if (eq .index "1")}}
+    <div class="tab-page">
+        <!--收盘行情-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div id="quotationDiv" class="chart-title"><span>收盘行情报告</span></div>
+            <div class="chart-line"></div>
+            <div class="chart-info" id="close_report" style="width:calc(100vw - 24px);height: 250px"></div>
+            <div class="hide-info">
+                <div class="grid-title">统计单位 (手) (亿元)</div>
+                <div class="grid-info grid-info-show">
+                    <table style="width: 100%;">
+                        <thead>
+                        <th></th>
+                        <th>成交量</th>
+                        <th>成交量占比</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t1}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid-info grid-info-show">
+                    <div class="lock-col">
+                        <table>
+                            <thead>
+                            <th></th>
+                            </thead>
+                            <tbody>
+                            {{range .CloseReport.t2}}
+                            <tr>
+                                <td class="text-td">{{index . 0}}</td>
+                            </tr>
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="oth-col">
+                        <table style="width: 360px">
+                            <thead>
+                            <th>成交额</th>
+                            <th>成交额占比</th>
+                            <th>持仓金额</th>
+                            <th>资金流动</th>
+                            </thead>
+                            <tbody>
+                            {{range .CloseReport.t2}}
+                            <tr>
+                                <td class="num-td">{{index . 1}}</td>
+                                <td class="num-td">{{index . 2}}</td>
+                                <td class="num-td">{{index . 3}}</td>
+                                <td class="num-td">{{index . 4}}</td>
+                            </tr>
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scroll-tip"></div>
+                </div>
+                <div class="grid-info grid-info-show">
+                    <table style="width: 100%">
+                        <thead>
+                        <th></th>
+                        <th>持仓量</th>
+                        <th>持仓量占比</th>
+                        <th>日增仓</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t3}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                            <td class="num-td">{{index . 3}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid-title grid-focus-title">年度累计收盘行情</div>
+                <div class="grid-info grid-info-show">
+                    <table style="width: 100%">
+                        <thead>
+                        <th></th>
+                        <th>本年累计成交量</th>
+                        <th>累计占比</th>
+                        <th>日均成交量</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t4}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                            <td class="num-td">{{index . 3}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid-title grid-focus-title">指数行情</div>
+                <div class="grid-info grid-info-show">
+                    <table style="width: 100%">
+                        <thead>
+                        <th></th>
+                        <th>收盘价</th>
+                        <th>涨跌</th>
+                        <th>成交额</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t5}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                            <td class="num-td">{{index . 3}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="open-close show-more">
+                <span>展开图表详情</span>
+                <i></i>
+            </div>
+
+        </div>
+        <!--各品种主力-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>各品种主力</span></div>
+            <div class="chart-line"></div>
+            <div class="tabs">
+                <div class="tab tab-var checked">大商所</div>
+                <div class="tab tab-var">上期所</div>
+                <div class="tab tab-var">郑商所</div>
+                <div class="tab tab-var">中金所</div>
+            </div>
+            <!--大商所主力合约-->
+            <div class="grid-info grid-info-show">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>合约名称</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.dceData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 450px">
+                        <thead>
+                        <th>成交量</th>
+                        <th>持仓量</th>
+                        <th>成交额</th>
+                        <th>结算价</th>
+                        <th>涨跌</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.dceData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <!--上期所主力合约-->
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>合约名称</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.shfeData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 450px">
+                        <thead>
+                        <th>成交量</th>
+                        <th>持仓量</th>
+                        <th>成交额</th>
+                        <th>结算价</th>
+                        <th>涨跌</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.shfeData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <!--郑商所主力合约-->
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>合约名称</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.czceData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 450px">
+                        <thead>
+                        <th>成交量</th>
+                        <th>持仓量</th>
+                        <th>成交额</th>
+                        <th>结算价</th>
+                        <th>涨跌</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.czceData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <!--中金所主力合约-->
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>合约名称</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.cffeData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="text-td">{{.name}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 450px">
+                        <thead>
+                        <th>成交量</th>
+                        <th>持仓量</th>
+                        <th>成交额</th>
+                        <th>结算价</th>
+                        <th>涨跌</th>
+                        </thead>
+                        <tbody>
+                        {{range $i,$e := .MarjorContract.cffeData}}
+                        {{if (le $i 4)}}
+                        <tr>
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{else}}
+                        <tr class="hide-tr">
+                            <td class="num-td">{{.volume}}</td>
+                            <td class="num-td">{{.openInterest}}</td>
+                            <td class="num-td">{{.turnover}}</td>
+                            <td class="num-td">{{.settlePrice}}</td>
+                            <td class="num-td">{{.changePrice}}</td>
+                        </tr>
+                        {{end}}
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+        {{/*<div class="grid-info">
+            <div class="lock-col">
+                <table>
+                    <thead>
+                    <th>合约名称</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    <tr>
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">铁矿石1805</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="oth-col">
+                <table style="width: 450px">
+                    <thead>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    <th>成交额</th>
+                    <th>结算价</th>
+                    <th>涨跌</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="scroll-tip"></div>
+        </div>
+        <div class="grid-info">
+            <div class="lock-col">
+                <table>
+                    <thead>
+                    <th>合约名称</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr>
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="oth-col">
+                <table style="width: 450px">
+                    <thead>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    <th>成交额</th>
+                    <th>结算价</th>
+                    <th>涨跌</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="scroll-tip"></div>
+        </div>
+        <div class="grid-info">
+            <div class="lock-col">
+                <table>
+                    <thead>
+                    <th>合约名称</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr>
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="text-td">豆一1805</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="oth-col">
+                <table style="width: 450px">
+                    <thead>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    <th>成交额</th>
+                    <th>结算价</th>
+                    <th>涨跌</th>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr>
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    <tr class="hide-tr">
+                        <td class="num-td">12.98</td>
+                        <td class="num-td">9686.35</td>
+                        <td class="num-td">341.45</td>
+                        <td class="num-td">963.41</td>
+                        <td class="num-td">45</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="scroll-tip"></div>
+        </div>*/}}
+            <div class="desc">
+                <ol>
+                    <li>(1) 价格：元/吨，鸡蛋为元/500千克，纤维板、胶合板为元/张</li>
+                    <li>(2) 成交量、持仓量：手 (按单边计算)</li>
+                    <li>(3) 成交额：万元 (按单边计算)</li>
+                    <li>(4) 涨跌=今结算价-前结算价</li>
+                </ol>
+            </div>
+            <div class="more-btn">查看更多</div>
+        </div>
+        <!--成交量前十排名-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>成交量前十排名</span></div>
+            <div class="chart-line"></div>
+            <div class="chart-info" id="top10_rank" style="width:calc(100vw - 24px);height: 300px"></div>
+        </div>
+        <!--持仓流入流出-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>持仓资金流入流出</span><span class="chart-title-sub">单位：亿元</span></div>
+            <div class="chart-line"></div>
+            <div class="chart-info" id="in_out" style="width:calc(100vw - 24px);height: 560px"></div>
+        </div>
+        <!--期货市场行情-->
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>期货市场行情</span></div>
+            <div class="chart-line"></div>
+            <div class="tabs">
+                <div class="tab tab-var checked">大商所</div>
+                <div class="tab tab-var">上期所</div>
+                <div class="tab tab-var">郑商所</div>
+                <div class="tab tab-var">中金所</div>
+            </div>
+            <div class="grid-info grid-info-show">
+                <table style="width: 100%">
+                    <thead>
+                    <th>品种</th>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .FutureMarket.dceSpeciesData}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-info">
+                <table style="width: 100%">
+                    <thead>
+                    <th>品种</th>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .FutureMarket.shfeSpeciesData}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-info">
+                <table style="width: 100%">
+                    <thead>
+                    <th>品种</th>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .FutureMarket.czceSpeciesData}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-info">
+                <table style="width: 100%">
+                    <thead>
+                    <th>品种</th>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .FutureMarket.cffeSpeciesData}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.Key}}</td>
+                        <td class="num-td">{{.Volume}}</td>
+                        <td class="num-td">{{.OpenInterest}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="more-btn">查看更多</div>
+        </div>
+    </div>
+    <div class="tab-page tab-page-show">
+        <div class="split-line"></div>
+        <div class="chart">
+            <div class="chart-title"><span>期权收盘行情</span></div>
+            <div class="chart-line"></div>
+            <div class="tabs">
+                <div class="tab tab50 tab-var checked">大商所</div>
+                <div class="tab tab50 tab-var">上期所</div>
+                <div class="tab tab50 tab-var">郑商所</div>
+            </div>
+            <div class="grid-info grid-info-show">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>品种</th>
+                        <th>统计项目</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">豆粕</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">玉米</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="opt-oth-col">
+                    <table style="width: 360px">
+                        <thead>
+                        <th>成交量/比</th>
+                        <th>持仓量/比</th>
+                        <th>成交额/比</th>
+                        <th>持仓额/比</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.dpqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.dpqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.ymqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.ymqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>品种</th>
+                        <th>统计项目</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">沪铜</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">橡胶</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="opt-oth-col">
+                    <table style="width: 360px">
+                        <thead>
+                        <th>成交量/比</th>
+                        <th>持仓量/比</th>
+                        <th>成交额/比</th>
+                        <th>持仓额/比</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.htqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.htqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.hjqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.hjqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <div class="grid-info">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th>品种</th>
+                        <th>统计项目</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">白糖</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        <tr>
+                            <td class="opt-text-td" style="text-align: center" rowspan="6">棉花</td>
+                            <td class="text-td">期货总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权总计</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看涨期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌期权</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">期权/期货</td>
+                        </tr>
+                        <tr>
+                            <td class="text-td">看跌/看涨</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="opt-oth-col">
+                    <table style="width: 360px">
+                        <thead>
+                        <th>成交量/比</th>
+                        <th>持仓量/比</th>
+                        <th>成交额/比</th>
+                        <th>持仓额/比</th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.btqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.btqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.futuresVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.futuresOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.futuresTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.futuresChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.optionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.optionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.optionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.optionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.upOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.upOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.upOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.upOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.downOptionVolume}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.downOptionOpenInterest}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.downOptionTurnover}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.downOptionChicangE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.volumePercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.OpenInterestPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.turnoverPercentAboutOptionFutures}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.chicangEPercentAboutOptionFutures}}</td>
+                        </tr>
+                        <tr>
+                            <td class="num-td">{{.OptionMarket.zmqq.VolumePercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.OpenInterestPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.turnoverPercentAboutDownUp}}</td>
+                            <td class="num-td">{{.OptionMarket.zmqq.chicangEPercentAboutDownUp}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+        </div>
+    </div>
+{{end}}
+</div>
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/echarts.common.min.js"></script>
+<script src="../static/script/calendar/LCalendar.js"></script>
+<script>
+    var isAuth = {{.isAuth}}
+    var isAndriod = navigator.userAgent.indexOf('Android') > -1
+    $(function () {
+        $('.tab-main').on('click', function () {
+            $(this).addClass('checked').siblings().removeClass('checked')
+            var index = $(this).index()
+            var page = $('.tab-page').eq(index)
+            page.addClass('tab-page-show').siblings().removeClass('tab-page-show')
+        })
+        //这种用法在mobile safari下有个奇葩的问题,闪屏
+        /*$('.load').on('click', '.tab-var', function () {
+            var curr = $(this)
+            curr.addClass('checked').siblings().removeClass('checked')
+            var index = curr.index()
+            var parents = curr.parents('.chart')
+            parents.find('.grid-info-show').removeClass('grid-info-show')
+            parents.find('.grid-info').eq(index).addClass('grid-info-show')
+        })*/
+        var upTopBtn = $('.up-top')
+        upTopBtn.click(function () {
+            $('body,html').scrollTop(0)
+        })
+        var win = $(window)
+        win.scroll(function () {
+            if (win.scrollTop() > 200) {
+                upTopBtn.show()
+            } else {
+                upTopBtn.hide()
+            }
+        })
+    })
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+    var currDate = {{.date}}
+    var calendar = new LCalendar();
+    calendar.init({
+        'trigger': '#curr_date',
+        'type': 'date',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+            /*if (isAndriod) {
+                document.body.style.touchAction = 'none'
+                //document.body.addEventListener('touchmove', preFunc, false)
+            } else {
+                document.body.addEventListener('touchmove', preFunc, false)
+            }*/
+
+        },
+        onSelected: function (val) {
+            if (currDate == val) {
+                return
+            }
+            var index = $('.checked').index()
+            window.location.href = '/mkt-exp-all/' + val.replace(/-/g, '') + '?index=' + index
+            /*var load = $('.load')
+            var index = $('.checked').index()
+            $('.load').load(load.attr('action') + val, function () {
+                renderChart()
+                $('.tab-page').eq(index).addClass('tab-page-show').siblings().removeClass('tab-page-show')
+            })*/
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+            /*if (isAndriod) {
+                document.body.style.overflow = 'auto'
+                //document.body.removeEventListener('touchmove', preFunc, false)
+            } else {
+                document.body.removeEventListener('touchmove', preFunc, false)
+            }*/
+        },
+        maxDate:{{.maxDate}}
+    })
+
+    var closeReport, topRank, inOut
+    var indexSelected = 0;
+    var renderChart = function () {
+        if (!document.getElementById('close_report')) {
+            return
+        }
+        var crData = {{.CloseReport}}//收盘行情
+        var cvData = {{.Top10}}//前十排名
+        var cvDataArray = cvData.datas;
+        var ioData = {{.InOut}}//流入流出
+                ioData['InNames'] = ioData['InNames'].reverse()
+        ioData['InDatas'] = ioData['InDatas'].reverse()
+        ioData['OutNames'] = ioData['OutNames'].reverse()
+        ioData['OutDatas'] = ioData['OutDatas'].reverse()
+
+        closeReport = echarts.init(document.getElementById('close_report'))
+        var imgLeft = new Image(5, 10)
+        imgLeft.src = '../static/img/left.png'
+        var imgRight = new Image(5, 10)
+        imgRight.src = '../static/img/right.png'
+        var closeReportOpt = {
+            tooltip: {
+                trigger: 'axis',
+                confine: true,
+                formatter: function (p, ticket, callback) {
+                    var len=p.length
+                    var head='<div class="my-chart-tooltip">'
+                    var tail='</div>'
+                    var html = ''
+                    switch (len){
+                        case 1:
+                        {
+                            html+=head+'<div class="label"><span style="background: ' + p[0].color + '"></span>' + p[0].seriesName + ' : ' + (p[0].value * 100).toFixed(2) + '%</div>'+tail
+                            break;
+                        }
+                        case 2:
+                        {
+                            html+=head+'<div class="label"><span style="background: ' + p[0].color + '"></span>' + p[0].seriesName + ' : ' + (p[0].value * 100).toFixed(2) + '%</div>'+
+                                    '<div class="label"><span style="background: ' + p[1].color + '"></span>' + p[1].seriesName + ' : ' + (p[1].value * 100).toFixed(2) + '%</div>'+
+                                    tail
+                            break;
+                        }
+                        case 3:
+                        {
+                            html += head+'<div class="label"><span style="background: ' + p[0].color + '"></span>' + p[0].seriesName + ' : ' + (p[0].value * 100).toFixed(2) + '%</div>' +
+                                    '<div class="label"><span style="background: ' + p[2].color + '"></span>' + p[2].seriesName + ' : ' + (p[2].value * 100).toFixed(2) + '%</div>' +
+                                    tail
+                            html += head+'<div class="label"><span style="background: ' + p[1].color + '"></span>' + p[1].seriesName + ' : ' + (p[1].value * 100).toFixed(2) + '%</div>' +
+                                    tail
+                            break;
+                        }
+                        case 4:
+                        {
+                            html += head+'<div class="label"><span style="background: ' + p[0].color + '"></span>' + p[0].seriesName + ' : ' + (p[0].value * 100).toFixed(2) + '%</div>' +
+                                    '<div class="label"><span style="background: ' + p[2].color + '"></span>' + p[2].seriesName + ' : ' + (p[2].value * 100).toFixed(2) + '%</div>' +
+                                    tail
+                            html += head+'<div class="label"><span style="background: ' + p[1].color + '"></span>' + p[1].seriesName + ' : ' + (p[1].value * 100).toFixed(2) + '%</div>' +
+                                    '<div class="label"><span style="background: ' + p[3].color + '"></span>' + p[3].seriesName + ' : ' + (p[3].value * 100).toFixed(2) + '%</div>' +
+                                    tail
+                            break;
+                        }
+                    }
+                    return html
+                }
+            },
+            legend: {
+                itemWidth: 16,
+                itemHeight: 16,
+                bottom: '0',
+                data: ['大商所', '上期所', '郑商所', '中金所']
+            },
+            grid: {
+                left: '10',
+                right: '20',
+                top: '10',
+                height: 200,
+                containLabel: true
+            },
+            xAxis: {
+                type: 'value',
+                splitNumber: 5,
+                interval: 0.2,
+                max: 1,
+                axisLabel: {
+                    formatter: function (value, index) {
+                        return value * 100 + '%'
+                    }
+                },
+                axisTick: {
+                    inside: true
+                }
+            },
+            yAxis: {
+                type: 'category',
+               offset: 0,
+                axisLine: {show: false},
+                //axisLabel: {show: false},
+                axisLabel:
+                {
+                show: true,
+                inside:true,
+                borderWidth:50,
+                padding:[-50,0,0,0]
+                },
+                axisTick: {show: false},
+                splitLine: {show: false},
+                data: ['持仓量', '成交额', '成交量'],
+                axisPointer: {
+                    type: 'line',
+                    lineStyle: {
+                        color: '#333',
+                    },
+                  label: {
+                        show: true,
+                        backgroundColor: {
+                            image: imgLeft
+                        },
+                        padding: [4, 3, 4, 3],
+                        margin: 0,
+                       formatter: function () {
+                            return ' '
+                        }
+                    }
+                },
+            },
+            series: [
+                {
+                    name: '大商所',
+                    type: 'bar',
+                    stack: '总量',
+                    barWidth: 20,
+/*                    label: {
+                        normal: {
+                            show: true,
+                            formatter: function (para) {
+                                return para.name
+                            },
+                            color: '#333',
+                            fontSize: 14
+                        },
+
+                    },*/
+                    data: crData['c1'][0],
+                    itemStyle: {
+                        color: '#c33c3a',
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    }
+                },
+                {
+                    name: '上期所',
+                    type: 'bar',
+                    stack: '总量',
+                    barWidth: 20,
+                    barCategoryGap: 10,
+                    data: crData['c1'][1],
+                    itemStyle: {
+                        color: '#f09333',
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    }
+                },
+                {
+                    name: '郑商所',
+                    type: 'bar',
+                    stack: '总量',
+                    barWidth: 20,
+                    barCategoryGap: 10,
+                    data: crData['c1'][2],
+                    itemStyle: {
+                        color: '#689e7f',
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    }
+                },
+                {
+                    name: '中金所',
+                    type: 'bar',
+                    stack: '总量',
+                    barWidth: 20,
+                    barCategoryGap: 10,
+                    data: crData['c1'][3],
+                    itemStyle: {
+                        color: '#3866af',
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    }
+                }
+            ]
+        }
+        //closeReport.showLoading()
+        closeReport.setOption(closeReportOpt)
+
+        topRank = echarts.init(document.getElementById('top10_rank'))
+        var topRankOpt = {
+            tooltip: {
+                trigger: 'item',
+                show: false,
+            },
+            color:['#528be5','#3866af','#274575','#c33c3a','#ec6e6c','#f09333','#b39a37','#89762b','#3c9235','#689e7f','#ba379a','#8137ba'],
+            legend: {
+                orient: 'horizontal',
+                itemWidth: 16,
+                itemHeight: 16,
+                top:220,
+                bottom: 0,
+                borderRadius: [16],
+                itemGap: 14,
+                data:
+                    $.map(cvData['names'],function(item,index) {
+                        return {name:item, icon:'circle'};
+                    }),
+                roseType:'radius'
+
+            }, /*
+                labelLine: {
+                    normal: {
+                        show: false
+                    },
+                },*/
+            series: [
+                {
+                    name: '成交量排名',
+                    type: 'pie',
+                    radius: ['40%', '60%'],
+                    center: ['50%', '40%'],
+                    avoidLabelOverlap: false,
+                    label: {
+                        normal: {
+                            show: false,
+                            position: 'center'
+                        },
+                        emphasis: {
+                            formatter: '{b}\n{c}%',
+                            show: true,
+                            textStyle: {
+                                fontSize: '15',
+                                fontWeight: 'normal'
+                            }
+                        }
+                    },
+                    data: cvData['datas'],
+                    itemStyle: {
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    }
+                }
+            ]
+        }
+        topRank.setOption(topRankOpt)
+        //默认显示成交量最大的品种
+       topRank.dispatchAction(
+                    {
+                        type:'highlight',
+                        name:cvData['names'][0]
+                    }
+            );
+        topRank.dispatchAction(
+                {
+                    type:'showTip',
+                    seriesIndex:0,
+                    name:cvData['names'][0]
+                }
+        );
+        //只显示新点击的品种，防止与成交量最大的品种重合
+        var nameCurrent=''
+        topRank.on('mouseover',function (params) {
+            var name=params.name
+            if(params)
+            {
+                var name=params.name;
+                topRank.dispatchAction({
+                    type:'downplay',
+                });
+                topRank.dispatchAction({
+                    type:'highlight',
+                    name:name
+                });
+                nameCurrent=name;
+                for(var i=0;i<cvDataArray.length;i++){
+                    if(cvDataArray[i].name == name){
+                        indexSelected = i;
+                    }
+                }
+            }
+        });
+        topRank.getZr().on('mouseup',function (event) {
+            if(!event.target){
+                topRank.dispatchAction({
+                    type:'highlight',
+                    dataIndex:indexSelected
+                });
+            }else if(event.offsetY>200) {
+                topRank.dispatchAction({
+                    type:'downplay',
+                });
+                topRank.dispatchAction({
+                    type:'highlight',
+                    dataIndex:indexSelected
+                });
+            }
+        });
+        topRank.on('legendselectchanged',function(obj){
+            var selected = obj.selected;
+            var legend = obj.name;
+            var cvData = {{.Top10}}//前十排名
+            var cvDataArray = cvData.datas;
+            Object.keys(selected).forEach(function(key){
+                if(key == legend && selected[key] == true){
+                    for(var i=0;i<cvDataArray.length;i++){
+                        if(cvDataArray[i].name == legend){
+                            indexSelected = i;
+                        }
+                    }
+                    triggerAction('legendselectchanged',selected);
+                }else if(key == legend && selected[key] == false){
+                    var arrName = [];
+                    Object.keys(selected).forEach(function(key){
+                        if(selected[key] == true && key!="其他"){
+                            arrName.push(key);
+                        }
+                    });
+                    indexSelected = maxNum(cvDataArray,arrName);
+                    triggerAction('legendselectchanged',selected);
+                }
+            });
+
+        });
+
+        var triggerAction = function (action, selected) {
+            topRank.dispatchAction({
+                type:'downplay',
+            });
+            topRank.dispatchAction({
+                type:'highlight',
+                dataIndex:indexSelected,
+            });
+            topRank.getZr().on('mouseup',function (event) {
+                if(!event.target){
+                    topRank.dispatchAction({
+                        type:'highlight',
+                        dataIndex:indexSelected
+                    });
+                }
+            })
+        }
+
+        function maxNum(array,arrName) {
+            var arrTemp=[];
+            for(var i=0;i<array.length;i++){
+                for(var j=0;j<arrName.length;j++){
+                    if(array[i].name==arrName[j]){
+                        arrTemp.push(array[i].value);
+                    }
+                }
+            }
+            var max = Math.max.apply(Math,arrTemp);
+            var ind;
+            for(var i=0;i<array.length-1;i++){
+                if(array[i].value == max){
+                    //name = array[i].name;
+                    ind = i;
+                }
+            }
+            return ind;
+        };
+
+        inOut = echarts.init(document.getElementById('in_out'))
+        var inOutOpt = {
+            tooltip: {
+                trigger: 'axis',
+                /*axisPointer: {
+                    label: {
+                        show: true,
+                        backgroundColor: 'red',
+                        /!*padding: [4,3,4,3],
+                        formatter: function (params) {
+                            return ' '
+                        },*!/
+                    }
+                },*/
+                formatter: function (params, ticket, callback) {
+                    var html = '<div class="my-chart-tooltip">'
+                    if (params[1].name !== "") {
+                        html += '<div class="label"><span style="background: ' + params[1].color + '"></span>' + params[1].name + ' : ' + params[1].value + '</div>'
+                    }
+                    if (ioData['InNames'][params[0].dataIndex] !== "") {
+                        html += '<div  class="label" style="margin-left: 20px"><span style="background: ' + params[0].color + '"></span>' + ioData['InNames'][params[0].dataIndex] + ' : ' + params[0].value + '</div>'
+                    }
+                    html += '</div>'
+                    return html
+                },
+                confine: true,
+            },
+            grid: {
+                left: '0%',
+                right: '0%',
+                top: '0',
+                height: 560,
+                containLabel: true
+            },
+            legend: {
+                show: false,
+                data: ['流入', '流出']
+            },
+            xAxis: {
+                type: 'value',
+                show: true,
+                axisTick: {
+                    show: false,
+                    inside: false
+                },
+                position: 'top',
+                axisLabel: {
+                    formatter: function (value, index) {
+                        return Math.abs(value).toFixed(1)
+                    }
+                }
+            },
+            yAxis: [
+                {
+                    type: 'category',
+                    axisTick: {
+                        show: false
+                    },
+                    data: ioData['OutNames'],
+                    axisPointer: {
+                        type: 'line',
+                        /*z: 0,*/
+                        lineStyle: {
+                            color: '#333',
+                        },
+                        label: {
+                            show: true,
+                            backgroundColor: {
+                                image: imgLeft
+                            },
+                            padding: [4, 3, 4, 3],
+                            margin: 0,
+                            formatter: function (params) {
+                                return ' '
+                            },
+                        }
+                    },
+                    axisLabel: {
+                        interval: 0,
+                    },
+                },
+                {
+                    type: 'category',
+                    axisTick: {
+                        show: false
+                    },
+                    data: ioData['InNames'],
+                    axisPointer: {
+                        type: 'line',
+                        lineStyle: {
+                            color: '#333',
+                        },
+                        label: {
+                            show: true,
+                            backgroundColor: {
+                                image: imgRight
+                            },
+                            padding: [4, 3, 4, 3],
+                            margin: 0,
+                            formatter: function (params) {
+                                return ' '
+                            },
+                        }
+                    },
+                    axisLabel: {
+                        interval: 0,
+                    },
+                }
+            ],
+            series: [
+                {
+                    name: '流入',
+                    type: 'bar',
+                    stack: '总量',
+                    /*barWidth: 10,
+                    barGap: '15',*/
+                    itemStyle: {
+                        color: '#ee3333'
+                    },
+                    data: ioData['InDatas']
+                },
+                {
+                    name: '流出',
+                    type: 'bar',
+                    stack: '总量',
+                    barWidth: 9,
+                    barGap: '15',
+                    itemStyle: {
+                        color: '#119d1a'
+                    },
+                    data: ioData['OutDatas']
+                }
+            ]
+        }
+        inOut.setOption(inOutOpt)
+
+        function scrollBarCb(index, obj) {
+            var curr = $(obj)
+            var tip = curr.parent().find('.scroll-tip')
+            curr.on('touchmove', function (e) {
+                var diff = curr[0].scrollWidth - curr.width()
+                var left = curr.scrollLeft()
+                if (Math.abs(left - diff) == 0) {
+                    tip.hide()
+                }
+                else {
+                    tip.show()
+                }
+            })
+        }
+        $.each($('.oth-col'), scrollBarCb)
+        $.each($('.opt-oth-col'), scrollBarCb)
+
+        $('.open-close').on('click', function () {
+            var curr = $(this)
+            if (curr.hasClass('show-more')) {
+                curr.find('span').text('收起图表详情')
+                curr.prev().show()
+                curr.addClass('close-more').removeClass('show-more')
+
+            } else {
+                curr.find('span').text('展开图表详情')
+                curr.prev().hide()
+                curr.addClass('show-more').removeClass('close-more')
+                location.href="#quotationDiv";
+            }
+        })
+        $('.more-btn').on('click', function () {
+            var curr = $(this)
+            curr.hide().parent().find('.grid-info table tr.hide-tr').removeClass('hide-tr')
+        })
+        $('.tab-var').on('click', function () {
+            var curr = $(this)
+            curr.addClass('checked').siblings().removeClass('checked')
+            var index = curr.index()
+            var parents = curr.parents('.chart')
+            parents.find('.grid-info-show').removeClass('grid-info-show')
+            parents.find('.grid-info').eq(index).addClass('grid-info-show')
+        })
+    }
+    /*window.onresize = function (ev) {
+        closeReport.resize()
+        topRank.resize()
+        inOut.resize()
+    }*/
+</script>
+</body>
+</html>

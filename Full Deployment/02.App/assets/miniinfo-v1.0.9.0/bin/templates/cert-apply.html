@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>{{.Title}}</title>
+</head>
+<body style="font-size: 40px">
+<div>
+    <h1 style="text-align: center">{{.Title}}</h1>
+</div>
+<div style="overflow: hidden;">
+    <div style="text-indent: 2em">兹证明我公司客户：{{.AccountName}}，期货账号：{{.AccountNo}}，身份证号码：{{.CardNumber}}，于{{.OpenDate}}在我司开立期货经纪账户并具有以下权限</div>
+    <div>
+        {{range $i,$v := .VarietyList}}
+        <div style="text-indent: 2em"> {{$v}}</div>
+        {{end}}
+    </div>
+    <div>且开立此证明时，该客户在交易所开立的交易编码尚未注销。</div>
+    <div>特此证明。</div>
+    <br/>
+    <br/>
+    <span style="float: right"> {{.CompanyName}}</span> <br/>
+    <span style="float: right"> {{.DateNow}}</span> <br/>
+</div>
+</body>
+</html>

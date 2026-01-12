@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0,shrink-to-fit=no,user-scalable=no">
+    <!-- import CSS -->
+    <link href="../static/css/elemenui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        #app {
+            margin-top: 30%;
+            padding: 2rem;
+        }
+
+        .item {
+            margin-top: 1rem;
+        }
+
+        .tag {
+            margin-top: 2rem;
+        }
+
+        .title {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="title">
+        欢迎使用DCE X-One业务柜台个人身份认证系统
+    </div>
+    <input type="hidden" id="Username" value="{{.Username}}">
+    <input type="hidden" id="AuthMethod" value="{{.AuthMethod}}">
+    <input type="hidden" id="IdCardNo" value="{{.IdCardNo}}">
+    <input type="hidden" id="SeqNo" value="{{.SeqNo}}">
+    <input type="hidden" id="AccountNo" value="{{.AccountNo}}">
+    <div class="idcard_collect" v-if="step==1">
+        <template v-if="infoType==1">
+            <div class="tag">请上传身份证照片</div>
+            <div class="item">
+                <el-upload action="#" list-type="picture" :auto-upload="false" accept=".png,.jpg" :limit="1"
+                           :file-list="fileList"
+                           :on-change="getBase64Before"
+                           :on-remove="handleRemove">
+                    <el-button size="small" type="primary">点击上传正面照片</el-button>
+                </el-upload>
+            </div>
+            <div class="item">
+                <el-upload action="#" list-type="picture" :auto-upload="false" accept=".png,.jpg" :limit="1"
+                           :file-list="fileList"
+                           :on-change="getBase64After"
+                           :on-remove="handleRemove">
+                    <el-button size="small" type="primary">点击上传背面照片</el-button>
+                </el-upload>
+            </div>
+            <div class="item">
+                <el-button type="primary" size="small" :loading="stepLoading" @click="ocrStart">证件识别</el-button>
+            </div>
+            <el-dialog :visible.sync="dialogVisible">
+                <img width="100%" :src="dialogImageUrl" alt="">
+            </el-dialog>
+        </template>
+        <template v-else>
+            <div class="tag"></div>
+            <el-form ref="form" :model="form" :label-position="top">
+                <!--<el-form-item label="姓名">
+                    <el-input v-model="form.name" clearable size="small" maxlength="4"></el-input>
+                </el-form-item>
+                <el-form-item label="身份证号">
+                    <el-input v-model="form.idcard" clearable size="small" maxlength="18"></el-input>
+                </el-form-item>
+                <el-form-item label="有效期">
+                    <el-col :span="8">
+                        <el-date-picker type="date" v-model="form.date1" style="width: 10rem;"
+                                        size="small"></el-date-picker>
+                    </el-col>
+                    <el-col class="line" :span="1">-</el-col>
+                    <el-col :span="8">
+                        <el-date-picker type="date" v-model="form.date2" style="width: 10rem;"
+                                        size="small"></el-date-picker>
+                    </el-col>
+                </el-form-item>-->
+                <el-form-item>
+                    <el-button style="width: 100%" type="primary" @click="checkFace" size="small">开始认证</el-button>
+                </el-form-item>
+            </el-form>
+        </template>
+    </div>
+    <div class="idcard_info" v-if="step==2">
+        <el-form ref="form" :model="form" :label-position="top">
+            <el-form-item label="姓名">
+                <el-input v-model="form.name" size="small" maxlength="4"></el-input>
+            </el-form-item>
+            <el-form-item label="身份证号">
+                <el-input v-model="form.idcard" size="small" maxlength="18"></el-input>
+            </el-form-item>
+            <el-form-item label="有效期">
+                <el-col :span="8">
+                    <el-date-picker type="date" v-model="form.date1" style="width: 10rem;"
+                                    size="small"></el-date-picker>
+                </el-col>
+                <el-col class="line" :span="1">-</el-col>
+                <el-col :span="8">
+                    <el-date-picker type="date" v-model="form.date2" style="width: 10rem;"
+                                    size="small"></el-date-picker>
+                </el-col>
+            </el-form-item>
+            <el-form-item>
+                <el-button type="primary" @click="checkFace" size="small">人脸验证</el-button>
+                <el-button size="small" @click="prev">返回上一步</el-button>
+            </el-form-item>
+        </el-form>
+    </div>
+
+
+</div>
+</body>
+<!-- import Vue before Element -->
+<script src="../static/vue.js"></script>
+<!-- import JavaScript -->
+<script src="../static/elementui.js"></script>
+<script>
+    new Vue({
+        el: '#app',
+        data: function () {
+            return {
+                fileList: [],
+                dialogImageUrl: '',
+                dialogVisible: false,
+                disabled: false,
+                infoType: 2,//是否有身份证ocr识别
+                form: {
+                    idcard: '',
+                    name: '',
+                    date1: '',
+                    date2: ''
+                },
+                step: '1',
+                stepLoading: false,
+                idCardBase64Before: '',
+                idCardBase64After: '',
+            }
+        },
+        mounted(){
+            this.form.idcard = document.getElementById('IdCardNo').value
+            this.form.name = document.getElementById('Username').value
+        },
+        methods: {
+            handleRemove(file, fileList) {
+                console.log(file, fileList);
+            },
+            beforeAvatarUpload(file) {
+                const isJPG = file.type === 'image/jpeg';
+                const isLt2M = file.size / 1024 / 1024 < 2;
+
+                if (!isJPG) {
+                    this.$message.error('上传头像图片只能是 JPG 格式!');
+                }
+                if (!isLt2M) {
+                    this.$message.error('上传头像图片大小不能超过 2MB!');
+                }
+                return isJPG && isLt2M;
+            },
+            ocrStart() {
+                if (this.idCardBase64Before == '') {
+                    ELEMENT.Message.error('请上传身份证正面照片')
+                    return
+                }
+                if (this.idCardBase64After == '') {
+                    ELEMENT.Message.error('请上传身份证背面照片')
+                    return
+                }
+                this.stepLoading = true
+                let _this = this
+                fetch('/counter-ocr', {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({idCardBefore: this.idCardBase64Before, idCardAfter: this.idCardBase64After})
+                }).then((rsp) => rsp.json())
+                    .then((data) => {
+                        _this.form.idcard = data.IdNum
+                        _this.form.name = data.Name
+                        _this.form.date1 = data.Date1
+                        _this.form.date2 = data.Date2
+                        console.log("Success:", data)
+                        this.stepLoading = false
+                        _this.step = 2
+                    })
+            },
+            checkFace() {
+                console.log(window.location.host, window.location.protocol, window.location.port)
+                var protocol = window.location.protocol
+                var host = window.location.host
+                var id = this.form.idcard
+                var name = this.form.name
+                var uname = document.getElementById('Username').value
+                // var path = protocol + '//' + host + '/counter-face?id=' + id + '&name=' + name + '&uname=' + uname
+                // window.location.href = path
+                // return
+                this.stepLoading = true
+                var _this = this
+                fetch('/counter-face', {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        id: _this.form.idcard,
+                        name: _this.form.name,
+                        seqno: document.getElementById("SeqNo").value,
+                        accountno: document.getElementById("AccountNo").value,
+                    })
+                }).then((rsp) => rsp.json())
+                    .then((data) => {
+                        this.stepLoading = false
+                        //_this.step = 2
+                        console.log(data)
+                        window.location.href = data
+                    })
+            },
+            prev() {
+                this.idCardBase64Before = ''
+                this.idCardBase64After = ''
+                this.step = 1
+                this.stepLoading = false
+            },
+            getBase64Before(file, fileList) {
+                const reader = new FileReader()
+                let imgResult = ''
+                let _this = this
+                reader.readAsDataURL(file.raw)
+                reader.onload = function () {
+                    imgResult = reader.result
+                    _this.idCardBase64Before = imgResult
+                }
+                reader.onerror = function (error) {
+                    ELEMENT.Message.error(error)
+                }
+            },
+            getBase64After(file, fileList) {
+                const reader = new FileReader()
+                let imgResult = ''
+                let _this = this
+                reader.readAsDataURL(file.raw)
+                reader.onload = function () {
+                    imgResult = reader.result
+                    _this.idCardBase64After = imgResult
+                }
+                reader.onerror = function (error) {
+                    ELEMENT.Message.error(error)
+                }
+            }
+        }
+    })
+</script>
+<style>
+    .avatar-uploader .el-upload {
+        border: 1px dashed #d9d9d9;
+        border-radius: 6px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .avatar-uploader .el-upload:hover {
+        border-color: #409EFF;
+    }
+
+    .avatar-uploader-icon {
+        font-size: 28px;
+        color: #8c939d;
+        width: 178px;
+        height: 178px;
+        line-height: 178px;
+        text-align: center;
+    }
+
+    .avatar {
+        width: 178px;
+        height: 178px;
+        display: block;
+    }
+</style>
+</html>

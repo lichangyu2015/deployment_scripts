@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>交易合约资料</title>
+    <script src="../static/script/zepto.min.js"></script>
+    <style>
+        * {
+            font-family: 'Microsoft YaHei';
+            font-size: 14px;
+            color: #e9e9e9;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: rgb(9, 8, 15);
+        }
+        .wrapper {
+            width: auto;
+            margin: 0px;
+        }
+        .container {
+            margin: 0px;
+            text-align:justify;
+            text-justify :inter-ideograph;
+            line-height:200%;
+        }
+        .container p {
+            min-height:1em;
+            padding: 5px 0;
+        }
+        .container div {
+            padding: 5px 0;
+        }
+        .container p,
+        .container div,
+        .container span,
+        .container table tr td {
+            font-family: 'Microsoft YaHei';
+            font-size: 1rem !important;
+            color: #e9e9e9 !important;
+        }
+        .container table {
+            width: 100% !important;
+            margin:auto;
+        }
+        .container table,
+        .container table tr td {
+            border: 1px solid #e9e9e9 !important;
+            border-collapse: collapse !important;
+        }
+        .container table[id="first_table"] {
+            background: none !important;
+            border: 1px solid #38364C !important;
+            margin-left: 0px !important;
+        }
+        .container table[id="first_table"] tr:nth-child(even) {
+            background: #1E1D2E;
+        }
+        .container table[id="first_table"] tr td {
+            background: none !important;
+            border: 1px solid #38364C !important;
+            border-top: none !important;
+            border-bottom: none !important;
+            height: 36px !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        .container table[id="first_table"] tr td:first-child {
+            /*color: #666666 !important;*/
+            padding-left: 1rem !important;
+            width: 21% !important;
+        }
+        .container table[id="first_table"] tr td:first-child p,
+        .container table[id="first_table"] tr td:first-child div,
+        .container table[id="first_table"] tr td:first-child span{
+            text-align: left !important;
+            /*color: #666666 !important;*/
+        }
+        .container table[id="first_table"] tr td:last-child {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            width: 79% !important;
+        }
+        .empty{
+            font-size: 1.5rem;
+            color: #ababab;
+            text-align: center;
+        }
+        body::-webkit-scrollbar {
+            width:6px!important;
+            height:6px!important;
+            background:rgb(9, 8, 15);
+            /*外层轨道*/
+        }
+        body::-webkit-scrollbar-thumb {
+            border-radius:10px;
+            background:#4a4a58;
+            /*内层轨道*/
+        }
+        body::-webkit-scrollbar-corner {
+            display:none;
+            /*边角*/
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="container">
+        {{. | unescaped}}
+    </div>
+</div>
+
+</body>
+</html>

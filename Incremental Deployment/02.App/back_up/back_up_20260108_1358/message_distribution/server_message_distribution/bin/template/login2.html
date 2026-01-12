@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>{{.CompanyName}}</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/css/business.css" rel="stylesheet">
+    <link href="/static/css/slidercaptcha.css" rel="stylesheet">
+    <script type="text/javascript" src="/static/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="/static/custom/setting.js"></script>
+    <script type="text/javascript" src="/static/custom/jsencrypt.js"></script>
+    <script type="text/javascript" src="/static/business.js"></script>
+    <script type="text/javascript" src="/static/longbow.slidercaptcha.js"></script>
+    <script type="text/javascript" src="/static/sm3-intra.js"></script>
+</head>
+<body>
+<div class="container">
+    <h2 class="title page-title"><b>欢迎绑定资金账号</b></h2>
+
+    <div class="login-container">
+        <form class="form-content">
+            <div class="col-container">
+                <label class="label">资金账号</label>
+                <input name="accountNo" type="string" class="form-control business-input" id="accountNo"
+                       placeholder="请输入您的资金账号" maxlength="16"
+                       aria-label="Mobile" aria-describedby="basic-addon1" >
+                <div class="invalid-custom invalid-feedback fade hide">资金账号不能为空</div>
+            </div>
+            <div class="col-container">
+                <label class="label">交易密码</label>
+                <input name="password" type="password" class="form-control business-input" id="password"
+                       placeholder="请输入您的交易密码" maxlength="20"
+                       aria-label="Mobile" aria-describedby="basic-addon1" >
+                <div class="invalid-custom invalid-feedback fade hide">交易密码不能为空</div>
+            </div>
+            <p></p>
+            <div class="slidercaptcha card">
+                <div class="card-header">
+                    <span id="securityTitle" style="font-size: .7rem;">请完成安全验证！</span>
+                    <i class="refreshIcon fa fa-repeat" onclick="captchaReset()"></i>
+                </div>
+                <div class="card-body">
+                    <div id="captcha"></div>
+                </div>
+            </div>
+            <button id="submit" type="button" class="btn btn-secondary business-btn" disabled="disabled">下一步</button>
+            <input type="hidden" name="AccessToken" id="AccessToken" value="{{.AccessToken}}">
+            <input type="hidden" name="OpenId" id="OpenId" value="{{.OpenId}}">
+            <input type="hidden" name="UnionId" id="UnionId" value="{{.UnionId}}">
+            <input type="hidden" name="SourceType" id="SourceType" value="{{.SourceType}}">
+            <input type="hidden" name="AppName" id="AppName" value="{{.AppName}}">
+        </form>
+        <br><br>
+    </div>
+    <div class="card-footer">
+        <span style="color: #A9A9A9">{{.FilingName}}</span>
+        <a href="{{.FilingUrl}}" target="_blank" style="color: #A9A9A9;font-size: 13px">{{.FilingNo}}</a>
+    </div>
+</div>
+
+<style>
+    body {
+        font-size: 12px;
+    }
+
+    .verify-code-container input  {
+        width: 60%;
+    }
+
+    .alert-container {
+        position: absolute;
+        width: 100%;
+        top: 3.5rem
+    }
+
+    .alert {
+        font-size: 0.8rem;
+    }
+
+    .alert button.close {
+        padding: 0.55rem 1.25rem;
+    }
+
+    .invalid-custom {
+        position: absolute;
+        font-size: 0.7rem;
+    }
+
+    .login-container {
+        position: relative;
+        margin: 2rem auto;
+    }
+
+    .login-container .card-header h5 {
+        margin-bottom: 0px;
+    }
+
+    .login-container .card-body form {
+        font-size: 1rem;
+        margin-top: 5%;
+    }
+
+    .login-container .card-body {
+        height: 30px;
+    }
+
+    .login-container .input-group-custom .prepend div {
+        left: 2rem;
+        top: 0.5rem;
+    }
+
+    .login-container p {
+        color: red;
+        text-align: center;
+        font-size: 0.8rem;
+    }
+
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none !important;
+    }
+
+    input::-webkit-outer-spin-button {
+        -webkit-appearance: none !important;
+    }
+
+    input[type='number'] {
+        -moz-appearance: textfield !important;
+    }
+
+    .slidercaptcha {
+        margin: 0 auto;
+        width: 280px;
+        height: 155px;
+        border-radius: 4px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.125);
+        /*margin-top: 2rem;*/
+    }
+
+    .slidercaptcha .card-body {
+        padding: 0rem;
+    }
+
+    .slidercaptcha canvas:first-child {
+        border-radius: 4px;
+        border: 1px solid #e6e8eb;
+    }
+
+    .slidercaptcha.card .card-header {
+        padding: .25rem .25rem;
+        background-image: none;
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .slidercaptcha .card-body .sliderContainer .sliderMask .slider {
+        background: #57a9fa;
+    }
+    .slidercaptcha .card-body .sliderContainer .sliderMask .slider .sliderIcon {
+        color: #fff;
+    }
+    .slidercaptcha .card-body .sliderContainer .sliderMask .sliderText {
+        font-size: .7rem;
+    }
+
+    .refreshIcon {
+        margin-right: .35rem;
+        margin-top: .25rem;
+    }
+
+    .card-footer {
+        position: fixed;
+        right: 15px;
+        left: 15px;
+        bottom: 15px;
+        background-color: #595959;
+        color: white;
+        /*width: 100%;*/
+        font-size: 13px;
+    }
+    .card-footer:last-child {
+        border-radius: unset;
+    }
+
+    .business-btn {
+        margin-top: 5rem;
+    }
+    .btn-next {
+        background-color: #57a9fa;
+        opacity: 100%;
+        border-color: #57a9fa;
+        color: #fff;
+    }
+    .btn:hover {
+        color: #fff;
+    }
+    @media (min-aspect-ratio: 13/20) {
+        .card-footer {
+            display: none;
+        }
+    }
+</style>
+<script>
+    //警告框
+    var clearId;
+   // var $captcha;
+    var $captcha = $('#captcha').sliderCaptcha({
+        repeatIcon: 'fa fa-redo',
+        setSrc: function () {
+            return '/static/images/Pic' + Math.round(Math.random() * 23) + '.jpg';
+        },
+        onSuccess: function () {  //成功事件
+            $("#securityTitle").text("安全验证已通过！");
+            setTimeout(function () {
+                $(".slidercaptcha").remove();
+                $("#submit").removeAttr("disabled");
+                $("#submit").addClass("btn-next");
+                $("#submit").removeClass("btn-secondary")
+            }, 500);
+        }
+    });
+    function captchaReset() {
+        $captcha.sliderCaptcha('reset');
+    }
+
+    var captchaId;
+    var imageEnable = true;
+    let alertFunc = function (msg) {
+        closeAlert = function () {
+            if (clearId) {
+                clearTimeout(clearId)
+            }
+            if ($('.alert').length > 0) {
+                $('.alert').alert('close')
+            }
+        };
+        closeAlert()
+        var alertHtml = '<div class="alert-container d-flex justify-content-center">' +
+            '<div class="alert alert-danger alert-dismissible fade show" role="alert">' + msg +
+            '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+            '<span aria-hidden="true">&times;</span>' +
+            '</button>' +
+            '</div></div>';
+        $('body').append(alertHtml)
+        clearId = setTimeout(closeAlert, 5000)
+    };
+    //刷新验证码
+    $('#captcha').click(function(evObj){
+        if (imageEnable == false) {
+            return false
+        }
+        if(captchaId) {
+            $("img#captcha").attr("src", "/captcha/" + captchaId + ".png")
+            $("input[name=captchaId]").attr("value", captchaId)
+            captchaId = null
+        } else {
+            UML.setSrcQuery($("img#captcha"), "reload=" + (new Date()).getTime())
+            return false
+        }
+    });
+
+    //表单校验
+    let checkFormItem = function (valid, vm) {
+        if (!valid) {
+            vm.removeClass("is-valid")
+            vm.addClass("is-invalid")
+            vm.parent().find('.invalid-custom').removeClass('hide')
+            vm.parent().find('.invalid-custom').addClass('show')
+        } else {
+            vm.addClass("is-valid")
+            vm.removeClass("is-invalid")
+            vm.parent().find('.invalid-custom').removeClass('show')
+            vm.parent().find('.invalid-custom').addClass('hide')
+        }
+    }
+
+    $('input[name=mobile]').blur(function () {
+        let reg = /^(1[3-9]\d{9})$/
+        let vm = $(this)
+        checkFormItem(vm.val() != "" && vm.val().match(reg), vm)
+    });
+
+    //图形验证码
+    $('input[name=captchaDigits]').blur(function() {
+        let reg = /^(\d{4})$/
+        let vm = $(this)
+        checkFormItem(vm.val() != "" && vm.val().match(reg), vm)
+    });
+
+    $('input[name=MobileCaptchaDigits]').blur(function () {
+        let reg = /^(\d{6})$/
+        let vm = $(this)
+        checkFormItem(vm.val() != "" && vm.val().match(reg), vm)
+    });
+
+    $('#accountNo').blur(function(){
+        let vm = $(this)
+        checkFormItem(vm.val()!="", vm)
+    });
+    $('#password').blur(function(){
+        let vm = $(this)
+        checkFormItem(vm.val()!="", vm)
+    });
+
+
+
+    //绑定提交
+    $('#submit').click(function(evObj){
+       if ($('#accountNo').val()=="") {
+            $('#accountNo').blur()
+            return false
+        } else if ($('#password').val()=="") {
+            $('#password').blur()
+            return false
+        } else if ($('.is-invalid').length > 0) {
+            return false
+        }
+        let passwords = sm3Digest($('#password').val());
+        let accountNo = $('#accountNo').val();
+        let OpenId = $('#OpenId').val();
+        let UnionId = $('#UnionId').val();
+        let SourceType = $('#SourceType').val();
+        let AccessToken = $('#AccessToken').val();
+        let AppName = $('#AppName').val();
+        $.post("/login?", {
+                accountNo: accountNo,
+                password: passwords,
+                OpenId: OpenId,
+                UnionId: UnionId,
+                SourceType: SourceType,
+                AccessToken: AccessToken,
+                AppName: AppName,
+            },
+            resHandler3,
+            "json"
+        );
+
+            function resHandler3(data, status, xhr) {
+                if (status == "success") {
+                    if (data.Error) {
+                        $('p').text(data.Error)
+                    } else {
+                        if (data.errMsg) {
+                            $('p').text(data.errMsg)
+                        } else {
+                            $("#submit").attr("disabled","true")
+                            sessionStorage.setItem("accessToken", data.accessToken)
+                            sessionStorage.setItem("openId", data.openId)
+                            sessionStorage.setItem("clientName", data.CusName)
+                            sessionStorage.setItem("cardNum", data.IdNum)
+                            sessionStorage.setItem("accountNo", data.accountNo)
+                            sessionStorage.setItem("sourceType", data.SourceType)
+                            sessionStorage.setItem("cardType", data.CardType)
+                            sessionStorage.setItem("unionId", data.UnionId)
+                            sessionStorage.setItem("appName", data.AppName)
+                            sessionStorage.setItem("personType", data.PersonType)
+                            sessionStorage.setItem("faceUrl", data.FaceUrl)
+
+                            let toUrl = UML.urlParam("from")
+                            // if (toUrl == 0) {
+                            //     toUrl = UML.apiPrefix + "/register?"
+                            // }
+                            toUrl = UML.apiPrefix + "/register"
+                            let params = `?clientName=${encodeURIComponent(data.CusName)}&cardNum=${encodeURIComponent(data.IdNum)}&accountNo=${data.accountNo}&openId=${data.openId}&sourceType=${data.SourceType}&cardType=${data.CardType}&unionId=${data.UnionId}&appName=${data.AppName}&personType=${data.PersonType}&faceUrl=${encodeURIComponent(data.FaceUrl)}`
+                            toUrl += params
+                            $(location).attr('href', toUrl)
+                        }
+                    }
+                } else {
+                    console.error("失败", data)
+                }
+            }
+
+        function resHandler(data, status, xhr) {
+            if (status == "success") {
+                if (data.Error) {
+                    $('p').text(data.Error)
+                    if (data.CaptchaId) {
+                        $("img#captcha").attr("src", "/captcha/" + data.CaptchaId + ".png")
+                        $("input[name=captchaId]").attr("value", data.CaptchaId)
+                        $("#sendCaptcha").removeAttr("disabled")
+                    }
+                } else {
+                    if (data.errMsg) {
+                        $('p').text(data.errMsg)
+                    } else {
+                        $("#submit").attr("disabled","true")
+                        sessionStorage.setItem("phoneNo", mobile.val())
+                        sessionStorage.setItem("accessToken", data.accessToken)
+                        sessionStorage.setItem("openId", data.openId)
+                        let toUrl = UML.urlParam("from")
+                        if (toUrl == 0) {
+                            toUrl = UML.apiPrefix + "/register"
+                        }
+                        $(location).attr('href', toUrl)
+                    }
+                }
+            } else {
+                console.error("失败", data)
+            }
+        }
+
+        function resHandler2(data, status, xhr) {
+            if (status == "success") {
+                if (data.Error) {
+                    $('p').text(data.Error)
+                //    if (data.CaptchaId) {
+                 //       $("img#captcha").attr("src", "/captcha/" + data.CaptchaId + ".png")
+                 //       $("input[name=captchaId]").attr("value", data.CaptchaId)
+                 //       $("#sendCaptcha").removeAttr("disabled")
+                 //   }
+                } else {
+                    if (data.errMsg) {
+                        $('p').text(data.errMsg)
+                    } else {
+                      //  $("#submit").attr("disabled","true")
+                     //   sessionStorage.setItem("phoneNo", mobile.val())
+                     //   sessionStorage.setItem("accessToken", data.accessToken)
+                        sessionStorage.setItem("openId", data.openId)
+                        let toUrl = UML.urlParam("from")
+                        if (toUrl == 0) {
+                            toUrl = UML.apiPrefix + "/register"
+                        }
+                        $(location).attr('href', toUrl)
+                    }
+                }
+            } else {
+                console.error("失败", data)
+            }
+        }
+    });
+</script>
+</body>
+</html>

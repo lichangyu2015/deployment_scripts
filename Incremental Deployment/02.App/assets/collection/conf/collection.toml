@@ -1,0 +1,144 @@
+#同花顺资讯拉取落库保存工具
+#以下五项为数据库配置，选取资讯infoservice数据库
+DbType       = "mysql"
+DbName       = "inner.db"
+DbUrl        ="root:password@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+MaxIdleConns = 50
+MaxOpenConns = 50
+
+#同花顺站点访问密钥key
+JqkAppKey    = "65E0************"
+#同花顺站点访问密钥secret
+JqkAppSecret = "B756B5152B***************"
+#同花顺站点HOST
+JqkHost      = "https://b2b-api.10jqka.com.cn" 
+#同花顺资讯栏目的level值，这个需要先增加column后，再将新增level值配置于此
+ColumnJqkLevel = "23-9"
+#缺省发布状态，0未发布(需要人工发布)，1发布
+DefaultPublishStatus = 1
+#资讯图标
+TitleImgUrl  = "/file/10jqkaImg/10jqka.png"
+#仅使用有版权资讯
+OnlyCopyright = true
+
+
+#是否使用图片库中图片随机添加资讯标题logo
+AutoSetTitleImg = true
+#使用随机添加资讯标题logo的资讯栏目,不再其中得栏目Level不能自动匹配图标
+AutoSetTitleImgColunms = "1-1,1-2,1-3,1-4,1-5,1-6,1-7,1-8"
+#随机添加资讯标题的图片库名称
+TitleLogoAlbumFolderName = "资讯默认配图"
+AccessResourceHost ="https://fipdev.dfitc.com.cn:7722"
+
+
+#缺省部门编码
+DeptOrgCode="1000"
+
+#xproxy服务id，用于user区分
+ProxyID = 1111
+
+#日志等级
+#4:Debug; 3:Info; 2:Warn; 1:Error
+#实盘部署时推荐Info级别 3
+LogLevel = 3 
+
+#客户端心跳超时时间
+HeartbeatTimeout = 300
+
+Redis = "127.0.0.1:6379"
+RedisPwd = ""
+#redis是否启用 1启用 0停用
+Redis_Enable = false
+
+#行情等级
+#1:Level1; 2:Level2
+QuotLevel = 2
+
+#爬取资讯时间间隔（分钟）1-30
+QueryInterval = 5
+
+#是否排除黑名单关键词
+ExcludeBlackKeyword = true
+#配置文件中的黑名单关键词列表，多个之间用逗号分隔
+BlackKeywordList = ["期货","主力"]
+#BlackKeywordList = ["国泰君安期货","银河期货","中信期货","永安期货","华泰期货","东证期货","中信建投","中泰期货","浙商期货","光大期货","南华期货","中粮期货","国投安信期货","招商期货","广发期货","新湖期货","方正中期期货","申银万国","宏源期货","海通期货","瑞达期货","五矿期货","平安期货","东吴期货","国信期货","建信期货","兴证期货","弘业期货","广州期货","创元期货","长江期货","金瑞期货","徽商期货","兴业期货","中金财富期货","国贸期货","东海期货","国联期货","宝城期货","信达期货","国海良时","格林大华","东方财富期货","华安期货","海证期货","紫金天风","一德期货","中金期货","华西期货","物产中大期货","华融融达期货","中国国际期货","华闻期货","国富期货","汇鑫期货","混沌天成","金石期货","中天期货","冠通期货","民生期货","国新国证期货","英大期货","金鹏期货","中原期货","上海大陆","云晨期货","大越期货","华创期货","和合期货","中电投先融","首创期货","广金期货","新世纪期货","道通期货","中州期货","齐盛期货","恒泰期货","和融期货","东方汇金","华鑫期货","前海期货","天富期货","永商期货","恒银期货","鑫鼎盛期货","天鸿期货","新纪元期货","大通期货","上海东方"]
+
+#数据库敏感词表中针对期货公司的过滤目录
+SensitiveWordDir = "期货公司敏感词"
+
+
+#资讯标签设定
+[[TagSetting]]
+Comment="新闻资讯——农产品"
+#原始资讯中的标签tagName数组
+Tags=["农业","农产品"]
+#品种名称对应对应栏目
+VarietyNames=["普麦","强麦","早籼","晚籼","粳稻","玉米","玉米淀粉","粳米","苹果","红枣","鸡蛋","棉花","白糖","棉纱","生猪"]
+#符合得tagName对应的资讯栏目Level[ColumnLevels]
+ColumnLevels=["1-1"]
+
+[[TagSetting]]
+Comment="新闻资讯——贵金属"
+#原始资讯中的标签tagName数组
+Tags=["白银","黄金"]
+#品种名称对应对应栏目
+VarietyNames=["白银","黄金","沪金","沪银"]
+#符合得tagName对应的资讯栏目Level[ColumnLevels]
+ColumnLevels=["1-2"]
+
+[[TagSetting]]
+Comment="新闻资讯——黑色系"
+#原始资讯中的标签tagName数组
+Tags=["郑煤"]
+#品种名称对应对应栏目
+VarietyNames=["动力煤","焦煤","焦碳"]  
+#符合得tagName对应的资讯栏目Level[ColumnLevels]
+ColumnLevels=["1-3"]
+
+[[TagSetting]]
+Comment="新闻资讯——黑金金属"
+#原始资讯中的标签tagName数组
+Tags=["钢铁"]
+#品种名称对应对应栏目
+VarietyNames=["不锈钢","螺纹钢","线材","热卷","热轧卷板","硅铁","锰硅","铁矿石"]
+#符合得tagName对应的资讯栏目Level[ColumnLevels]
+ColumnLevels=["1-4"]
+
+[[TagSetting]]
+Comment="新闻资讯——能源化工"
+#原始资讯中的标签tagName数组
+Tags=["PX","塑料","LPG","天然气","燃油","低硫油"]
+#品种名称对应对应栏目
+VarietyNames=["天然橡胶","合成橡胶","精对苯二甲酸","甲醇","尿素","纯碱","烧碱","对二甲苯","聚乙烯","短纤","聚氯乙烯","聚丙烯","苯乙烯","乙二醇","20号胶","纸浆","玻璃","纤维板","胶合板","燃料油","沥青","液化石油气","原油","低硫燃料油"]
+#符合得tagName对应的资讯栏目Level[ColumnLevels]
+ColumnLevels=["1-5"]
+
+[[TagSetting]]
+Comment="新闻资讯——股指国债"
+#原始资讯中的标签tagName数组
+Tags=["国债","股指","二年债","五年债","十年债","三十债","三十年债"]
+#品种名称对应对应栏目
+VarietyNames=["2年债","5年债","10年债","30年债","沪深300","上证50","中证500","中证1000"]
+#符合得tagName对应的资讯栏目Level[ColumnLevels]
+ColumnLevels=["1-6"]
+
+
+[[TagSetting]]
+Comment="新闻资讯——油脂油料"
+#原始资讯中的标签tagName数组
+Tags=["大豆","菜油","郑油"]
+#品种名称对应对应栏目
+VarietyNames=["豆一","豆二","菜籽","菜籽油","花生","豆油","豆粕","棕榈油"]
+#符合得tagName对应的资讯栏目Level[ColumnLevels]
+ColumnLevels=["1-7"]
+
+
+[[TagSetting]]
+Comment="新闻资讯——有色金属"
+#原始资讯中的标签tagName数组
+Tags=["沪铜","沪铝","沪锌","沪铅","沪锡","沪镍","有色"]
+#品种名称
+VarietyNames=["铜","铝","镍","锌","铅","锡","氧化铝","国际铜","工业硅","碳酸锂"]
+#符合得tagName对应的资讯栏目Level[ColumnLevels]
+ColumnLevels=["1-8"]
+

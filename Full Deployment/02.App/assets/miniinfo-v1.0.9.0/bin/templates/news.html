@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>交易所信息</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/notices.css">
+    <link rel="stylesheet" href="../static/script/mescroll.min.css">
+</head>
+<body id="allBody" onload="" style="height: calc(100vh - 24px)">
+<div class="tabs">
+    <div class="tab checked">
+        <a href="#" >最新动态</a>
+    </div>
+    <div class="tab ">
+        <a onclick="aNotices()">通知提示</a>
+    </div>
+    <div class="tab">
+        <a onclick="aMonthReport()">数据月报</a>
+    </div>
+
+    <div id="mescroll0" class="mescroll" style="height: calc( 100vh - 57px)">
+        <div class="mescroll-bounce">
+            <ul id="dataList0" class="data-list">
+            </ul>
+        </div>
+    </div>
+
+    <script src="../static/script/zepto.min.js"></script>
+    <script src="../static/script/mescroll.min.js"></script>
+    <script>
+        var interfaceKey = {{.Key}};
+        var interfaceSecret = {{.Secret}};
+        var interNum = {{.InterNum}};
+
+        function imgError() {
+            var imgEve = event.srcElement;
+            imgEve.src = '../static/img/pic_default_info_list.png';
+            img.onerror = undefined;
+        }
+
+        function aNotices(){
+            //console.log(interfaceKey);
+            $.ajax({
+                type: 'GET',
+                url: '../notices',
+                headers:{
+                    "Key":interfaceKey,
+                    "Secret":interfaceSecret,
+                    "InterNum":interNum
+                },
+                async:true,
+                dataType:"html",
+                success: function (result) {
+                    $('#allBody').html(result);
+                }
+
+            });
+        }
+
+        function aMonthReport(){
+            $.ajax({
+                type: 'GET',
+                url: '../month-report',
+                headers:{
+                    "Key":interfaceKey,
+                    "Secret":interfaceSecret,
+                    "InterNum":interNum
+                },
+                async:true,
+                dataType:"html",
+                success: function (result) {
+                    $('#allBody').html(result);
+                }
+            });
+        }
+
+        $(function () {
+            var curNavIndex = 0, mescrollArr = []
+            mescrollArr[0] = initMescroll("mescroll0", "dataList0");
+
+
+            function initMescroll(mescrollId, clearEmptyId) {
+                var mescroll = new MeScroll(mescrollId, {
+                    up: {
+                        callback: getListData, //上拉回调,此处可简写; 相当于 callback: function (page) { getListData(page); }
+                        noMoreSize: 4, //如果列表已无数据,可设置列表的总数量要大于半页才显示无更多数据;避免列表数据过少(比如只有一条数据),显示无更多数据会不好看; 默认5
+                        empty: {
+                            tip: "暂无相关数据~"
+                        },
+                        clearEmptyId: clearEmptyId, //相当于同时设置了clearId和empty.warpId; 简化写法;默认null
+                        toTop: { //配置回到顶部按钮
+                            src: "../static/img/mescroll-totop.png", //默认滚动到1000px显示,可配置offset修改
+                            //offset : 1000
+                        }
+                    }
+                });
+                return mescroll;
+            }
+
+            function getListData(page) {
+                var dataIndex = curNavIndex;
+                getListDataFromNet(dataIndex, page.num, page.size, function (pageData) {
+                    mescrollArr[dataIndex].endSuccess(pageData.length);
+
+                    //设置列表数据
+                    setListData(pageData, dataIndex);
+                }, function () {
+                    mescrollArr[dataIndex].endErr();
+                });
+            }
+
+            function setListData(pageData, dataIndex) {
+                var listDom = document.getElementById("dataList" + dataIndex);
+                for (var i = 0; i < pageData.length; i++) {
+                    var random = new Date().getTime()
+                    var pd = pageData[i];
+                    if (pd.TitleImgSrc == '') {
+                        pd.TitleImgSrc = '../static/img/pic_default_info_list.png'
+                    }
+
+                    if(pd.Origin == ''){
+                        var str = '<div class="detail"  ><a class="" href="../info/' + pd.ArticleId + '"><div class="img">'
+                                + '<img src="' + pd.TitleImgSrc + '" alt="" onerror="imgError()"></div>'
+                                + '<div  class="title"><div class=content>' + pd.Title + '</div><div class="other">' +
+                                '<div><span id="origin' + random + '" class="orgin"></span><span class=views>' + pd.OriginalTitle + '阅读</span>' +
+                                '<span class="date">' + pd.OriginalAuthor + '</span></div>'
+                                + '</div></div></div></a>'
+                    }else{
+                        var str = '<div class="detail"  ><a class="" href="../info/' + pd.ArticleId + '"><div class="img">'
+                                + '<img src="' + pd.TitleImgSrc + '" alt="" onerror="imgError()"></div>'
+                                + '<div  class="title"><div class=content>' + pd.Title + '</div><div class="other">' +
+                                '<div><span id="origin' + random + '" class="orgin">'
+                                + pd.Origin + '</span><span class=views><span >｜</span>' + pd.OriginalTitle + '阅读</span>' +
+                                '<span class="date">' + pd.OriginalAuthor + '</span></div>'
+                                + '</div></div></div></a>'
+                    }
+
+                    var liDom = document.createElement("li");
+                    liDom.innerHTML = str;
+                    listDom.appendChild(liDom);
+                    var origin = $('#origin' + random)
+                    var diff = origin.parents('.other').width() * 0.4
+                    //var diff = $('.other').eq(i).width()-$('.views').eq(i).width()-$('.date').eq(i).width()
+                    var scale = diff / origin.width()
+                    if (scale < 1) {
+                        origin[0].style.webkitTransform = ' scale(' + scale + ')'
+                    } else {
+                        origin.next()[0].style.marginLeft = origin.width() + 'px'
+                    }
+                }
+            }
+
+            function getListDataFromNet(curNavIndex, pageNum, pageSize, successCallback, errorCallback) {
+                setTimeout(function () {
+                    $.ajax({
+                        type: 'GET',
+                        headers:{
+                            "Key":interfaceKey,
+                            "Secret":interfaceSecret,
+                            "InterNum":interNum
+                        },
+                        //url: '../list/{{.}}?pageSize=20' + '&page=' + pageNum ,
+                        url: '../refresh-notices?pageSize=20' + '&page=' + pageNum + '&column=' + {{.col}},
+                        dataType: 'json',
+                        success: function (data) {
+                            data = data.Object ? data.Object : []
+                            successCallback(data);
+                        },
+                        error: errorCallback
+                    });
+                }, 500)
+            }
+        })
+    </script>
+
+</body>
+</html>

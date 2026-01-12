@@ -1,0 +1,148 @@
+
+body{
+}
+input{
+    width: 55px;
+}
+.tabs {
+    font-size: 0;
+}
+.nameclass{
+    font-size: 18px;
+    color: #666666;
+    position: absolute;
+    top:-2px;
+    margin-left: -10px;
+}
+
+::-webkit-scrollbar/*移动端浏览器隐藏滚动条*/
+{
+    display: none
+}
+.split-line {
+    height: 8px;
+    background-color: #f0f0f8;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.chart-line {
+    border-bottom: 1px solid #e5e5e5;
+    height: 0;
+    margin: 0px 0px 14px -12px;
+}
+
+.grid-info {
+    display: none;
+    margin: 14px 0;
+    position: relative;
+}
+.grid-info-show {
+   display: block;
+}
+
+.grid-info table {
+    box-sizing: border-box;
+    table-layout: fixed;
+}
+
+.grid-info table th,.grid-info table td{
+    height: 30px;
+    font-size: 15px;
+    border: 0;
+    box-sizing: border-box;
+    color: black;
+}
+.rank-table table th, .rank-table table td{
+    background-color: #f0f0f8;
+}
+.grid-info .text-td{
+    width: 27%;
+    text-align: center;
+}
+.grid-info .variety-name{
+    width: 27%;
+    text-align: center;
+    color: #666666;
+}
+.grid-info .member-name{
+    width: 27%;
+    text-align: center;
+    font-size: 17px;
+}
+.grid-info .text-date-td{
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.grid-info .num-td{
+    text-align: right;
+    min-width: 100px;
+    padding-right: 10px;
+}
+.grid-info .num-td-future{
+    text-align: right;
+    min-width: 100px;
+    padding-right: 10px;
+}
+.grid-info .futures-option{
+    border-right: 3px solid #f0f0f8;
+    color: red;
+    text-align: center;
+    font-size: 16px;
+    width: 60px;
+}
+.grid-info .name-class{
+    text-align: center;
+    font-size: 16px;
+    width: 70px;
+}
+.grid-info .index-name{
+    text-align: center;
+    color: #666666;
+}
+.money-flow{
+    width:50%;
+    height:200px;
+    display: inline-block;
+    border-top: 1px solid #E7E7E9;
+}
+.more-btn{
+    margin-bottom: 20px;
+    text-align: center;
+}
+.more-btn span{
+    font-size: 15px;
+    color: #1279a0;
+}
+.more-btn i {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 9px 5px;
+    width: 9px;
+    display: inline-block;
+    height: 5px;
+    vertical-align: middle;
+}
+
+.item-title{
+    line-height: 22px;
+    font-size: 0;
+    margin-bottom: -7px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-left: 10px;
+}
+.item-title .item-title-flag,.item-title .item-title-name{
+    display: inline-block;
+    position: relative;
+}
+.item-title-flag{
+    border:2px solid #20a0ff;
+    width: 0px;
+    height: 10px;
+}
+.item-title-name{
+    font-size: 17px;
+    left: 10px;
+    color: black;
+}

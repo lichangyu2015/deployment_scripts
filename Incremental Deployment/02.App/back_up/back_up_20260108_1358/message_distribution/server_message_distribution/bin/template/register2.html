@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>{{.CompanyName}}</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/css/business.css" rel="stylesheet">
+    <script type="text/javascript" src="/static/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="/static/custom/setting.js"></script>
+    <script type="text/javascript" src="/static/custom/jsencrypt.js"></script>
+    <script type="text/javascript" src="/static/business.js"></script>
+</head>
+<body>
+<div class="container">
+    <h2 class="title page-title"><b>{{.Title}}</b></h2>
+    <div class="register-container">
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <label for="identityLabel">身份证:</label>
+                <input type="text" id="identityLabel" name="identityLabel" value="{{.IdentityText}}" readonly class="disabled">
+            </div>
+
+            <div class="form-group">
+                <label for="name">姓名:</label>
+                <input type="text" id="name" name="name" value="{{.Name}}" readonly class="disabled">
+            </div>
+
+            <div class="form-group">
+                <label for="identityNum">身份证号:</label>
+                <input type="text" id="identityNum" name="identityNum" value="{{.IDNumber}}" readonly class="disabled">
+            </div>
+        </form>
+        <!-- 创建一个按钮 -->
+        <button type="button" onclick="redirectToSite()">下一步</button>
+        <br><br>
+    </div>
+    <div class="card-footer">
+        <span style="color: #A9A9A9">{{.FilingName}}</span>
+        <a href="{{.FilingUrl}}" target="_blank" style="color: #A9A9A9;font-size: 13px">{{.FilingNo}}</a>
+    </div>
+</div>
+</body>
+<style>
+    button {
+        margin-top: 40px;
+        color: white;
+        background-color: #57a9fa;
+        opacity: 100%;
+        border-color: #57a9fa;
+        border-radius: .25rem;
+    }
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+    }
+    .register-container {
+        position: relative;
+        margin: 2rem auto;
+        font-size: 13px;
+    }
+
+    .form-group {
+        width: 100%;
+        max-width: 600px;
+        margin-bottom: 10px;
+    }
+    label {
+        display: block;
+        margin-bottom: 5px;
+    }
+    select, input, button {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+    .card-footer {
+        position: fixed;
+        right: 25px;
+        left: 25px;
+        bottom: 15px;
+        background-color: #595959;
+        color: white;
+        /*width: 100%;*/
+        font-size: 13px;
+    }
+    .card-footer:last-child {
+        border-radius: unset;
+    }
+    .disabled {
+        border-radius: .25rem;
+        border-color: #e9ecef;
+        background-color: #e9ecef;
+        color: #757575;
+    }
+    @media (min-aspect-ratio: 13/20) {
+        .card-footer {
+            display: none;
+        }
+    }
+    @media (max-width: 600px) {
+        body {
+            padding: 10px;
+        }
+        .form-group {
+            max-width: none;
+        }
+        select, input, button {
+            font-size: 13px;
+        }
+    }
+</style>
+
+<script>
+    function redirectToSite() {
+        let url = "{{.Url}}";
+        console.log("The URL is:", url);
+        window.location.href = url;
+    }
+</script>
+</html>

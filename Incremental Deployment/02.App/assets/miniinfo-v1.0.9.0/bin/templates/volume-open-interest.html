@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>持仓排名</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/volume.css">
+    <link rel="stylesheet" href="../static/script/calendar/LCalendar.css">
+    <link rel="stylesheet" href="../static/script/exchange/LArea.css">
+</head>
+<body onload="renderChart()">
+<div class="tabs">
+{{if eq .indexSelected "0"}}
+    <div class="tab tab-var checked">成交量</div>
+    <div class="tab tab-var">持买单量</div>
+    <div class="tab tab-var">持卖单量</div>
+{{else if eq .indexSelected "1"}}
+    <div class="tab tab-var">成交量</div>
+    <div class="tab tab-var checked">持买单量</div>
+    <div class="tab tab-var">持卖单量</div>
+{{else if eq .indexSelected "2"}}
+    <div class="tab tab-var">成交量</div>
+    <div class="tab tab-var">持买单量</div>
+    <div class="tab tab-var checked">持卖单量</div>
+{{end}}
+</div>
+
+<div class="exchange-time">
+    <div class="exchange">
+        <div class="name">交易所</div>
+        <div class="detail over">
+        {{$exchangeNum := .exchangeSelected}}
+        {{if eq $exchangeNum "1"}}
+            <input id="exchange-select" value="大商所" type="text" readonly="readonly"></input>
+        {{else if eq $exchangeNum "2"}}
+            <input id="exchange-select" value="上期所" type="text" readonly="readonly"></input>
+        {{else if eq $exchangeNum "3"}}
+            <input id="exchange-select" value="郑商所" type="text" readonly="readonly"></input>
+        {{else if eq $exchangeNum "4"}}
+            <input id="exchange-select" value="中金所" type="text" readonly="readonly"></input>
+        {{end}}
+        </div>
+    </div>
+    <div class="time">
+        <div class="name">日期</div>
+        <div class="detail over">
+            <div id="curr_date">{{.dateSelected}}</div>
+        </div>
+    </div>
+</div>
+<div class="load" style="width:calc(100vw - 24px);" action="../../report/volume-open-interest">
+    <div>
+        <div class="split-line"></div><!--空格线-->
+        <div id="dataInvalidShow" style="text-align: center;margin: 140px auto;width: 50%; display: none">
+            <img src="../static/img/fut-exp-empty.png" style="width: 100%" alt="">
+        </div>
+        <div id="dataValidShow" style="display:block;">
+        <div  class="chart">
+            <div class="tabs over-variety">
+                <span id="mask-left"></span>
+            {{$specie := .specieSelected}}
+            {{range $i,$v := .varietyName}}
+            {{if (eq $i $specie)}}
+                <span class="variety chart-var selected">{{$v}}</span>
+            {{else}}
+                <span class="variety chart-var">{{$v}}</span>
+            {{end}}
+            {{end}}
+                <span id="mask-right" class="transparent-right"></span>
+            </div>
+        </div>
+        <!--期货公司饼图-->
+        <div class="chart" id="chartClick">
+            <div class="chart-line"></div>
+            <div id="member_rank" style="width:calc(100vw - 24px);height: 300px"></div>
+        </div>
+        <!--会员排名-->
+        <div class="chart">
+            <div  class="grid-info grid-info-show">
+                <table style="width: 100%">
+                    <thead>
+                    <th>排名</th>
+                    <th>会员简称</th>
+                    {{if eq .indexSelected "0"}}
+                    <th>成交量</th>
+                    {{else if eq .indexSelected "1"}}
+                    <th>持买单量</th>
+                    {{else if eq .indexSelected "2"}}
+                    <th>持卖单量</th>
+                    {{end}}
+                    <th>增减</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$v:= .listData}}
+                    <tr>
+                        <td class="ranknb-td">{{.rankNum}}</td>
+                        <td class="text-td" onclick="_ToJump({{.MemName}})">{{.MemName}}</td>
+                        <td class="num-td">{{.numTab}}</td>
+                        <td class="num-td inc-dec">{{.regulationNum}}</td>
+                    </tr>
+                    {{end}}
+                    </tbody>
+                </table>
+                <div class="info">统计单位 （手）</div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/echarts.common.min.js"></script>
+<script src="../static/script/calendar/LCalendar.js"></script>
+<script src="../static/script/exchange/LArea.js"></script>
+<script>
+    var isAuth = {{.isAuth}}
+    var index= {{.indexSelected}};
+    var exchange ={{.exchangeSelected}};
+    var tradeDate={{.dateSelected}};
+    var valid={{.valid}}
+    var specieList={{.varietyName}}
+    var exchangeToIndex=new Map([["1",0],["3",1],["2",2],["4",3]])
+    var selectedIndex;
+    /*根据后台返回的数据判断是否正常显示页面*/
+    if(valid) {
+        document.getElementById("dataInvalidShow").style.display = "none";
+        document.getElementById("dataValidShow").style.display = "block";
+        var specie ={{.specieSelected}};
+        var left ={{.leftScroll}};
+
+        /*品种选择条框的滤镜效果*/
+        $.each($('.over-variety'), function (indexX, obj) {
+            var curr = $(obj)
+            var maskL = curr.parent().find('#mask-left');
+            var maskR = curr.parent().find('#mask-right');
+            curr.on('click', function () {
+                var diff = curr[0].scrollWidth - curr.width()
+                left = curr.scrollLeft()
+                if (left == 0) {
+                    maskR.addClass('transparent-right');
+                    /*右侧显示*/
+                    if (maskL.hasClass('transparent-left')) {
+                        maskL.removeClass('transparent-left');
+                        /*左侧消失*/
+                    }
+                }
+                else if (Math.abs(left - diff) == 0) {
+                    maskL.addClass('transparent-left');
+                    /*左侧显示*/
+                    if (maskR.hasClass('transparent-right')) {
+                        maskR.removeClass('transparent-right');
+                        /*右侧消失*/
+                    }
+                }
+                else {
+                    maskL.addClass('transparent-left');
+                    /*左侧显示*/
+                    maskR.addClass('transparent-right');
+                    /*右侧显示*/
+                }
+                if (selectedIndex != undefined || !isNaN(selectedIndex)) {
+                    window.location.href = '/report/volume-open-interest' + '?index=' + index + '&' + 'exchange=' + exchange + '&' + 'tradeDate=' + tradeDate + '&' + 'specie=' + selectedIndex + '&' + 'left=' + left;
+                }
+            })
+
+        })
+        /*品种选中显示，页面刷新*/
+        $('.chart-var').on('click', function () {
+            var curr = $(this)
+            curr.addClass('selected').siblings().removeClass('selected')
+            //var value=$('.selected')
+            selectedIndex = $(this).index() -1;
+
+        })
+        /*控制品种被选中时显示位置*/
+        calScrollPosition();
+
+        function calScrollPosition()//显示在可视区域中间位置
+        {
+
+            $('.over-variety').scrollLeft(left);
+        }
+
+        /* function calScrollPosition()//显示在可视区域中间位置
+         {
+             var ele=document.querySelector('.selected')
+             var left=ele.offsetLeft;
+             if(left>260)
+             {
+                 $('.over-variety').scrollLeft(left-150);//
+             }
+         }*/
+        /*增减值正负颜色控制*/
+        var incDecValue = document.getElementsByClassName("inc-dec");
+        for (var i = 0; i < incDecValue.length; i++) {
+            var num = Number(incDecValue[i].innerHTML);
+            if (num > 0) {
+                incDecValue[i].style.color = 'red';
+                incDecValue[i].innerHTML = "+" + num;
+            } else if (num < 0) {
+                incDecValue[i].style.color = 'green';
+            }
+            else {
+
+            }
+        }
+        /*列表中数据千分位显示*/
+        var nodes = document.getElementsByClassName("num-td");
+        $.map(nodes, function (item, index) {
+            var result = '';
+            var content = item.innerHTML;
+            while ((content.length > 3 && content[0] !== '-' && content[0] !== '+') ||
+            (content.length > 4 && (content[0] !== '-' || content[0] !== '+'))) {
+                result = ',' + content.slice(-3) + result;
+                content = content.slice(0, content.length - 3);
+            }
+            if (content) {
+                result = content + result;
+            }
+            item.innerHTML = result;
+        })
+
+        //判断是否为ios端访问
+        function IsIOS() {
+            if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        //判断是否为android端访问
+        function IsAndroid() {
+            if (/(Android|Adr)/i.test(navigator.userAgent)) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        //席位分析
+        function _ToJump(company) {
+            var link = '/report/seat-analysis' + '?index=' + 0 + '&' + 'company=' + company + '&' + 'tradeDate=' + tradeDate + '&' + 'specie=' + 0;
+
+            if (IsIOS()) {
+                //window.location.href = link;
+                LinkToDfitcNativeFunction("9903","席位分析",link);
+            } else if (IsAndroid()) {
+                window.smartinfo.LinkToDfitcNativeFunction("9903","席位分析",link);
+            }
+        }
+        /*点击会员单位，制作一个超链接*/
+
+        var indexSelected = 0;
+        var memberRank = echarts.init(document.getElementById("member_rank"));
+        var renderChart = function () {
+            var pieData ={{.pieList}};
+            var pieDataArray = pieData.datas;
+            /*会员公司排名饼图显示*/
+
+            var memberRankOpt = {
+                tootip: {
+                    trigger: 'item',
+                    show: false,
+                },
+                color:['#528be5','#3866af','#274575','#c33c3a','#ec6e6c','#f09333','#b39a37','#89762b','#3c9235','#689e7f','#ba379a','#8137ba'],
+                legend: {
+                    width: 300, /*如何保证图例是居中的*/
+                    left: 'center',
+                    right: 'center',
+                    bottom: '5%',
+                    itemWidth: 12,
+                    itemHeight: 12,
+                    itemHeight: 12,
+                    itemGap: 12,
+                    data:
+                            $.map(pieData["names"], function (item, index) {
+                                return {name: item, icon: 'circle'};
+                            }),
+                },
+                series: {
+                    type: 'pie',
+                    radius: ['40%', '60%'],
+                    center: ['50%', '35%'],
+                    avoidLabelOverlap: false,
+                    label: {
+                        normal: {
+                            show: false,
+                            position: 'center'
+                        },
+                        emphasis: {
+                            formatter: '{b}\n{c}%',
+                            show: true,
+                            textStyle: {
+                                fontSize: '15',
+                                fontWeight: 'normal'
+                            }
+                        }
+                    },
+                    itemStyle: {
+                        borderColor: '#f7f7ff',
+                        borderWidth: 1
+                    },
+                    data: pieData["datas"]
+                }
+            };
+            memberRank.setOption(memberRankOpt);
+            /*默认显示tab数最大的会员*/
+            memberRank.dispatchAction(
+                    {
+                        type: 'highlight',
+                        name: pieData["names"][0]
+                    }
+            );
+            memberRank.dispatchAction(
+                    {
+                        type: 'showTip',
+                        seriesIndex: 0,
+                        name: pieData["names"][0]
+                    }
+            );
+            /*只显示新点击的会员，防止与默认显示的会员重合*/
+            var nameCurrent=''
+            memberRank.on('mouseover',function (params) {
+                var name=params.name
+                if(params)
+                {
+                    var name=params.name;
+                   memberRank.dispatchAction({
+                        type:'downplay',
+                    });
+                    memberRank.dispatchAction({
+                        type:'highlight',
+                        name:name
+                    });
+                    nameCurrent=name;
+                    for(var i=0;i<pieDataArray.length;i++){
+                        if(pieDataArray[i].name == name){
+                            indexSelected = i;
+                        }
+                    }
+                }
+            });
+            memberRank.getZr().on('mouseup',function (event) {
+               if(!event.target){
+                   memberRank.dispatchAction({
+                       type:'highlight',
+                       dataIndex:indexSelected
+                   });
+               }else if(event.offsetY>200) {
+                    memberRank.dispatchAction({
+                        type:'downplay',
+                    });
+                    memberRank.dispatchAction({
+                        type:'highlight',
+                        dataIndex:indexSelected
+                    });
+                }
+           });
+            memberRank.on('legendselectchanged',function(obj){
+                var selected = obj.selected;
+                var legend = obj.name;
+                var pieData={{.pieList}};
+                var pieDataArray = pieData.datas;
+                Object.keys(selected).forEach(function(key){
+                    if(key == legend && selected[key] == true){
+                        for(var i=0;i<pieDataArray.length;i++){
+                            if(pieDataArray[i].name == legend){
+                                indexSelected = i;
+                            }
+                        }
+                        triggerAction('legendselectchanged',selected);
+                    }else if(key == legend && selected[key] == false){
+                        var arrName = [];
+                        Object.keys(selected).forEach(function(key){
+                            if(selected[key] == true && key!="其他"){
+                                arrName.push(key);
+                            }
+                        });
+                        indexSelected = maxNum(pieDataArray,arrName);
+                        triggerAction('legendselectchanged',selected);
+                    }
+                });
+
+            });
+        }
+    }
+    else
+    {
+        document.getElementById("dataInvalidShow").style.display="block";
+        document.getElementById("dataValidShow").style.display="none";
+        var renderChart=function(){};
+    }
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+
+
+    var triggerAction = function (action, selected) {
+        var pieData={{.pieList}};
+        memberRank.dispatchAction({
+            type:'downplay',
+        });
+        memberRank.dispatchAction({
+            type:'highlight',
+            dataIndex:indexSelected,
+        });
+        memberRank.getZr().on('mouseup',function (event) {
+            if(!event.target){
+                memberRank.dispatchAction({
+                    type:'highlight',
+                    dataIndex:indexSelected
+                });
+            }
+        })
+    }
+
+    function maxNum(array,arrName) {
+        var arrTemp=[];
+        for(var i=0;i<array.length;i++){
+            for(var j=0;j<arrName.length;j++){
+                if(array[i].name==arrName[j]){
+                    arrTemp.push(array[i].value);
+                }
+            }
+        }
+        var max = Math.max.apply(Math,arrTemp);
+        var ind;
+        for(var i=0;i<array.length-1;i++){
+            if(array[i].value == max){
+                //name = array[i].name;
+                ind = i;
+            }
+        }
+        return ind;
+    };
+
+    /*点击选择成交量/持买/持卖，变色和刷新页面*/
+    $('.tab-var').on('click', function (e) {
+        index=$(this).index();
+        window.location.href='/report/volume-open-interest'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDate='+tradeDate+'&'+'specie='+ specie+'&'+'left='+left;
+    })
+    /*交易所显示控件*/
+    var exchangeList=[
+        [
+            {
+                "text":"大商所",/*选择列表中显示的内容*/
+                "value":"大商所"/*交易所显示框中显示的内容*/
+            },
+            {
+                "text":"郑商所",
+                "value":"郑商所"
+            },
+            {
+                "text":" 上期所",
+                "value":"上期所"
+            },
+            {
+                "text":" 中金所",
+                "value":"中金所"
+            }
+        ],
+    ];
+
+    var exchangeSelector=new LArea();
+    exchangeSelector.init({
+        'trigger':"#exchange-select",
+        'valueTo':"#exchange-select",
+        'type':2,
+        'keys':{
+            id:'value',
+            name:'text'
+        },
+        'data':exchangeList
+    });
+    exchangeSelector.value=[exchangeToIndex.get(exchange)];
+
+    /*选择交易所刷新页面*/
+    $("#exchange-select").on('click',function (e) {
+        $(".larea_finish").on('touchend',function (e) {
+            var node=exchangeSelector.valueTo.value;
+            switch (node){
+                case "大商所":
+                {
+                    exchange=1;
+                    break;
+                }
+
+                case "郑商所":
+                {
+                    exchange=3;
+                    break;
+                }
+
+                case "上期所":
+                {
+                    exchange=2;
+                    break;
+                }
+                case "中金所":
+                {
+                    exchange=4;
+                    break;
+                }
+            }
+            if(valid)
+            {
+                window.location.href='/report/volume-open-interest'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDate='+tradeDate+'&'+'specie='+ specieList[0];
+            }
+            else {
+                window.location.href='/report/volume-open-interest'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDate='+tradeDate+'&'+'specie='+ specie;
+            }
+        })
+
+    })
+
+    /*日历显示控件*/
+    var calendar = new LCalendar();
+    calendar.init({
+        'trigger': '#curr_date',
+        'type': 'date',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+        },
+        /*选择日期刷新页面*/
+        onSelected: function (val) {
+            if (tradeDate == val) {
+                return
+            }
+            if(valid){
+                window.location.href='/report/volume-open-interest'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDate='+val +'&'+'specie='+ specieList[0];
+            }
+            else{
+                window.location.href='/report/volume-open-interest'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDate='+val +'&'+'specie='+ specie;
+            }
+
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+        },
+        maxDate:{{.maxDate}}
+    })
+</script>
+</body>
+</html>

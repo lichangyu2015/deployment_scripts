@@ -1,0 +1,121 @@
+[0;34m[INFO][0m 加载配置文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/hosts.ini
+[0;32m[SUCCESS][0m 配置文件加载成功
+[0;34m[INFO][0m 源文件路径: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets
+[0;34m[INFO][0m 日志文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/log/deploy_app_20260109181238.log
+[0;32m[SUCCESS][0m 已选择：全量部署
+
+[1;33m┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓[0m
+[1;33m┃[0m  检测到安装目录 /home/dfitc/xone-mtp/server_mini 已有文件：
+[1;33m┃[0m
+[1;33m┃[0m    control_script
+[1;33m┃[0m    minimanage
+[1;33m┃[0m    message_distribution
+[1;33m┃[0m    minitrade
+[1;33m┃[0m    message_manage_server
+[1;33m┃[0m    collection
+[1;33m┃[0m    miniinfo
+[1;33m┃[0m    nginx
+[1;33m┃[0m
+[1;33m┃[0m  全量部署将删除现有文件，是否继续？
+[1;33m┃[0m
+[1;33m┃[0m  输入 'yes' 继续，输入其他任意字符退出部署：
+[1;33m┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛[0m
+[0;34m您的选择: [0m
+[0;34m================================================================[0m
+[0;34m[INFO][0m 部署任务初始化完成，准备执行...
+[0;34m----------------------------------------------------------------[0m
+[0;34m[INFO][0m 配置文件: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/hosts.ini
+[0;34m[INFO][0m 部署模式: full
+[0;34m[INFO][0m 系统架构: x86_64
+[0;34m[INFO][0m 操作系统: linux
+[0;34m[INFO][0m 日志路径: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/log/deploy_app_20260109181238.log
+[0;34m================================================================[0m
+
+[0;34m[INFO][0m 清空安装目录: /home/dfitc/xone-mtp/server_mini
+[0;32m[SUCCESS][0m 基础目录准备完成: /home/dfitc/xone-mtp/server_mini
+[0;34m[INFO][0m 查找组件目录...
+[0;34m[INFO][0m 源文件目录: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets
+[0;34m[INFO][0m 启用的组件: message_manage_server, miniinfo, minimanage, message_distribution, control_script, collection, nginx, simulateTrade
+[0;32m[SUCCESS][0m 找到组件 message_manage_server: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/message_manage_server
+[0;32m[SUCCESS][0m 找到组件 miniinfo: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/miniinfo-v1.0.9.0
+[0;32m[SUCCESS][0m 找到组件 minimanage: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/minimanage-v1.0.9.0
+[0;32m[SUCCESS][0m 找到组件 message_distribution: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/message_distribution
+[0;34m[INFO][0m 未找到目录，优先处理 app 内 control_script 压缩包 /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/app/control_script.zip
+[0;32m[SUCCESS][0m 解压完成: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/single
+[0;32m[SUCCESS][0m 找到组件 control_script: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/single
+[0;32m[SUCCESS][0m 找到组件 collection: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/collection
+[0;32m[SUCCESS][0m 找到组件 nginx: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/nginx
+[0;32m[SUCCESS][0m 找到组件 simulateTrade: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/assets/simulateTrade
+[0;34m[INFO][0m 开始部署组件...
+
+[0;34m[INFO][0m 复制组件文件到安装目录: /home/dfitc/xone-mtp/server_mini/message_manage_server
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/message_manage_server
+[message_manage_server] 2026-01-09 18:12:41,414 INFO: 第24行 原始: db_url_username = "FhDfhoQ3/n9OzVjLfO53GQ=="
+[message_manage_server] 2026-01-09 18:12:41,415 INFO: 第24行 用户名替换后: db_url_username = "33333encrypt_db_user_temp"
+[message_manage_server] 2026-01-09 18:12:41,415 INFO: 第25行 原始: db_url_password ="m8lv+8SRlUGu1W5mjarPRg=="
+[message_manage_server] 2026-01-09 18:12:41,415 INFO: 第25行 密码替换后: db_url_password ="1m8v+8SRUGu1W5miarPR"
+[message_manage_server] 2026-01-09 18:12:41,416 INFO: 数据库用户名和密码替换完成: /home/dfitc/xone-mtp/server_mini/message_manage_server/message_server/conf/mainframe.toml
+[0;32m[SUCCESS][0m message_manage_server 配置替换完成
+
+[0;34m[INFO][0m 复制组件文件到安装目录: /home/dfitc/xone-mtp/server_mini/miniinfo
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/miniinfo
+[message_manage_server] 2026-01-09 18:12:50,810 INFO: 第38行 原始: db_url="root:password%@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:50,810 INFO: 第38行 用户名替换后: db_url="22222db_us222er_temp:password%@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:50,811 INFO: 第38行 密码替换后: db_url="22222db_us222er_temp:1111%@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:50,811 INFO: 第38行 最终替换后: db_url="22222db_us222er_temp:1111%@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:50,811 INFO: 第43行 原始: xone_db_url="root:password@tcp(127.0.0.1:3306)/xone_boss?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:50,811 INFO: 第43行 用户名替换后: xone_db_url="22222db_us222er_temp:password@tcp(127.0.0.1:3306)/xone_boss?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:50,811 INFO: 第43行 密码替换后: xone_db_url="22222db_us222er_temp:1111@tcp(127.0.0.1:3306)/xone_boss?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:50,811 INFO: 第43行 最终替换后: xone_db_url="22222db_us222er_temp:1111@tcp(127.0.0.1:3306)/xone_boss?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:50,811 INFO: 第89行 设置 sign_url_prefix 为: /home/dfitc/xone-mtp/server_mini/miniinfo/bin
+[message_manage_server] 2026-01-09 18:12:50,812 INFO: 第141行 设置 mini_server_path 为: /home/dfitc/xone-mtp/server_mini/miniinfo/bin
+[message_manage_server] 2026-01-09 18:12:50,812 INFO: 第207行 设置 pem_path 为: /home/dfitc/xone-mtp/server_mini/miniinfo/bin/public-key.pem
+[message_manage_server] 2026-01-09 18:12:50,812 INFO: 数据库用户名和密码替换完成: /home/dfitc/xone-mtp/server_mini/miniinfo/conf/mini_info.toml
+[0;32m[SUCCESS][0m miniinfo 配置替换完成
+
+[0;34m[INFO][0m 复制组件文件到安装目录: /home/dfitc/xone-mtp/server_mini/minimanage
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/minimanage
+[message_manage_server] 2026-01-09 18:12:55,718 INFO: 第47行 原始: db_url="root:password@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:55,718 INFO: 第47行 用户名替换后: db_url="22222db_us222er_temp:password@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:55,718 INFO: 第47行 密码替换后: db_url="22222db_us222er_temp:1111@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:55,719 INFO: 第47行 最终替换后: db_url="22222db_us222er_temp:1111@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:55,719 INFO: 第57行 设置 dir 为: /home/dfitc/xone-mtp/db_backup
+[message_manage_server] 2026-01-09 18:12:55,719 INFO: 第62行 设置 upload_dir 为: /home/dfitc/xone-mtp/server_mini/miniinfo/bin
+[message_manage_server] 2026-01-09 18:12:55,719 INFO: 第283行 设置 mini_server_path 为: /home/dfitc/xone-mtp/server_mini/miniinfo/bin
+[message_manage_server] 2026-01-09 18:12:55,720 INFO: 数据库用户名和密码替换完成，并更新 dir/upload_dir/mini_server_path: /home/dfitc/xone-mtp/server_mini/minimanage/conf/mini_server.toml
+[0;32m[SUCCESS][0m minimanage 配置替换完成
+
+[0;34m[INFO][0m 复制组件文件到安装目录: /home/dfitc/xone-mtp/server_mini/message_distribution
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/message_distribution
+[0;34m[INFO][0m message_distribution 部署路径: /home/dfitc/xone-mtp/server_mini/message_distribution
+[0;32m[SUCCESS][0m message_distribution 配置替换完成
+
+[0;34m[INFO][0m 复制组件文件到安装目录: /home/dfitc/xone-mtp/server_mini/control_script
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/control_script
+[0;34m[INFO][0m control_script 部署路径: /home/dfitc/xone-mtp/server_mini/control_script
+[0;32m[SUCCESS][0m control_script 配置替换完成
+
+[0;34m[INFO][0m 复制组件文件到安装目录: /home/dfitc/xone-mtp/server_mini/collection
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/collection
+[message_manage_server] 2026-01-09 18:12:59,282 INFO: 第5行 原始: DbUrl        ="root:password@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:59,283 INFO: 第5行 最终替换后: DbUrl        ="22222db_us222er_temp:1111@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+[message_manage_server] 2026-01-09 18:12:59,283 INFO: 数据库用户名和密码替换完成: /home/dfitc/xone-mtp/server_mini/collection/conf/collection.toml
+[0;32m[SUCCESS][0m collection 配置替换完成
+
+[0;34m[INFO][0m 复制组件文件到安装目录: /home/dfitc/xone-mtp/server_mini/nginx
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/nginx
+[0;34m[INFO][0m nginx 部署路径: /home/dfitc/xone-mtp/server_mini/nginx
+[0;34m[INFO][0m 已为 sbin/nginx 设置执行权限
+[0;34m[INFO][0m 已更新 nginx.conf 中 2 处 location /file/ 的 root 为 /home/dfitc/xone-mtp/server_mini/miniinfo/bin
+[0;34m[INFO][0m 已将 .well-known/pki-validation/ 的 root 设为 /home/dfitc/xone-mtp/server_mini
+[0;34m[INFO][0m 已将 /minitrade 的 alias 设为 /home/dfitc/xone-mtp/server_mini/minitrade/simulateTrade/
+[0;32m[SUCCESS][0m nginx 配置替换完成
+
+[0;34m[INFO][0m 复制组件文件到安装目录: /home/dfitc/xone-mtp/server_mini/minitrade/simulateTrade
+[0;32m[SUCCESS][0m 组件文件复制完成: /home/dfitc/xone-mtp/server_mini/minitrade/simulateTrade
+[0;34m[INFO][0m simulateTrade 部署路径: /home/dfitc/xone-mtp/server_mini/minitrade/simulateTrade
+[0;32m[SUCCESS][0m simulateTrade 配置替换完成
+
+
+[0;32m[SUCCESS][0m ✅ 执行成功！
+[0;34m[INFO][0m 详细日志请查看: /mnt/c/Users/lichangyu/Desktop/12_ansible/Full Deployment/02.App/log/deploy_app_20260109181238.log

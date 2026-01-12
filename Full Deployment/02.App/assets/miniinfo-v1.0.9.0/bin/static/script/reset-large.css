@@ -1,0 +1,13 @@
+html,body,.content p,.content ul,.content ol,
+.content li,.content a,.content div,
+.content inout,.content dl,.content dt,
+.content dd,.content td,.content th,
+.content label,.content span,.content strong,.content em {
+    font-size: 19px !important;
+}
+.content{
+    line-height: 30px !important;
+}
+.content > p,.content > div,.content > br{
+    line-height: 30px !important;
+}

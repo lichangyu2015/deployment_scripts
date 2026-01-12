@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <title>极值筛选</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/extremum-filter.css">
+    <link rel="stylesheet" href="../static/script/calendar/LCalendar.css">
+    <link rel="stylesheet" href="../static/script/exchange/LArea.css">
+</head>
+<body>
+<div class="tabs">
+{{if eq .indexSelected "0"}}
+    <div class="tab tab-var checked">期货</div>
+    <div class="tab tab-var">期权</div>
+{{else if eq .indexSelected "1"}}
+    <div class="tab tab-var">期货</div>
+    <div class="tab tab-var checked">期权</div>
+{{end}}
+</div>
+<div>
+<div class="exchange-time">
+    <div class="exchange">
+        {{if eq .indexSelected "0"}}
+        <div class="name">交易所</div>
+        <div class="detail over" style="width: 100%;margin-left: 46px">
+        {{$exchangeNum := .exchangeSelected}}
+        {{if eq $exchangeNum "1"}}
+            <input id="exchange-select" value="大商所" type="text" readonly="readonly" style="width: 80px;">
+        {{else if eq $exchangeNum "2"}}
+            <input id="exchange-select" value="上期所" type="text" readonly="readonly" style="width: 80px;">
+        {{else if eq $exchangeNum "3"}}
+            <input id="exchange-select" value="郑商所" type="text" readonly="readonly" style="width: 80px;">
+        {{else if eq $exchangeNum "4"}}
+            <input id="exchange-select" value="中金所" type="text" readonly="readonly" style="width: 80px;">
+        {{else if eq $exchangeNum "6"}}
+            <input id="exchange-select" value="能源中心" type="text" readonly="readonly" style="width: 80px;">
+        {{end}}
+        </div>
+        {{else if eq .indexSelected "1"}}
+            <div class="name">期权品种</div>
+            <div class="detail over" style="width: 100%;margin-left: 60px">
+            {{$optionName := .optionSelected}}
+            {{if eq $optionName "m"}}
+                <input id="option-select" value="豆粕" type="text" readonly="readonly" style="width: 50px;">
+            {{else if eq $optionName "SR"}}
+                <input id="option-select" value="白糖" type="text" readonly="readonly" style="width: 50px;">
+            {{else if eq $optionName "cu"}}
+                <input id="option-select" value="沪铜" type="text" readonly="readonly" style="width: 50px;">
+            {{else if eq $optionName "c"}}
+                <input id="option-select" value="玉米" type="text" readonly="readonly" style="width: 50px;">
+            {{else if eq $optionName "CF"}}
+                <input id="option-select" value="棉花" type="text" readonly="readonly" style="width: 50px;">
+            {{else if eq $optionName "ru"}}
+                <input id="option-select" value="橡胶" type="text" readonly="readonly" style="width: 50px;">
+            {{end}}
+            </div>
+        {{end}}
+    </div>
+
+    <div style="float: right;">
+        <div class="time" style="margin-right: 20px;">
+        {{/*<div class="nameclass" style="margin-left: -28px;" >日期</div>*/}}
+            <div class="detail over">
+                <div id="curr_date_begin">{{.dateSelectedBegin}}</div>
+            </div>
+        </div>
+
+        <div class="time" style="float: right;" >
+            <div class="nameclass" style="margin-left: -15px;font-size: 18px;">~</div>
+            <div class="detail over">
+                <div id="curr_date_end">{{.dateSelectedEnd}}</div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+</div>
+</div>
+<div class="load" style="width:calc(100vw - 24px);" action="../../report/extremum-filter">
+    <div>
+        <div class="split-line"></div><!--空格线-->
+        <div id="dataInvalidShow" style="text-align: center;margin: 140px auto;width: 50%; display: none">
+            <img src="../static/img/fut-exp-empty.png" style="width: 100%" alt="">
+        </div>
+        <div id="dataValidShow" style="display:block;">
+        {{if eq .indexSelected "0" }}
+        <div  class="chart">
+            <div class="tabs over-variety">
+                <span id="mask-left"></span>
+            {{$specie := .specieSelected}}
+            {{range $i,$v := .varietyName}}
+            {{if (eq $i $specie)}}
+                <span class="variety chart-var selected">{{$v}}</span>
+            {{else}}
+                <span class="variety chart-var">{{$v}}</span>
+            {{end}}
+            {{end}}
+                <span id="mask-right" class="transparent-right"></span>
+            </div>
+        </div>
+        {{end}}
+            <div class="chart">
+                <div class="chart-line"></div>
+            </div>
+        <!--合约极值-->
+        <div class="item-title">
+        <div class="item-title-flag"></div>
+        <div class="item-title-name">成交量统计</div>
+        </div>
+
+        <div  class="grid-info grid-info-show volume-statistics">
+                    <div class="lock-col">
+                        <table >
+                            <thead>
+                            <th>合约号</th>
+                            </thead>
+                            <tbody>
+                            {{range $i,$v:= .VolumeData}}
+                            {{if le $i 4}}
+                            <tr>
+                                <td class="text-td">{{.ContractId}}</td>
+                            </tr>
+                            {{else}}
+                            <tr class="hide-tr-volume">
+                                <td class="text-td">{{.ContractId}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="oth-col">
+                        <table >
+                            <thead>
+                            <th>总成交量</th>
+                            <th>最小成交量</th>
+                            <th>出现日期</th>
+                            <th>最大成交量</th>
+                            <th>出现日期</th>
+                            <th>日均成交量</th>
+                            </thead>
+                            <tbody>
+                            {{range $i,$v:= .VolumeData}}
+                            {{if le $i 4}}
+                            <tr>
+                                <td class="num-td">{{.Total}}</td>
+                                <td class="num-td">{{.Low}}</td>
+                                <td class="text-date-td">{{.LowDate}}</td>
+                                <td class="num-td">{{.High}}</td>
+                                <td class="text-date-td">{{.HighDate}}</td>
+                                <td class="num-td">{{.Average}}</td>
+                            </tr>
+                            {{else}}
+                            <tr class="hide-tr-volume">
+                                <td class="num-td">{{.Total}}</td>
+                                <td class="num-td">{{.Low}}</td>
+                                <td class="text-date-td">{{.LowDate}}</td>
+                                <td class="num-td">{{.High}}</td>
+                                <td class="text-date-td">{{.HighDate}}</td>
+                                <td class="num-td">{{.Average}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scroll-tip"></div>
+                    <div class="scroll-tip-left" style="display: none;"></div>
+                </div>
+                <div id="volume" class="more-btn">
+                    <span>查看更多</span>
+                    <i></i>
+                </div>
+            <div class="spinner spinner-volume hide-spinner-volume">
+                <div class="bounce1"></div>
+                <div class="bounce2"></div>
+                <div class="bounce3"></div>
+            </div>
+
+            <div class="item-title">
+                <div class="item-title-flag"></div>
+                <div class="item-title-name">成交额统计</div>
+            </div>
+            <div class="chart">
+                <div  class="grid-info grid-info-show turnover-statistics">
+                    <div class="lock-col">
+                        <table >
+                            <thead>
+                            <th>合约号</th>
+                            </thead>
+                            <tbody>
+                            {{range $i,$v:= .TurnoverData}}
+                            {{if le $i 4}}
+                            <tr>
+                                <td class="text-td">{{.ContractId}}</td>
+                            </tr>
+                            {{else}}
+                            <tr class="hide-tr-turnover">
+                                <td class="text-td">{{.ContractId}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="oth-col">
+                        <table >
+                            <thead>
+                            <th>总成交额</th>
+                            <th>最小成交额</th>
+                            <th>出现日期</th>
+                            <th>最大成交额</th>
+                            <th>出现日期</th>
+                            <th>日均成交额</th>
+                            </thead>
+                            <tbody>
+                            {{range $i,$v:= .TurnoverData}}
+                            {{if le $i 4}}
+                            <tr>
+                                <td class="num-td">{{.Total}}</td>
+                                <td class="num-td">{{.Low}}</td>
+                                <td class="text-date-td">{{.LowDate}}</td>
+                                <td class="num-td">{{.High}}</td>
+                                <td class="text-date-td">{{.HighDate}}</td>
+                                <td class="num-td">{{.Average}}</td>
+                            </tr>
+                            {{else}}
+                            <tr class="hide-tr-turnover">
+                                <td class="num-td">{{.Total}}</td>
+                                <td class="num-td">{{.Low}}</td>
+                                <td class="text-date-td">{{.LowDate}}</td>
+                                <td class="num-td">{{.High}}</td>
+                                <td class="text-date-td">{{.HighDate}}</td>
+                                <td class="num-td">{{.Average}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scroll-tip"></div>
+                    <div class="scroll-tip-left" style="display: none;"></div>
+                </div>
+                <div id="turnover" class="more-btn">
+                    <span>查看更多</span>
+                    <i></i>
+                </div>
+                <div class="spinner spinner-turnover hide-spinner-turnover">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+            </div>
+
+            <div class="item-title">
+                <div class="item-title-flag"></div>
+                <div class="item-title-name">持仓量统计</div>
+            </div>
+            <div class="chart">
+                <div  class="grid-info grid-info-show openInterest-statistics">
+                    <div class="lock-col">
+                        <table >
+                            <thead>
+                            <th>合约号</th>
+                            </thead>
+                            <tbody>
+                            {{range $i,$v:= .OpenInterestData}}
+                            {{if le $i 4}}
+                            <tr>
+                                <td class="text-td">{{.ContractId}}</td>
+                            </tr>
+                            {{else}}
+                            <tr class="hide-tr-openInterest">
+                                <td class="text-td">{{.ContractId}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="oth-col">
+                        <table >
+                            <thead>
+                            <th>总持仓量</th>
+                            <th>最小持仓量</th>
+                            <th>出现日期</th>
+                            <th>最大持仓量</th>
+                            <th>出现日期</th>
+                            <th>日均持仓量</th>
+                            </thead>
+                            <tbody>
+                            {{range $i,$v:= .OpenInterestData}}
+                            {{if le $i 4}}
+                            <tr>
+                                <td class="num-td">{{.Total}}</td>
+                                <td class="num-td">{{.Low}}</td>
+                                <td class="text-date-td">{{.LowDate}}</td>
+                                <td class="num-td">{{.High}}</td>
+                                <td class="text-date-td">{{.HighDate}}</td>
+                                <td class="num-td">{{.Average}}</td>
+                            </tr>
+                            {{else}}
+                            <tr class="hide-tr-openInterest">
+                                <td class="num-td">{{.Total}}</td>
+                                <td class="num-td">{{.Low}}</td>
+                                <td class="text-date-td">{{.LowDate}}</td>
+                                <td class="num-td">{{.High}}</td>
+                                <td class="text-date-td">{{.HighDate}}</td>
+                                <td class="num-td">{{.Average}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scroll-tip"></div>
+                    <div class="scroll-tip-left" style="display: none;"></div>
+                </div>
+                <div id="openInterest" class="more-btn">
+                    <span>查看更多</span>
+                    <i></i>
+                </div>
+                <div class="spinner spinner-openInterest hide-spinner-openInterest">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+            </div>
+            <div class="item-title">
+                <div class="item-title-flag"></div>
+                <div class="item-title-name">价格统计</div>
+            </div>
+            <div class="chart">
+                <div  class="grid-info grid-info-show price-statistics">
+                    <div class="lock-col">
+                        <table >
+                            <thead>
+                            <th>合约号</th>
+                            </thead>
+                            <tbody>
+                            {{range $i,$v:= .PriceData}}
+                            {{if le $i 4}}
+                            <tr>
+                                <td class="text-td">{{.ContractId}}</td>
+                            </tr>
+                            {{else}}
+                            <tr class="hide-tr-price">
+                                <td class="text-td">{{.ContractId}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="oth-col">
+                        <table >
+                            <thead>
+                            <th>期初开盘价</th>
+                            <th>期末收盘价</th>
+                            <th>最低价</th>
+                            <th>出现日期</th>
+                            <th>最高价</th>
+                            <th>出现日期</th>
+                            <th>期末结算价</th>
+                            </thead>
+                            <tbody>
+                            {{range $i,$v:= .PriceData}}
+                            {{if le $i 4}}
+                            <tr>
+                                <td class="num-td" >{{.Open}}</td>
+                                <td class="num-td" >{{.Close}}</td>
+                                <td class="num-td" >{{.Low}}</td>
+                                <td class="text-date-td">{{.LowDate}}</td>
+                                <td class="num-td" >{{.High}}</td>
+                                <td class="text-date-td" >{{.HighDate}}</td>
+                                <td class="num-td" >{{.Settle}}</td>
+                            </tr>
+                            {{else}}
+                            <tr class="hide-tr-price">
+                                <td class="num-td" >{{.Open}}</td>
+                                <td class="num-td" >{{.Close}}</td>
+                                <td class="num-td" >{{.Low}}</td>
+                                <td class="text-date-td" >{{.LowDate}}</td>
+                                <td class="num-td" >{{.High}}</td>
+                                <td class="text-date-td" >{{.HighDate}}</td>
+                                <td class="num-td">{{.Settle}}</td>
+                            </tr>
+                            {{end}}
+                            {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scroll-tip"></div>
+                    <div class="scroll-tip-left" style="display: none;"></div>
+                </div>
+                <div id="price" class="more-btn">
+                    <span>查看更多</span>
+                    <i></i>
+                </div>
+                <div class="spinner spinner-price hide-spinner-price">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/echarts.common.min.js"></script>
+<script src="../static/script/calendar/LCalendar.js"></script>
+<script src="../static/script/exchange/LArea.js"></script>
+<script>
+    var interfaceKey = {{.Key}};
+    var interfaceSecret = {{.Secret}};
+    var interNum = {{.InterNum}};
+
+    var isAuth = {{.isAuth}}
+    var index= {{.indexSelected}};
+    var tradeDateBegin={{.dateSelectedBegin}};
+    var tradeDateEnd={{.dateSelectedEnd}};
+    var valid={{.valid}}
+    var optionToIndex=new Map([["m",0],["SR",1],["cu",2],["c",3],["CF",4],["ru",5]])
+    var selectedIndex;
+    if (index == '0'){//期货
+        var exchange ={{.exchangeSelected}};
+        var specieList={{.varietyName}}
+        var exchangeToIndex=new Map([["1",0],["3",1],["2",2],["4",3],["6",4]])//增加能源中心的对应关系
+        /*根据后台返回的数据判断是否正常显示页面*/
+        if(valid) {
+            document.getElementById("dataInvalidShow").style.display = "none";
+            document.getElementById("dataValidShow").style.display = "block";
+            var specie ={{.specieSelected}};
+            var left ={{.leftScroll}};
+            /*品种选择条框的滤镜效果*/
+            $.each($('.over-variety'), function (index, obj) {
+                var curr = $(obj)
+                var maskL = curr.parent().find('#mask-left');
+                var maskR = curr.parent().find('#mask-right');
+                curr.on('click', function () {
+                    var diff = curr[0].scrollWidth - curr.width()
+                    left = curr.scrollLeft()
+                    if (left == 0) {
+                        maskR.addClass('transparent-right');
+                        /*右侧显示*/
+                        if (maskL.hasClass('transparent-left')) {
+                            maskL.removeClass('transparent-left');
+                            /*左侧消失*/
+                        }
+                    }
+                    else if (Math.abs(left - diff) == 0) {
+                        maskL.addClass('transparent-left');
+                        /*左侧显示*/
+                        if (maskR.hasClass('transparent-right')) {
+                            maskR.removeClass('transparent-right');
+                            /*右侧消失*/
+                        }
+                    }
+                    else {
+                        maskL.addClass('transparent-left');
+                        /*左侧显示*/
+                        maskR.addClass('transparent-right');
+                        /*右侧显示*/
+                    }
+                    if (selectedIndex != undefined || !isNaN(selectedIndex)) {
+                        window.location.href = '/report/extremum-filter' + '?index=' + index + '&' + 'exchange=' + exchange + '&' + 'tradeDateBegin=' + tradeDateBegin + '&' + 'tradeDateEnd=' + tradeDateEnd + '&' + 'specie=' + selectedIndex + '&' + 'left=' + left;
+                    }
+                })
+
+            })
+            /*品种选中显示，页面刷新*/
+            $('.chart-var').on('click', function () {
+                var curr = $(this)
+                curr.addClass('selected').siblings().removeClass('selected')
+                //var value=$('.selected')
+                selectedIndex = $(this).index() -1;
+
+            })
+            /*控制品种被选中时显示位置*/
+            calScrollPosition();
+            function calScrollPosition()//显示在可视区域中间位置
+            {
+                $('.over-variety').scrollLeft(left);
+            }
+            $('#volume').on('click', function () {
+                var curr = $(this)
+                curr.hide().parent().find('.grid-info table tr.hide-tr-volume').removeClass('hide-tr-volume')
+            })
+            $('#turnover').on('click', function () {
+                var curr = $(this)
+                curr.hide().parent().find('.grid-info table tr.hide-tr-turnover').removeClass('hide-tr-turnover')
+            })
+            $('#openInterest').on('click', function () {
+                var curr = $(this)
+                curr.hide().parent().find('.grid-info table tr.hide-tr-openInterest').removeClass('hide-tr-openInterest')
+            })
+            $('#price').on('click', function () {
+                var curr = $(this)
+                curr.hide().parent().find('.grid-info table tr.hide-tr-price').removeClass('hide-tr-price')
+            })
+        }
+        else
+        {
+            document.getElementById("dataInvalidShow").style.display="block";
+            document.getElementById("dataValidShow").style.display="none";
+        }
+        /*交易所显示控件*/
+        var exchangeList=[
+            [
+                {
+                    "text":"大商所",/*选择列表中显示的内容*/
+                    "value":"大商所"/*交易所显示框中显示的内容*/
+                },
+                {
+                    "text":"郑商所",
+                    "value":"郑商所"
+                },
+                {
+                    "text":" 上期所",
+                    "value":"上期所"
+                },
+                {
+                    "text":" 中金所",
+                    "value":"中金所"
+                },
+                {
+                    "text":" 能源中心",
+                    "value":"能源中心"
+                }
+            ],
+        ];
+
+        var exchangeSelector=new LArea();
+        exchangeSelector.init({
+            'trigger':"#exchange-select",
+            'valueTo':"#exchange-select",
+            'type':2,
+            'keys':{
+                id:'value',
+                name:'text'
+            },
+            'data':exchangeList
+        });
+        exchangeSelector.value=[exchangeToIndex.get(exchange)];
+        /*选择交易所刷新页面*/
+        $("#exchange-select").on('click',function (e) {
+            $(".larea_finish").on('touchend',function (e) {
+                var node=exchangeSelector.valueTo.value;
+                switch (node){
+                    case "大商所":
+                    {
+                        exchange=1;
+                        break;
+                    }
+
+                    case "郑商所":
+                    {
+                        exchange=3;
+                        break;
+                    }
+
+                    case "上期所":
+                    {
+                        exchange=2;
+                        break;
+                    }
+                    case "中金所":
+                    {
+                        exchange=4;
+                        break;
+                    }
+                    case "能源中心":
+                    {
+                        exchange=6;
+                        break;
+                    }
+                }
+                if(valid)
+                {
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDateBegin=' + tradeDateBegin +'&'+ 'tradeDateEnd=' + tradeDateEnd+'&'+'specie='+ specieList[0];
+                }
+                else {
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDateBegin=' + tradeDateBegin +'&'+ 'tradeDateEnd=' + tradeDateEnd+'&'+'specie='+ specie;
+                }
+            })
+        })
+    }else if (index == 1){//期权
+        var option={{.optionSelected}}
+        if(valid) {
+            document.getElementById("dataInvalidShow").style.display = "none";
+            document.getElementById("dataValidShow").style.display = "block";
+            $('#volume').on('click', function () {//item=0
+                var curr = $(this)
+                curr.hide().parent().find('.grid-info table tr.hide-tr-volume').removeClass('hide-tr-volume')
+                getAllOptionData(option,"0",tradeDateBegin,tradeDateEnd)
+                })
+            $('#turnover').on('click', function () {//item=1
+                var curr = $(this)
+                curr.hide().parent().find('.grid-info table tr.hide-tr-turnover').removeClass('hide-tr-turnover')
+                getAllOptionData(option,"1",tradeDateBegin,tradeDateEnd)
+            })
+            $('#openInterest').on('click', function () {//item=2
+                var curr = $(this)
+                curr.hide().parent().find('.grid-info table tr.hide-tr-openInterest').removeClass('hide-tr-openInterest')
+                getAllOptionData(option,"2",tradeDateBegin,tradeDateEnd)
+            })
+            $('#price').on('click', function () {//item=3
+                var curr = $(this)
+                curr.hide().parent().find('.grid-info table tr.hide-tr-price').removeClass('hide-tr-price')
+                getAllOptionData(option,"3",tradeDateBegin,tradeDateEnd)
+            })
+            function getAllOptionData(optionSelected, itemSelected,tradeDateBegin,tradeDateEnd) {
+                //css show
+                if(itemSelected =='0'){
+                    $('.spinner-volume').removeClass('hide-spinner-volume')
+                }else if(itemSelected == '1'){
+                    $('.spinner-turnover').removeClass('hide-spinner-turnover')
+                }else if(itemSelected == '2'){
+                    $('.spinner-openInterest').removeClass('hide-spinner-openInterest')
+                }else {
+                    $('.spinner-price').removeClass('hide-spinner-price')
+                }
+                $.ajax({
+                    type: 'GET',
+                    headers:{
+                        "Key":interfaceKey,
+                        "Secret":interfaceSecret,
+                        "InterNum":interNum
+                    },
+                    url: '/report/extremum-filter-option-all' + '?option=' + option + '&item='+itemSelected+'&tradeDateBegin=' +tradeDateBegin+'&tradeDateEnd='+tradeDateEnd,
+                    dataType: 'json',
+                    success: function (data) {
+                        data = data.Object ? data.Object : [];
+                        var selector = "";
+                        if (itemSelected == '0') {
+                            selector = ".volume-statistics";
+                        }else if(itemSelected == '1'){
+                            selector = ".turnover-statistics"
+                        }else if(itemSelected =='2'){
+                            selector = ".openInterest-statistics"
+                        }else {
+                            selector = ".price-statistics"
+                        }
+                        var locker = $('div' + selector + ' .lock-col table tbody');
+                        var dataor = $('div' + selector + ' .oth-col table tbody');
+                        data.forEach(function(d){
+                            locker.append('<tr><td class="text-td">' + d.ContractId + '</td></tr>');
+                        });
+                        if (itemSelected == "0" || itemSelected == "1" ||itemSelected == "2"){
+                            data.forEach(function (d) {
+                                dataor.append('<tr><td class="num-td">'+d.Total+'</td><td class="num-td">'+d.Low+'</td><td class="text-date-td">'+d.LowDate+'</td><td class="num-td">'+d.High+'</td><td class="text-date-td">'+d.HighDate+'</td><td class="num-td">'+d.Average+'</td></tr>');
+                            });
+                        }
+                        else{
+                            data.forEach(function (d) {
+                                dataor.append('<tr><td class="num-td">'+d.Open+'</td><td class="num-td" >'+d.Close+'</td><td class="num-td" >'+d.Low+'</td><td class="text-date-td">'+d.LowDate+'</td><td class="num-td" >'+d.High+'</td><td class="text-date-td" >'+d.HighDate+'</td> <td class="num-td" >'+d.Settle+'</td> </tr>');
+                            });
+                        }
+                        //css hidden
+                        if(itemSelected =='0'){
+                            $('.spinner-volume').addClass('hide-spinner-volume')
+                        }else if(itemSelected == '1'){
+                            $('.spinner-turnover').addClass('hide-spinner-turnover')
+                        }else if(itemSelected == '2'){
+                            $('.spinner-openInterest').addClass('hide-spinner-openInterest')
+                        }else {
+                            $('.spinner-price').addClass('hide-spinner-price')
+                        }
+                    },
+                });
+            }
+        }
+        else
+        {
+            document.getElementById("dataInvalidShow").style.display="block";
+            document.getElementById("dataValidShow").style.display="none";
+        }
+        /*期权品种显示控件*/
+        var optionList=[
+            [
+                {
+                    "text":"豆粕",/*选择列表中显示的内容*/
+                    "value":"豆粕"/*期权品种显示框中显示的内容*/
+                },
+                {
+                    "text":"白糖",
+                    "value":"白糖"
+                },
+                {
+                    "text":" 沪铜",
+                    "value":"沪铜"
+                },
+                {
+                    "text":"玉米",
+                    "value":"玉米"
+                },
+                {
+                    "text":"棉花",
+                    "value":"棉花"
+                },
+                {
+                    "text":"橡胶",
+                    "value":"橡胶"
+                }
+            ],
+        ];
+
+        var optionSelector=new LArea();
+        optionSelector.init({
+            'trigger':"#option-select",
+            'valueTo':"#option-select",
+            'type':2,
+            'keys':{
+                id:'value',
+                name:'text'
+            },
+            'data':optionList
+        });
+        optionSelector.value=[optionToIndex.get(option)];
+        /*选择期权品种刷新页面*/
+        $("#option-select").on('click',function (e) {
+            $(".larea_finish").on('touchend',function (e) {
+                var node=optionSelector.valueTo.value;
+                switch (node){
+                    case "豆粕":
+                    {
+                        option='m';
+                        break;
+                    }
+
+                    case "白糖":
+                    {
+                        option='SR';
+                        break;
+                    }
+
+                    case "沪铜":
+                    {
+                        option='cu';
+                        break;
+                    }
+
+                    case "玉米":
+                    {
+                        option='c';
+                        break;
+                    }
+
+                    case "棉花":
+                    {
+                        option='CF';
+                        break;
+                    }
+
+                    case "橡胶":
+                    {
+                        option='ru';
+                        break;
+                    }
+                }
+                window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'option='+option+'&'+'tradeDateBegin=' + tradeDateBegin +'&'+ 'tradeDateEnd=' + tradeDateEnd;
+            })
+        })
+    }
+
+    /*列表中数据千分位显示*/
+    var nodes = document.getElementsByClassName("num-td");
+    $.map(nodes, function (item, index) {
+        var result = '';
+        var content = item.innerHTML;
+        if(content==''){
+            result='-'
+        }
+        while ((content.length > 3 && content[0] !== '-' && content[0] !== '+') ||
+        (content.length > 4 && (content[0] !== '-' || content[0] !== '+'))) {
+            result = ',' + content.slice(-3) + result;
+            content = content.slice(0, content.length - 3);
+        }
+        if (content) {
+            result = content + result;
+        }
+        item.innerHTML = result;
+    })
+
+    $.each($('.oth-col'), function (index, obj) {
+        var curr = $(obj)
+        var tip = curr.parent().find('.scroll-tip')
+        var tipLeft = curr.parent().find('.scroll-tip-left')
+        curr.on('touchmove', function (e) {
+            var diff = curr[0].scrollWidth - curr.width()
+            var left = curr.scrollLeft()
+            if (Math.abs(left - diff) == 0) {
+                tip.hide()
+                tipLeft.show()
+            }else {
+                if (left == "0"){
+                    tip.show()
+                    tipLeft.hide()
+                }
+
+            }
+        })
+    });
+
+    /*点击选择期货/期权，变色和刷新页面*/
+    $('.tab-var').on('click', function (e) {
+        index=$(this).index();
+        if(index==0){//期货
+            window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDateBegin=' + tradeDateBegin +'&'+ 'tradeDateEnd=' + tradeDateEnd+'&'+'specie='+ specie+'&'+'left='+left;
+        }else {//期权
+            window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'option='+option+'&'+'tradeDateBegin=' + tradeDateBegin +'&'+ 'tradeDateEnd=' + tradeDateEnd;
+        }
+    })
+    /*日历显示控件*/
+    var calendar1 = new LCalendar();
+    calendar1.init({
+        'trigger': '#curr_date_begin',
+        'type': 'ym',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+        },
+        /*选择日期刷新页面*/
+        onSelected: function (val) {
+            if (tradeDateBegin == val) {
+                return
+            }
+            if(valid){
+                if (index==0){
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDateBegin='+val +'&'+'tradeDateEnd=' + tradeDateEnd+'&'+'specie='+ specieList[0];
+                }else {
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'option='+option+'&'+'tradeDateBegin='+val +'&'+'tradeDateEnd=' + tradeDateEnd;
+                }
+
+            }
+            else{
+                if(index==0){
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDateBegin='+val +'&'+'tradeDateEnd=' + tradeDateEnd+'&'+'specie='+ specie;
+                }else {
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'option='+option+'&'+'tradeDateBegin='+val +'&'+'tradeDateEnd=' + tradeDateEnd;
+                }
+
+            }
+
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+        },
+        maxDate:{{.maxDate}}
+    })
+    var calendar2 = new LCalendar();
+    calendar2.init({
+        'trigger': '#curr_date_end',
+        'type': 'ym',
+        onShow: function () {
+            document.body.style.touchAction = 'none'
+        },
+        /*选择日期刷新页面*/
+        onSelected: function (val) {
+            if (tradeDateEnd == val) {
+                return
+            }
+            if(valid){
+                if(index==0){
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDateBegin=' + tradeDateBegin+'&'+'tradeDateEnd='+val +'&'+'specie='+ specieList[0];
+                }else {
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'option='+exchange+'&'+'tradeDateBegin=' + tradeDateBegin+'&'+'tradeDateEnd='+val;
+                }
+            }
+            else{
+                if(index==0){
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDateBegin=' + tradeDateBegin+'&'+'tradeDateEnd='+val +'&'+'specie='+ specie;
+                }else {
+                    window.location.href='/report/extremum-filter'+ '?index=' + index+'&'+'exchange='+exchange+'&'+'tradeDateBegin=' + tradeDateBegin+'&'+'tradeDateEnd='+val;
+                }
+
+            }
+
+        },
+        onCancel: function () {
+            document.body.style.touchAction = 'auto'
+        },
+        maxDate:{{.maxDate}}
+    })
+    if (isAuth == "true"){
+        $("#isAuthDiv").hide()
+    }else if (isAuth == "false"){
+        $("#isAuthDiv").show()
+    }
+</script>
+</body>
+</html>

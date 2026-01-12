@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>商品专题</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/calendar/LCalendar.css">
+    <link rel="stylesheet" href="../static/script/default-skin/default-skin.css">
+    <link rel="stylesheet" href="../static/script/mescroll.min.css">
+
+    <style>
+        html, body {
+            height: 95% !important;
+            padding:0px !important;
+        }
+        .type {
+            background-color: #ebebf9;
+            height: 55px;
+            line-height: 55px;
+            width: 73px;
+            margin: 0;
+            text-align: center;
+            font-size: 15px;
+            color: #333333;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tab-content{
+            width: 80%;
+            height: 100%;
+        }
+
+        .selected{
+            background-color: #c5cfee;
+            box-sizing: border-box;
+            border-left: solid #3e6ac5 4px;
+            line-height: 55px;
+            height: 55px;
+            width: 73px;
+            margin: 0;
+            text-align: center;
+            font-size: 15px;
+            color: #3e6ac5;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .unselected{
+            background-color: #ebebf9;
+            line-height: 55px;
+            height: 55px;
+            width: 73px;
+            margin: 0;
+            text-align: center;
+            font-size: 15px;
+            color: #333333;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .tab-content .show{
+            display: block;
+        }
+
+        .tab-content .hid{
+            display: none;
+        }
+        .article-item {
+            /*height: calc(100vw * 1 / 6);*/
+            height: 70px;
+            padding: 0px 12px 0px 12px;//上 右 下 左
+        }
+        .news-title {
+            text-decoration: none;
+            font-size: 16px;
+            color: #434344;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-title:after {
+            display: block;
+            content: '';
+            clear: both;
+        }
+
+        .news-title:hover,
+        .news-title:active,
+        .news-title:visited {
+            color: #434344;
+        }
+
+        .news-title.disabled {
+            opacity: 0.5;
+            cursor: default;
+            pointer-events: none;
+        }
+        .item-title {
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            line-clamp: 2;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            width: 100%;
+            color: #333333;
+            word-break: break-all;
+            text-align: -webkit-match-parent;
+            font-size: 15px;
+            line-height: 22px !important;
+        }
+        .split-line {
+            border: 1px solid #E5E5E5;
+            border-bottom: 0;
+        }
+        .tab-head{
+            /*position: fixed;*/
+
+            top: 0;
+            background-color: #ebebf9;
+            z-index: 100;
+            width: 73px;
+        }
+        .slide-left-id {
+            background-color: #CCCCCC;
+            background-size: 100% 100%;
+            left: 0;
+            top: 44vh;
+            position: fixed;
+            z-index: 100;
+            width: 17px;
+            height: 58px;
+            margin: 0 auto;
+            line-height: 58px;
+            opacity: 0.5;
+        }
+        .slide-right-id {
+            background-color: #CCCCCC;
+            background-size: 100% 100%;
+            left: 56px;
+            top: 44vh;
+            position: fixed;
+            z-index: 2;
+            width: 17px;
+            height: 58px;
+            margin: 0 auto;
+            line-height: 58px;
+            opacity: 0.5;
+        }
+
+        .selected-arg{
+            box-sizing: border-box;
+            /*border-bottom: solid cornflowerblue 3px;*/
+            line-height: 37px;
+            height: 37px;
+            margin: 0;
+            text-align: center;
+            font-size: 15px;
+            color: #3e6ac5;
+        }
+
+        .unselected-arg{
+            line-height: 37px;
+            height: 37px;
+            margin: 0;
+            text-align: center;
+            font-size: 15px;
+            color: #333333;
+        }
+
+        /*.slide-box{*/
+            /*display: -webkit-box;*/
+            /*overflow-x: scroll;*/
+            /*-webkit-overflow-scrolling: touch;*/
+        /*}*/
+
+        .show-args{
+            display: block;
+        }
+        .hid-args{
+            display: none;
+        }
+
+        .tab-head-args{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 146%;
+            height: 37px;
+            background-color: #f7f7ff;
+        }
+        .tab-content-args{
+            width: 100%;
+            height: 100%;
+            margin-left: 12px;
+        }
+        .title-bars{
+            /*background-color: #F0F0F8;*/
+            background-color: #eeeefd;
+            font-size: 13px;
+            height: 37px;
+            line-height:  37px;
+            /*margin-bottom: 12px;*/
+            /*padding: 12px 0px 12px 12px;*/
+            margin-bottom: 0px;
+            padding: 0px 0px 0px 12px;
+            margin: 0px -12px 0px -12px;
+            color: #333333;
+        }
+        .date-style{
+            float: right;
+            font-size: 12px;
+            color: #999999;
+        }
+        .triangle-left{
+            position: absolute;
+            left: -7px;
+            width: 0;
+            height: 0;
+            border: 8px solid transparent;
+            border-right: 8px solid white;
+        }
+        .triangle-right{
+            position: absolute;
+            left: 3px;
+            width: 0;
+            height: 0;
+            border: 8px solid transparent;
+            border-left: 8px solid white;
+        }
+        .title-line{
+            border-bottom: solid #e5e5e5 1px;
+        }
+        .arg-line-show{
+            border-bottom: solid #3e6ac5 4px;
+            margin-top: -4px;
+            width: 63px;
+            margin: -4px auto 0 auto;
+        }
+        .arg-line-hide{
+            border-bottom: none;
+        }
+
+        .table-line1{
+            width: 130px;
+            border-bottom: solid #999999 1px;
+            margin: 3px auto 0 auto;
+        }
+        .table-line2{
+            width: 205px;
+            border-bottom: solid #999999 1px;
+            margin: 3px auto 0 auto;
+        }
+        .table-line3{
+            width: 180px;
+            border-bottom: solid #999999 1px;
+            margin: 3px auto 0 auto;
+        }
+        .table-line4{
+            width: 380px;
+            border-bottom: solid #999999 1px;
+            margin: 3px auto 0 auto;
+        }
+
+        td{
+            font-size: 13px;
+            color: #333333;
+            border : 1px solid #e5e5e5;
+        }
+        <!-- -->
+        .source-time {
+            margin: 0px 0 0 13px;
+            height: 22px;
+            line-height: 22px;
+            font-size: 13px;
+            position: relative;
+        }
+
+        .source-time .source, .source-time .time {
+            display: inline-block;
+            width: 50%;
+            font-size: 0;
+            position: relative;
+        }
+
+        .source-time .source:before, .source-time .time:before {
+            display: inline-block;
+            height: 8px;
+            width: 8px;
+            border-radius: 1px;
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+        }
+
+        .source-time .source:before {
+            background-color: #c1553c;
+        }
+
+        .source-time .time:before {
+            background-color: #3e6ac5;
+        }
+
+        .source-time .lab {
+            font-size: 13px;
+            color: #666666;
+            position: absolute;
+            left: 15px;
+            top: 0px;
+        }
+
+        .source-time .date-select {
+            background-image: url("/static/img/date-select.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: 8px 5px;
+            width: 8px;
+            height: 22px;
+            display: inline-block;
+            margin-left: 15px;
+            margin-top: -2px;
+            float: right;
+            content: ' '
+        }
+
+        .source-time .detail {
+            color: #666666;
+            font-size: 13px;
+            display: block;
+            margin-left: 50px;
+            height: 22px;
+            width: 120px;
+            line-height: 21px;
+            position: relative;
+        }
+
+        .source-time .detail div {
+            color: #666666;
+            border: 0;
+            background-color: #f7f7ff;
+            font-size: 13px;
+            line-height: 22px;
+            background-image: url("/static/img/date-select.png");
+            background-repeat: no-repeat;
+            background-position: center right;
+            background-size: 8px 5px;
+            display: inline-block;
+            padding-right: 20px;
+            margin-top: 0px;
+        }
+
+        .news-title {
+            text-decoration: none;
+            font-size: 16px;
+            color: #434344;
+            position: relative;
+        }
+        th{
+            font-size: 13px;
+            color: #999999;
+            font-weight: normal;
+            border-bottom: solid #e5e5e5 1px;
+            padding-left: 10px!important;
+        }
+        tr td{
+            padding-left: 10px!important;
+            padding-right: 10px!important;
+            padding-top: 3px!important;
+            padding-bottom: 3px!important;
+        }
+        table{
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        div::-webkit-scrollbar{
+            width: 0;
+            height: 0;
+        }
+        /*.tab-content{*/
+            /*float: left;*/
+            /*width:100%;*/
+            /*padding-left: 73px;*/
+            /*box-sizing: border-box;*/
+            /*overflow: hidden;*/
+        /*}*/
+        .tab-content{
+            float: left;
+            /*width:100%;
+            padding-left: 73px;
+            */
+
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .tab-content-args{
+            margin-left: 12px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+        }
+        .data-content{
+            position: relative;
+            overflow: scroll;
+            margin-top: 0px;
+        }
+        .tab-nav{
+            position: fixed;
+            height: 37px;
+            width: 1000px;
+            background:#fff;
+            z-index:99;
+            margin-top: -37px;
+        }
+
+        .nav-content{
+            position:relative;
+            overflow: auto;
+            height: 37px;
+        }
+        .deliverytab-head-args{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 130%;
+            height: 37px;
+            background-color: #f7f7ff;
+        }
+        @media only screen  and (min-width: 800px) {
+            .tab-head-args{
+                width: 100%;
+            }
+            .deliverytab-head-args{
+                width: 130%;
+            }
+        }
+        @media only screen  and (min-width: 320px) and (max-width: 374px) {
+            .tab-head-args{
+                width: 150%;
+            }
+            .deliverytab-head-args{
+                width: 130%;
+            }
+            .tab-content{
+                width: 77%;
+                height: 100%;
+            }
+        }
+
+        table tr:nth-child(odd){background: #f7f7f7;}
+        table tr:nth-child(even){background: none;}
+        table tr:nth-child(1){background: none;}
+        table tr:nth-child(2){background: none;}
+
+
+        .contract-content {
+            text-align:justify;
+            text-justify :inter-ideograph;
+        }
+        .contract-content p {
+            min-height:1em;
+            padding: 5px 0;
+        }
+        .contract-content div {
+            padding: 5px 0;
+        }
+        .contract-content p,
+        .contract-content div,
+        .contract-content span,
+        .contract-content table tr td {
+            font-size: 13px !important;
+            color: #ababab !important;
+            background-color: transparent !important;
+        }
+        .contract-content table {
+            width: 100% !important;
+            margin:auto;
+        }
+        .contract-content table,
+        .contract-content table tr td {
+            border: 1px solid #ababab !important;
+            border-collapse: collapse !important;
+            background-color: transparent !important;
+        }
+        .contract-content table[id="first_table"] {
+            table-layout: fixed;
+            word-break: break-all;
+        }
+        .contract-content table[id="first_table"],
+        .contract-content table[id="first_table"] tr td {
+            background: none !important;
+            border: none !important;
+        }
+        .contract-content table[id="first_table"] tr td:first-child {
+            color: #666666 !important;
+            padding-left: 5px !important;
+            width: 28.96% !important;
+            background-color: transparent !important;
+        }
+        .contract-content table[id="first_table"] tr td:first-child p,
+        .contract-content table[id="first_table"] tr td:first-child div,
+        .contract-content table[id="first_table"] tr td:first-child span{
+            text-align: left !important;
+            color: #666666 !important;
+            background-color: transparent !important;
+        }
+        .contract-content table[id="first_table"] tr td:last-child {
+            padding-left: 10px !important;
+            width: 71.04% !important;
+            text-align: left;
+            background-color: transparent !important;
+        }
+        @media screen and (min-width: 410px){
+            .contract-content table[id="first_table"] tr td:first-child {
+                width: 29.96% !important;
+                background-color: transparent !important;
+            }
+            .contract-content table[id="first_table"] tr td:last-child {
+                width: 70.04% !important;
+                background-color: transparent !important;
+            }
+        }
+
+        .mescroll {
+            width: 103%;
+        }
+        .tab-width{
+            position:fixed;
+            z-index:99;
+            width: 80%;
+        }
+    </style>
+</head>
+<body id="allBody">
+        <div id="head" class="tab-head" style="float: left;overflow-y: auto;overflow-x: hidden;-webkit-overflow-scrolling: touch;height: 100vh;">
+            <div >
+                <a onclick="barhide()">
+                    <div id="slide-close" slidekey="slide-id" class="slide-right-id">
+                        <span style="display:block; position: relative; height:16px; margin-top:21px; color: white;border-right: solid white 1px;width: 12px;">
+                            <div class="triangle-left"></div>
+                        </span>
+                    </div>
+                </a>
+                {{$tagId :=.TagId}}
+                {{$speciesType :=.SpeciesType}}
+                {{range $k,$v := .SubColumns}}
+                    {{if ne $v.Level "7-6"}}
+                        {{if ( eq $v.Level $tagId )}}
+                            <a class="news-title" >
+                                <div id="{{.ColumnId}}" typeId="1" class="selected" title="{{.Definition}}">{{.Definition}}</div>
+                            </a>
+                            <div class="title-line"></div>
+                        {{else}}
+                            {{if eq $v.ShortName "0"}}
+                                <div id="{{.Level}}" clicklevel="{{.Level}}" class="news-title disabled" ><!--  -->
+                                    <div id="{{.ColumnId}}" typeId="1" class="type" title="{{.Definition}}">{{.Definition}}</div>
+                                </div>
+                            {{else}}
+                                <div id="{{.Level}}" clicklevel="{{.Level}}" class="news-title" ><!--  -->
+                                    <div id="{{.ColumnId}}" typeId="1" class="type" title="{{.Definition}}">{{.Definition}}</div>
+                                </div>
+                            {{end}}
+                            <div class="title-line"></div>
+                        {{end}}
+                    {{end}}
+                {{end}}
+            </div>
+        </div>
+
+    <div id="DivRight" style="float: left;width:77%;overflow-y: auto;overflow-x: hidden;-webkit-overflow-scrolling: touch;height: 100vh;">
+        <div id="content" class="tab-content" style="width: 100%">
+            <div style="position: relative;width: 100%">
+                <a onclick="barshow()">
+                    <div id="slide-open" slidekey="slide-id" class="slide-left-id" style="display: none;">
+                        <span style="display:block; position: relative; height:16px; margin-top:21px; color: white;border-left: solid white 1px;margin-left: 2px;">
+                            <div class="triangle-right"></div>
+                        </span>
+                    </div>
+                </a>
+
+            {{$articles :=.Articles}}                               {{/*国际动态文章*/}}
+            {{$secondColumns :=.SecondColumns}}                     {{/*交易参数二级标签*/}}
+            {{$settleArgs :=.SettleArgs}}                           {{/*结算参数*/}}
+            {{$specialArgs :=.SpecialArgs}}
+            {{range $k,$v := .SubColumns}}
+            {{$level :=.Level}}
+            {{if and (ne $level "7-7") (ne $level "7-8") (ne $level "7-9") (ne $level "7-10") (ne $level "7-6") }} {{/*7-6是资费栏目*/}}
+                <div id="content-{{.Level}}" special="1" class="hid mescroll mescroll-bar"   style="height: calc( 100vh )">
+                    <div class="mescroll-bounce">
+                        <ul id="dataList-{{.Level}}">
+                        </ul>
+                    </div>
+                </div>
+            {{end}}
+
+            {{if (eq $level "7-7")}}
+                <div id="content-{{.Level}}" special="1" style="margin-top: 0px;">
+                {{if (eq $level $tagId)}}
+                    <div class="data-content" >
+                        <div id="content-width" class="tab-content-args">
+                            <div  class="contract-content">
+                            {{if (ne (len $articles) 0)}}
+                                    {{range $k,$v :=  $articles}}
+                                        {{if ( eq $level $tagId )}}
+                                            {{$v.Body | unescaped}}
+                                        {{end}}
+                                    {{end}}
+                                {{else}}
+                                <div style="width: 50% ;height: 100%;font-size: 13px;margin: 30% 40%;color: gray;">暂无相关数据~</div>
+                            {{end}}
+                            </div>
+                        </div>
+                    </div>
+                {{end}}
+                </div>
+            {{end}}
+            {{if (eq $level "7-8")}}
+                <div id="content-{{.Level}}" special="1" >
+                {{if (eq $level $tagId)}}
+                    <div style="margin-top: 37px;">
+                        <div class="tab-nav">
+                            <div class="nav-content">
+                                <div class="tab-head-args">
+                                    <div style="position: absolute;">
+                                    {{if ( eq $level $tagId )}}
+                                    {{range $k,$v := $secondColumns}}
+                                    {{if eq $k 0}}
+                                        <div id="{{$v.Level}}" arg="1" class="selected-arg" style="float: left;margin-left:15px;margin-right: 10px;">
+                                        {{$v.Definition}}
+                                            <div arg-line="1" class="arg-line-show"></div>
+                                        </div>
+                                    {{else}}
+                                        <div id="{{$v.Level}}" arg="1" class="unselected-arg" style="float: left;margin-left:10px;margin-right: 10px;">
+                                        {{$v.Definition}}
+                                            <div arg-line="1" class="arg-line-hide"></div>
+                                        </div>
+                                    {{end}}
+                                    {{end}}
+                                    {{end}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-content-width" style="position:fixed;z-index:99;width: 80%">
+                            <div class="data-content" >
+                                <div class="tab-content-args">
+                                    <div style="position: absolute;width: 100%;height:100%;">
+                                    {{range $k,$v :=  $specialArgs}}
+                                    {{if eq $k 0}}
+                                        <div arg-type="1" class="show-args">
+                                        {{$v.Body | unescaped}}
+                                        </div>
+                                    {{else}}
+                                        <div arg-type="1" class="hid-args"> </div>
+                                    {{end}}
+                                    {{end}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {{end}}
+                </div>
+            {{end}}
+            {{if (eq $level "7-9")}}
+                <div id="content-{{.Level}}" special="1" >
+                {{if (eq $level $tagId)}}
+                    <div id="tab-content-width" style="position:fixed;z-index:99;width: 80%;margin-top: -37px;">
+                        <div class="title-bars" style="margin-left: 0px">
+                            结算参数
+                        </div>
+                        <div id="time" class="source-time">
+                            <div class="time">
+                                <div class="lab">日期</div>
+                                <div class="detail over">
+                                    <div id="curr_date"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="futuresArgsHeightTable" style="position: relative;overflow: auto;">
+                            <div id="futuresArgsTable" style="position: absolute;">
+                            {{if (ne (len $settleArgs) 0)}}
+                                    {{range $k,$v := $settleArgs}}
+                                        {{$v.Body | unescaped}}
+                                    {{end}}
+                                {{else}}
+                                <div style="width: 50% ;height: 100%;font-size: 13px;margin: 30% 40%;color: gray;">暂无相关数据~</div>
+                            {{end}}
+                            </div>
+                        </div>
+                    </div>
+                {{end}}
+
+                </div>
+            {{end}}
+            {{if (eq $level "7-10")}}
+                <div id="content-{{.Level}}" special="1">
+                {{if (eq $level $tagId)}}
+                    <div style="margin-top: 37px;">
+                        <div class="tab-nav">
+                            <div class="nav-content">
+                                <div class="deliverytab-head-args">
+                                    <div style="position: absolute;">
+                                    {{range $k,$v := $secondColumns}}
+                                    {{if eq $k 0}}
+                                        <div id="{{$v.Level}}" delivery-arg="1" class="selected-arg" style="float: left;margin-left:15px;margin-right: 10px;">
+                                        {{$v.Definition}}
+                                            <div delivery-arg-line="1" class="arg-line-show"></div>
+                                        </div>
+                                    {{else}}
+                                        <div id="{{$v.Level}}" delivery-arg="1" class="unselected-arg" style="float: left;margin-left:10px;margin-right: 10px;">
+                                        {{$v.Definition}}
+                                            <div delivery-arg-line="1" class="arg-line-hide"></div>
+                                        </div>
+                                    {{end}}
+                                    {{end}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-content-width" style="position:fixed;z-index:99;width: 80%">
+                            <div class="data-content" >
+                                <div class="tab-content-args">
+                                    <div style="position: absolute;width: 100%;height:100%;">
+                                    {{range $k,$v :=  $specialArgs}}
+                                    {{if ( eq $level $tagId )}}
+                                    {{if eq $k 0}}
+                                        <div delivery-arg-type="1" class="show-args">
+                                        {{$v.Body | unescaped}}
+                                        </div>
+                                    {{else}}
+                                        <div delivery-arg-type="1" class="hid-args"></div>
+                                    {{end}}
+                                    {{end}}
+                                    {{end}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {{end}}
+                </div>
+            {{end}}
+
+            {{end}}
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <script src="../static/script/zepto.min.js"></script>
+    <script src="../static/script/mescroll.min.js"></script>
+    <script src="../static/script/calendar/LCalendar.js"></script>
+
+    <script>
+        var interfaceKey = {{.InterfaceKey}};
+        var interfaceSecret = {{.InterfaceSecret}};
+        var interNum = {{.InterNum}};
+
+        var tagId = {{.TagId}};                                  // 回调时用来判断点击了那个一级标签，改变选中样式，为0时默认加载国际动态
+        var tdate = {{.Date}};                                   // 返回日期
+        var speciesType = {{.SpeciesType}};                     // 品种
+        var subColumns = {{.SubColumns}}
+        var tt = $('div[typeId]');                              // 一级标签
+        var cc =  $('div[special]');                            // 一级标签对应DIV
+        var args = $('div[arg]');                               // 交易参数二级标签
+        var argType = $('div[arg-type]');                      // 交易参数二级标签对应DIV
+        var argLine = $('div[arg-line]');                      // 交易参数二级标签选中时下方蓝条
+        var deliveryArgs = $('div[delivery-arg]');            // 交割参数二级标签
+        var deliveryArgType = $('div[delivery-arg-type]');   // 交割参数二级标签对应DIV
+        var deliveryArgLine = $('div[delivery-arg-line]');   // 交割参数二级标签选中时下方蓝条
+        var currDate;                                            // 定义结算参数日期
+        var regNum = new RegExp("\\d{4}$");                    // 判断表格是否为四位数字
+        var tableCount = $("table");
+        var click = $('div[clicklevel]');
+        click.on('click',function(e){
+            var level = this.id;
+            var urlstr = '../merchandise-special/' + speciesType+ '?specialLevel=' + level;
+            $.ajax({
+                type: 'GET',
+                url: urlstr,
+                headers:{
+                    "Key":interfaceKey,
+                    "Secret":interfaceSecret,
+                    "InterNum":interNum
+                },
+                async:true,
+                dataType:"html",
+                success: function (result) {
+
+                    $('#allBody').html(result);
+                }
+            });
+            //window.location.href = '/merchandise-special/' + speciesType+ '?specialLevel=' + level
+        });
+        (function () {
+            // 隐藏展开按钮
+            $("#slide-open").hide();
+                // 根据返回的tagId展示DIV
+                $('#content-'+tagId).show();
+                // 动态赋予要展示的DIV的宽度以及高度
+                if(tableCount.length != 0){
+                    tableFormat();
+                    var pStyle = document.getElementsByTagName('li');//去掉table里的打印下载等
+                    for(var j=0;j<pStyle.length;j++){
+                        if(pStyle[j].children.length != 0 && pStyle[j].children[0].innerText == "打印"){
+                            pStyle[j].remove();
+                        }
+                    }
+                    if(tagId == "7-9") {
+                        dataHeight = window.innerHeight - 100 + 'px';
+                        titleBarW = tableCount[0].offsetWidth + 200 + 'px';
+                        var liStyle = document.getElementsByTagName('li');
+                        for(var j=0;j<liStyle.length;j++){
+                            liStyle[j].style.listStyleType = 'none';
+                        }
+
+                        $('#futuresArgsHeightTable').height(dataHeight);
+                        $('#futuresArgsTable').width(titleBarW);
+
+                    }else if(tagId == "7-7") {
+                        $("#first_table tr").css({"background": "transparent !important"});
+                        $("tr td").css({"padding": "0px !important"});
+                        $('.data-content').height(window.innerHeight);
+                        $('.tab-content-args').width(window.innerWidth - 90);
+
+
+                    }else if(tagId == "7-8"){
+                        dataHeight = window.innerHeight - 100 + 'px';//tableCount[0].offsetHeight + 57 + 'px';
+                        titleBarW = window.innerWidth + 350;
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+                        var liStyle = document.getElementsByTagName('li');
+                        for(var j=0;j<liStyle.length;j++){
+                            liStyle[j].style.listStyleType = 'none';
+                        }
+                    }else{
+                        dataHeight = window.innerHeight - 100 + 'px';//tableCount[0].offsetHeight + 57 + 'px';
+                        titleBarW = window.innerWidth + 350;
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+
+                    }
+                }else{
+                    if(tagId == "7-9") {
+                        $('#futuresArgsHeightTable').height(window.innerHeight - 100);
+                        $('#futuresArgsTable').width(window.innerWidth - 80);
+                    }else{
+                        $('.data-content').height(window.innerHeight);
+                        $('.tab-content-args').width(window.innerWidth - 80);
+                    }
+                }
+            //table的DOM操作 start
+            var pStyle = document.getElementsByTagName('p');//获取P标签
+            var trStyle = document.getElementsByTagName('tr');
+            var tdStyle;
+            var result;
+            $('.btns.clearfix').remove();//去掉table里的打印下载等
+            $('.infoTip').css({"fontSize":"13px"});
+            if(tagId != "7-7"){
+                pFormat();
+            }
+            //table的DOM操作 end
+            //
+            if(tagId != "7-7" && tagId != "7-8" && tagId != "7-9" && tagId != "7-10"){
+                    var curNavIndex = 0, mescrollArr = []               // 下拉
+                    var mescrId = "content-"+tagId;
+                    var dataList = "dataList-"+tagId;
+                    mescrollArr[0] = initMescroll(mescrId, dataList);
+
+                    function initMescroll(mescrollId, clearEmptyId) {
+                        var mescroll = new MeScroll(mescrollId, {
+                            up: {
+                                callback: getListData, //上拉回调,此处可简写; 相当于 callback: function (page) { getListData(page); }
+                                noMoreSize: 5, //如果列表已无数据,可设置列表的总数量要大于半页才显示无更多数据;避免列表数据过少(比如只有一条数据),显示无更多数据会不好看; 默认5
+                                empty: {
+                                    tip: "暂无相关数据~"
+                                },
+                                clearEmptyId: clearEmptyId, //相当于同时设置了clearId和empty.warpId; 简化写法;默认null
+                                toTop: { //配置回到顶部按钮
+                                    src: "../static/img/mescroll-totop.png", //默认滚动到1000px显示,可配置offset修改
+                                    //offset : 1000
+                                }
+                            }
+                        });
+                        return mescroll;
+                    }
+
+                    function getListData(page) {
+                        var dataIndex = curNavIndex;
+                        getListDataFromNet(dataIndex, page.num, page.size, function (pageData) {
+                            mescrollArr[dataIndex].endSuccess(pageData.length);
+                            //设置列表数据
+                            setListData(pageData, dataIndex);
+                        }, function () {
+                            mescrollArr[dataIndex].endErr();
+                        });
+                    }
+
+                    function setListData(pageData, dataIndex) {
+                        var listDom = document.getElementById("dataList-" + tagId);
+                        for (var i = 0; i < pageData.length; i++) {
+                            var random = new Date().getTime();
+                            var pd = pageData[i];
+                            var str = '<div class="article-item article-type" ><a class="news-title" href="../info/' + pd.ArticleId + '">'
+                                    + '<div  style="width: 100%; height: 100%;position: relative;margin-top: -19px;margin-left: -10px;"><div class="item-title" style="position: absolute;top: 10px;">' + pd.Title + '</div><div style="position: absolute; font-size: 11px;color: #bfc7d3;right:-20px;bottom: 1px;">' + pd.OriginalAuthor + '</div></div></a></div><div class="split-line"></div>'
+
+                            var liDom = document.createElement("li");
+                            liDom.innerHTML = str;
+                            listDom.appendChild(liDom);
+                        }
+                    }
+
+                    function getListDataFromNet(curNavIndex, pageNum, pageSize, successCallback, errorCallback) {
+
+                        setTimeout(function () {
+                            $.ajax({
+                                type: 'GET',
+                                headers:{
+                                    "Key":interfaceKey,
+                                    "Secret":interfaceSecret,
+                                    "InterNum":interNum
+                                },
+                                //url: '../list/{{.}}?pageSize=20' + '&page=' + pageNum ,
+                                //url: '../refresh-notices?pageSize=20' + '&page=' + pageNum + '&column=' + {{.}},
+                                url:'../merchandise-special-news/'+ speciesType+'?specialLevel='+ tagId + '&page='+pageNum ,
+                                //url: '../refresh-notices?pageSize=20' + '&page=' + pageNum ,
+                                //dataType: "binary",
+                                success: function (data) {
+                                    //console.log(data.Object)
+                                    var uu = '../merchandise-special-news/'+ speciesType+'?specialLevel='+ tagId + '&page='+pageNum;
+                                    data = data.Object ? data.Object : []
+                                    successCallback(data);
+                                },
+                                error: errorCallback
+                            });
+                        }, 500)
+                    }
+                }
+        })();
+
+        //监听一级标签的点击事件
+        (function changeTab(tab) {
+            for(var i=0, len = tt.length; i<len;i++){
+                tt[i].onmousedown = showTab;
+            }
+        })();
+        //监听交易参数的二级标签的点击事件
+        (function changeArgs(tab) {
+            for(var i=0, len = args.length; i<len;i++){
+                args[i].onmousedown = showArgs;
+            }
+        })();
+        //监听交割参数的二级标签的点击事件
+        (function changeDeliveryArgs(tab) {
+            for(var i=0, len = deliveryArgs.length; i<len;i++){
+                deliveryArgs[i].onmousedown = showDeliveryArgs;
+            }
+        })();
+        //隐藏一级标签
+        function barhide() {
+            $("#head").hide();
+            $("#slide-open").show();
+            $("#DivRight").width(100+'%');
+             $("#content").width(100+'%');
+            $("#content").css("padding-left","0");
+            $("#tab-content-width").width(100+'%');
+            $("#content-width").width(96+'%');
+        }
+        //展示一级标签
+        function barshow() {
+            $("#head").show();
+            $("#slide-open").hide();
+            if(window.innerWidth > 374){
+                // $("#content").width(80+'%');
+                $("#DivRight").width(80+'%');
+                $("#tab-content-width").width(80+'%');
+            }else{
+                // $("#content").width(77+'%');
+                $("#DivRight").width(77+'%');
+                $("#tab-content-width").width(77+'%');
+            }
+        }
+        //点击一级标签切换展示不同DIV
+        function showTab(){
+            for(var i=0,len = tt.length;i<len;i++){
+                if(tt[i] === this){
+                    tt[i].className = 'selected';
+                    cc[i].className = 'show';
+                }else{
+                    tt[i].className='unselected';
+                    cc[i].className = 'hid';
+                }
+            }
+        }
+        //交易参数、交割参数点击二级标签切换展示不同DIV
+
+        var specialArgs = {{.SpecialArgs}}
+        // 交易参数的二级标签的切换
+        function showArgs(){
+            for(var i=0,len = args.length;i<len;i++){
+                if(args[i] === this){
+                    args[i].className = 'selected-arg';
+                    argType[i].className = 'show-args';
+                    argLine[i].className = 'arg-line-show';
+
+                    if(i==0){
+                        dataHeight = window.innerHeight - 100 + 'px';
+                        titleBarW = window.innerWidth + 350;
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+                        //tableFormat();
+                    }
+                    if(i==1){
+                        argType[i].innerHTML = specialArgs[i].Body;
+                        dataHeight = window.innerHeight - 50 + 'px';
+                        titleBarW = window.innerWidth + 450 + 'px';
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+                        $('.btns.clearfix').remove();//去掉table里的打印下载等
+                        pFormat();
+                        tableFormat();
+                    }
+                    if(i==2){
+                        argType[i].innerHTML = specialArgs[i].Body;
+                        dataHeight = window.innerHeight - 50 + 'px';
+                        titleBarW = window.innerWidth + 200 + 'px';
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+                        $('.btns.clearfix').remove();//去掉table里的打印下载等
+                        $("#first_table td").css({"border":"1px solid #e5e5e5;"});
+                        $("#first_table span").css({"line-height":"17px;"});
+                        $("#first_table p").style.lineHeight="17";
+                        $('div[arg-type] div').css({"fontSize":"13px"});
+
+                        pFormat();
+                    }
+                    if(i==3){
+
+                        argType[i].innerHTML = specialArgs[i].Body;
+                        dataHeight = window.innerHeight - 50 + 'px';
+
+                        if(window.innerWidth > 374){
+                            titleBarW = window.innerWidth + window.innerWidth*0.38 + 'px';
+                        }else{
+                            titleBarW = window.innerWidth + window.innerWidth*0.625 + 'px';
+                        }
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+                        $('.btns.clearfix').remove();//去掉table里的打印下载等
+                        var pStyle = document.getElementsByTagName('li');//去掉table里的打印下载等
+                        for(var j=0;j<pStyle.length;j++){
+                            if(pStyle[j].children.length != 0 && pStyle[j].children[0].innerText == "打印"){
+                                pStyle[j].remove();
+                            }
+                        }
+                        $('ul').css({"fontSize":"13px"});
+                        var liStyle = document.getElementsByTagName('li');
+                        for(var j=0;j<liStyle.length;j++){
+                            liStyle[j].style.listStyleType = 'none';
+                        }
+                        pFormat();
+                        tableFormat();
+                    }
+                    if(i==4){
+                        argType[i].innerHTML = specialArgs[i].Body;
+                        dataHeight = window.innerHeight - 50 + 'px';
+                        if(window.innerWidth > 374){
+                            titleBarW = window.innerWidth + 200 + 'px';
+                        }else{
+                            titleBarW = window.innerWidth + 350 + 'px';
+                        }
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+                        $('.btns.clearfix').remove();//去掉table里的打印下载等
+                        var pStyle = document.getElementsByTagName('li');//去掉table里的打印下载等
+                        for(var j=0;j<pStyle.length;j++){
+                            if(pStyle[j].children.length != 0 && pStyle[j].children[0].innerText == "打印"){
+                                pStyle[j].remove();
+                            }
+                        }
+                        pFormat();
+                        tableFormat();
+                    }
+                    if(i==5){
+                        argType[i].innerHTML = specialArgs[i].Body;
+                        dataHeight = window.innerHeight - 50 + 'px';
+                        if(window.innerWidth > 374){
+                            titleBarW = window.innerWidth + 180 + 'px';
+                        }else{
+                            titleBarW = window.innerWidth + 250 + 'px';
+                        }
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+                        $('.btns.clearfix').remove();//width
+                        pFormat();
+                        tableFormat();
+                    }
+                    if(i==6){
+                        argType[i].innerHTML = specialArgs[i].Body;
+                        dataHeight = window.innerHeight - 50 + 'px';
+                        if(window.innerWidth > 374){
+                            titleBarW = window.innerWidth +50 + 'px';
+                        }else{
+                            titleBarW = window.innerWidth + 150 + 'px';
+                        }
+                        $('.data-content').height(dataHeight);
+                        $('.tab-content-args').width(titleBarW);
+                        $('.btns.clearfix').remove();//去掉table里的打印下载等
+                        var h3Style = document.getElementsByTagName('h3');
+                        for(var j=0;j<h3Style.length;j++){
+                            h3Style[j].style.fontSize = 13 +'px';
+                            h3Style[j].style.backgroundColor = '#eeeefd';
+                            h3Style[j].style.height = 37+'px';
+                            h3Style[j].style.lineHeight =  37+'px';
+                            h3Style[j].style.marginLeft = -12+'px';
+                            h3Style[j].style.paddingLeft = 12+'px';
+                        }
+                        pFormat();
+                    }
+                }else{
+                    args[i].className='unselected-arg';
+                    argType[i].className = 'hid-args';
+                    argLine[i].className = 'arg-line-hide';
+                }
+            }
+        }
+        // 交割参数的二级标签的切换
+        function showDeliveryArgs(){
+            for(var i=0,len = deliveryArgs.length;i<len;i++){
+                if(deliveryArgs[i] === this){
+                    deliveryArgs[i].className = 'selected-arg';
+                    deliveryArgType[i].className = 'show-args';
+                    deliveryArgLine[i].className = 'arg-line-show';
+
+                    if(i==0){
+                        if(tableCount.length !=0){
+                            dataHeight = window.innerHeight - 100 + 'px';
+                            titleBarW = window.innerWidth + 350 + 'px';
+                            $("#first_table th,td").css({"border":"1px solid #e5e5e5"});
+                            $('.data-content').height(dataHeight);
+                            $('.tab-content-args').width(titleBarW);
+                        }else{
+                            $('.data-content').height(window.innerHeight);
+                            $('.tab-content-args').width(window.innerWidth);
+                        }
+                    }
+                    if(i==1){
+                        if(specialArgs[i] != null){
+                            deliveryArgType[i].innerHTML = specialArgs[i].Body;
+                             dataHeight = window.innerHeight - 50 +'px';//deliveryArgType[i].offsetHeight  + 'px';
+                            $("#first_table th,td").css({"border":"1px solid #e5e5e5"});
+                            titleBarW = window.innerWidth + 460 + 'px';
+                            $('.data-content').height(dataHeight);
+                            $('.tab-content-args').width(titleBarW);
+                            tableFormat();
+                        }
+                    }
+                    if(i==2){
+                        if(specialArgs[i] != null){
+                            deliveryArgType[i].innerHTML = specialArgs[i].Body;
+                            $("#first_table th,td").css({"border":"1px solid #e5e5e5"});
+                            dataHeight = window.innerHeight - 50 +'px';//deliveryArgType[i].offsetHeight + 57 + 'px';
+                            titleBarW = window.innerWidth + 650 + 'px';
+                            $('.data-content').height(dataHeight);
+                            $('.tab-content-args').width(titleBarW);
+                            tableFormat();
+                        }
+                    }
+                }else{
+                    deliveryArgs[i].className='unselected-arg';
+                    deliveryArgType[i].className = 'hid-args';
+                    deliveryArgLine[i].className = 'arg-line-hide';
+                }
+            }
+        }
+
+        //日期初始化 start
+        var formatDay = nowDate();
+        if(tdate!=""){
+            $('#curr_date').html(tdate);
+        }else{
+            $('#curr_date').html(formatDay);
+        }
+        var calendar = new LCalendar();
+        calendar.init({
+            'trigger': '#curr_date',
+            'type': 'date',
+            onShow: function () {
+                document.body.style.touchAction = 'none'
+            },
+            onSelected: function (val) {
+                if (currDate == val) {
+                    return
+                }
+                //?window.location.href = '/futures-args/' + val.replace(/-/g, '')+ '?index=' + tagId
+                var urlstr = '../merchandise-special/' + speciesType+ '?specialLevel=' + tagId +'&date='+val.replace(/-/g, '');
+                $.ajax({
+                    type: 'GET',
+                    url: urlstr,
+                    headers:{
+                        "Key":interfaceKey,
+                        "Secret":interfaceSecret,
+                        "InterNum":interNum
+                    },
+                    async:true,
+                    dataType:"html",
+                    success: function (result) {
+                        $('#allBody').html(result);
+                    }
+                });
+                //window.location.href = '/merchandise-special/' + speciesType+ '?specialLevel=' + tagId +'&date='+val.replace(/-/g, '')
+                $('#curr_date').val(val);
+            },
+            onCancel: function () {
+                document.body.style.touchAction = 'auto'
+            },
+            maxDate:formatDay
+        })
+        //日期初始化 end
+        //DOM表格内容
+        function tableFormat() {
+            var thStyle = document.getElementsByTagName('th');//获取表头
+            for (var i=0;i<thStyle.length;i++){
+                //交割参数 start
+                if(thStyle[i].innerHTML == "品种"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 50+'px';
+                }
+                if(thStyle[i].innerHTML == "交割预报定金率<br>（元/最小单位）"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 50+'px';
+                }
+                if(thStyle[i].innerHTML == "最小单位"){
+                    thStyle[i].style.width = 60+'px';
+                    thStyle[i].style.height = 50+'px';
+                }
+                if(thStyle[i].innerHTML == "交割手续费<br>（元/手）"){
+                    thStyle[i].style.width = 80+'px';
+                    thStyle[i].style.height = 50+'px';
+                }
+                if(thStyle[i].innerHTML == "仓储费标准<br>（元/手天）"){
+                    thStyle[i].style.width = 80+'px';
+                    thStyle[i].style.height = 50+'px';
+                }
+                if(thStyle[i].innerHTML == " 期货仓储费"){
+                    thStyle[i].style.width = 200+'px';
+                    thStyle[i].style.height = 25+'px';
+                    thStyle[i].style.borderBottom = 'none';
+                    // var parajg = document.createElement("div");
+                    // parajg.setAttribute("style","border-bottom: solid #999999 1px;margin:0;margin-top:3px;margin-left:10px;margin-right:10px;");
+                    // thStyle[i].appendChild(parajg);
+                }
+                if(thStyle[i].innerHTML == "质检费"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "交割手续费"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "开始日期"){
+                    thStyle[i].style.width = 100+'px';
+                }
+                if(thStyle[i].innerHTML == "结束日期"){
+                    thStyle[i].style.width = 100+'px';
+                }
+                //交割参数 end
+                //交易参数 start
+                result = regNum.test(thStyle[i].innerHTML);
+                if(result == true && thStyle[i].rowSpan == 2){
+
+                    thStyle[i].style.width = 75+'px';
+                }
+                if(thStyle[i].innerHTML == "合约"){
+                    thStyle[i].style.width = 53+'px';
+                    thStyle[i].style.height = 50+'px';//({"width":"200px","height":"200px"})
+                }
+                if(thStyle[i].innerHTML == "交易保证金"  && thStyle[i].colSpan == 2){
+                    thStyle[i].style.width = 150+'px';
+                    thStyle[i].style.height = 25+'px';
+                    thStyle[i].setAttribute("style","border-bottom: none;");
+                    var para0 = document.createElement("div");
+                    para0.setAttribute("style","border-bottom: solid #999999 1px;margin:0;margin-top:3px;margin-left:10px;margin-right:10px;");
+                    thStyle[i].appendChild(para0);
+                }
+                if(thStyle[i].innerHTML == "比例"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "金额(元/手)"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "涨跌停板" && thStyle[i].colSpan>1){ //日交易参数样式
+                    thStyle[i].style.width = 225+'px';
+                    thStyle[i].style.height = 25+'px';
+                    var para1 = document.createElement("div");
+                    para1.setAttribute("style","border-bottom: solid #999999 1px;margin:0;margin-top:3px;margin-left:10px;margin-right:10px;");
+                    thStyle[i].setAttribute("style","border-bottom: none;");
+                    thStyle[i].appendChild(para1);
+                }
+                if(thStyle[i].innerHTML == "涨跌停板" && thStyle[i].colSpan==1){ //月交易参数样式
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                    thStyle[i].setAttribute("style","border-bottom: none;");
+                    var para1 = document.createElement("div");
+                    para1.setAttribute("style","border-bottom: solid #999999 1px;margin:0;margin-top:3px;margin-left:10px;margin-right:10px;");
+                    thStyle[i].appendChild(para1);
+                }
+                if(thStyle[i].innerHTML == "涨跌停板比例"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "涨停板价位(元)"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "跌停板价位(元)"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "持仓限额(手)"){
+                    thStyle[i].style.width = 200+'px';
+                    thStyle[i].style.height = 25+'px';
+                    thStyle[i].setAttribute("style","border-bottom: none;");
+                    var para2 = document.createElement("div");
+                    para2.setAttribute("style","border-bottom: solid #999999 1px;margin:0;margin-top:3px;margin-left:10px;margin-right:10px;");
+                    thStyle[i].appendChild(para2);
+                }
+                if(thStyle[i].innerHTML == "非期货公司会员"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "客户"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "合约代码"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "交易单位"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "最小变动价位"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "开始交易日"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "最后交易日"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "最后交割日"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "最大下单手数"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == "最小下单手数"){
+                    thStyle[i].style.width = 100+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+                if(thStyle[i].innerHTML == " 优先级"){
+                    thStyle[i].style.width = 75+'px';
+                    thStyle[i].style.height = 25+'px';
+                }
+
+                //交易参数 end
+            }
+
+        }
+        //DOM表格P标签
+        function pFormat(){
+            var pStyle = document.getElementsByTagName('p');//获取P标签
+            for(var j=0;j<pStyle.length;j++){
+                if(pStyle[j].align != 'center'){
+                    //给标题栏赋样式
+                    pStyle[j].style.backgroundColor = '#eeeefd';
+                    pStyle[j].style.fontSize = 13+'px';
+                    pStyle[j].style.height = 37+'px';
+                    pStyle[j].style.lineHeight =  37+'px';
+                    pStyle[j].style.marginLeft = -12+'px';
+                    pStyle[j].style.paddingLeft = 12+'px';
+                }
+            }
+        }
+
+        function nowDate(){
+            var date = new Date();
+            var idLevel ;
+            var year = date.getFullYear();
+            var month = date.getMonth()+1;
+            var day = date.getDate();
+            if(month < 10){
+                month = "0" + month;
+            }
+            if(day <10){
+                day = "0" + day;
+            }
+            var formatDay = year + "-" + month + "-" + day;
+            return formatDay;
+        }
+    </script>
+</body>
+</html>

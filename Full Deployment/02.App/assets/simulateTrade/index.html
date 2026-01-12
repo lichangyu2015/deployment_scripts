@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="./favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模拟交易</title>
+  <script type="module" crossorigin src="./assets/index-Bib7y9tw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CG2zvSWa.css">
+  <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
+  <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script src="./ua-parser.min.js"></script>
+  <!-- 浏览器检测代码 -->
+  <script>
+    // 解析ua，判断浏览器版本是否满足
+    const parser = new UAParser(window.navigator.userAgent);
+    const browser = parser.getResult().browser;
+    console.log('browser ', browser);
+    function get360ENTVerByChromeVer(userAgent) {
+      if (userAgent.includes('QIHU 360ENT')) {
+        const chromeMatch = userAgent.match(/Chrome\/([\d.]+)/);
+        if (chromeMatch) {
+          return parseFloat(chromeMatch[1]);
+        }
+      }
+      return 0;
+    }
+    var browserVersion = browser.major;
+    if (browserVersion == undefined) { // 如果版本为undefined，则判定为旧版本。
+      browserVersion = 0;
+    }
+    if (browser.name === '360 Browser') {
+      browserVersion = get360ENTVerByChromeVer(window.navigator.userAgent);
+    }
+    const isValidBrowser = (
+      (browser.name === 'Chrome' && browserVersion > 82) ||
+      (browser.name === 'Firefox' && browserVersion > 73) ||
+      (browser.name === 'Edge' && browserVersion > 79) ||
+      (browser.name === 'Safari' && browserVersion > 12)
+    );
+
+    // 默认分支：如果浏览器不在列表中，就放过
+    if (!isValidBrowser && !['Chrome', 'Firefox', 'Edge', 'Safari'].includes(browser.name)) {
+      isValidBrowser = true;
+    }
+
+    if (!isValidBrowser) {
+      const tmpApp = document.createElement('div');
+      tmpApp.innerHTML = `
+        <div style="text-align:center; margin-top:190px;">
+          <img src="./browser_update.png" alt="" style="width:160px;height:160px;"/>
+          <h1 style="font-family:PingFangSC-Semibold;font-size:30px;color:#666666;letter-spacing:0;font-weight:600;">浏览器版本过低</h1>
+          <div style="margin-top:8px;font-family: PingFang-SC-Medium;font-size: 14px;color: #666666;letter-spacing: 0;font-weight: 500;">请升级您的浏览器或使用其他新版浏览器, 当前浏览器版本：${browser.name} : ${browser.version}</div>
+        </div>
+      `;
+      document.getElementById('app').outerHTML = tmpApp.innerHTML;
+    }
+  </script>
+  <script>
+    const originalAddEventListener = window.addEventListener;
+    // 覆盖 addEventListener 方法
+    window.addEventListener = function (type, listener, options) {
+      // 如果是 beforeunload 事件，则阻止注册
+      if (type === 'beforeunload') {
+        console.warn('阻止注册 beforeunload 事件处理程序');
+        return;
+      }
+      return originalAddEventListener.call(this, type, listener, options);
+    }
+  </script>
+  <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+  <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-ObzAKSpR.js"></script>
+  <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/index-legacy-BzUs4it9.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+</body>
+
+</html>

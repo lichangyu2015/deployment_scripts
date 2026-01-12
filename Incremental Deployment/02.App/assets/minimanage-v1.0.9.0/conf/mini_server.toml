@@ -1,0 +1,293 @@
+[server]
+#host = "172.52.143.143"
+host = "localhost"
+#会话超时时间单位分钟 默认值30
+cookie_expire = 30000
+#http服务端口号
+port = 8071
+#tcp端口号
+tcp_port = 6635
+#tcp连接超时时间单位ms
+tcp_timeout = 1000
+tcp_retry_times = 3
+#allow cors
+cors = true
+allow_cors = ["http://localhost","http://localhost:8080"]
+#代理Info服务http Host(预览时调用),不需要时为空或者不写
+info_host = "https://fipdev.dfitc.com.cn"
+#代理服务http端口号(预览时调用)
+info_port = 18888
+authenticator = true
+#是否使用加密配置文件
+encode = false
+
+[safety]
+#是否进行安全性验证,true 验证， false 不验证
+safety_check_enable = false
+#相同API数据包接收处理数量上线，当超限后认为是重放攻击
+api_package_max_count = 2
+#API数据包指纹保存有效时间 单位秒
+api_package_keeptime = 3600
+
+[log]
+#log level info<warn<error
+level = "info"
+info = "../log/info.log"
+error = "../log/error.log"
+#是否输出到控制台
+console = true
+#是否每天生成一个日志文件
+daily = true
+spec="0 */1 * * *"
+
+[db]
+db_type="mysql"
+db_name="inner.db"
+#数据库连接对mysql,oracle有效
+db_url="root:password@tcp(127.0.0.1:3306)/infoservice_mini?charset=utf8"
+#数据库最大空闲连接数
+max_idle_conns = 100
+#数据库同时开启最大连接数
+max_open_conns = 100
+#只对sqlite3和mysql有效
+
+[db.backup]
+switch = true
+#backup file path
+dir = "/home/dfitc/xone-mtp/db_backup"
+interval = 60
+
+[upload]
+#upload file path
+upload_dir = "/home/dfitc/xone-mtp/server_mini/miniinfo/bin"
+http_file_url = "/file/"
+http_info_url = "/info/"
+limit_size = 120000
+image_suffix = ".jpg,.png"
+file_suffix = ".txt,.doc,.docx,.csv,.xls,.xlsx,.pdf,.ppt,.pptx,.pps,.ppsx"
+video_suffix = ".mp4"
+audio_suffix = ".aac,.mp3"
+
+[page]
+is_create_static_page = false
+static_page = "html"
+create_page_num = 10
+
+[push]
+pushInterval = 180
+retryTimes = 20
+
+[oth_server]
+user_url = "http://127.0.0.1:8085/"
+
+[access_url]
+#template url
+template_file_dir = "/file/template/"
+access_host = "https://nginx_domain_name:18888"
+access_resource_host= "https://nginx_domain_name:18888"
+#批量授权导入模板
+batch_auth_template_file = "quot_auth_template.xlsx"
+#公众号页面url，微信不涉及
+official_account_mng_url = "http://124.93.32.65:52009"
+#客户经理导入模板
+account_manager_template_file = "account_manager_template.xlsx"
+
+
+[article_refresh]
+refresh_interval = 60
+
+[article_autoDelete]
+run_time = "0 1 * * 1,2,3,4,5"
+expire_date = 10
+
+[articles]
+duplicate = 1.0
+views_num_min = 1
+views_num_max = 100
+#是否使用图片库中图片随机添加资讯标题logo
+AutoSetTitleImg = true
+#使用随机添加资讯标题logo的资讯栏目(研报精选、期货投研等)
+AutoSetTitleImgColunms = "3-1,3-2,3-3,4-1,4-2,4-3,4-4"
+#随机添加资讯标题的图片库名称
+TitleLogoAlbumFolderName = "资讯默认配图"
+#缺省文章来源
+DefaultOrigin = "**期货"
+#是否自动调整资讯标题图大小至缺省分辨率
+AutoResizeTitleImg=true
+TitleImgDefaultWidth=280
+TitleImgDefaultHeight=180
+
+
+
+[cache]
+redisAddr = "127.0.0.1:6379"
+Pwd = "Fip@cachE#0323%"
+#Pwd = "fbc8ec0064d6c68c5b25e6f9acc85dbf3584ad3538166d7c485d86f8298b9d"
+UserRedisAddr="127.0.0.1:6381"
+UserPwd="Fip@cachE#0323%"
+#将资讯缓存到redis中的条数
+column_articles_redis_cache_count = 500
+#已经过期的redis超时时间
+column_articles_not_use_expire_time = 60
+
+#系统资讯栏目清单，禁止删除.@2025.3.20
+[systemColumns]
+prohibit_delete="1,1-1,1-2,1-3,1-4,1-5,1-6,1-7,2,2-1,2-2,2-3,2-4,2-5,3,3-1,3-2,3-3,4,4-1,4-2,4-3,4-4,5,5-1,5-2"
+#专题课程的栏目level: 8
+course=""
+
+[columnsFilter]
+80="17,23,23-1"
+
+#公版中需要排除掉的栏目 22代表浙商动态
+[excludedColumns]
+dfitc = ""
+
+#数据报表定时监控
+[monitor_report]
+monitor_time = "00 08 * * 1,2,3,4,5"
+
+#会员单位设置(针对掌厅私有业务)
+[department]
+department_name = "**期货"
+department_code = "168"
+member_dept_number = "168"
+member_key = "62f14561b**"
+member_secret = "AgWKsG*****"
+#admin账号缺省的组织机构编码
+admin_default_org_code = "1000"
+#总部(headquarters)的组织机构编码1
+hq_org_code = "1000"
+#总部(headquarters)的组织机构编码2
+hq_org_code2 = "8888"
+
+
+[ecode]
+common_path="./ecode/ecode_common.json"
+business_path="./ecode/ecode_infomanager.json"
+
+[holiday]
+holidayDate = "2015010120150102201502182015021920150220201502232015022420150406201505012015062220150903201509042015100120151002201510052015100620151007201601012016020820160209201602102016021120160212201604042016050220160609201606102016091520160916201610032016100420161005201610062016100720170102201701272017013020170131201702012017020220170403201704042017050120170529201705302017100220171003201710042017100520171006201801012018021520180216201802192018022020180221201804052018040620180430201805012018061820180924201810012018100220181003201810042018100520181231201901012019020420190205201902062019020720190208201904052019050120190502201905032019060720190913201910012019100220191003201910042019100720200101202001242020012720200128202001292020013020200406202005012020050420200505202006252020062620201001202010022020100520201006202010072020100820210101202102112021021220210215202102162021021720210405202105032021050420210505202106142021092020210921202110012021100420211005202110062021100720220103202201312022020120220202202202032022020420220404202204052022050220220503202205042022060320220912202210032022100420221005202210062022100720230102202301232023012420230125202301262023012720230405202305012023050220230503202306222023062320230929202310022023100320231004202310052023100620240101"
+
+[quot_auth]
+estar_exchanges="DCE,SHFE,CZCE,CFFEX,INE,GFEX,FOREIGN_MAIN,FOREX,NYMEX,COMEX,CBOT,CME,CBOE,ICUS,ICEU,LME,HKEX,HKEX0,SGX,TOCOM,BMD,TAIFEX,HNX,DGCX,ICSG,TFEX,KRX,OSE,EUREX,MGEX,EURONEXT,SPREAD_FOREIGN"
+level2_exchanges="DCE,SHFE,CZCE,CFFEX,INE,GFEX"
+da_exchanges="NYMEX,COMEX,CBOT,CME,CBOE,US_ICE,EUR_ICE,LME,HKEX,SGX,TOCOM,MD,APEX,ASX,SFE,DGCX,DME,ICE_SG,TFEX,KRX,JPX,XEUREX"
+
+[xone]
+#是否自动同步掌厅业务到X1柜台
+mb_auto_sync_x1 = true
+#柜台http同步服务接口地址
+xone_server="http://127.0.0.1:8081/fundhandler"
+#合适的交易日
+trade_date="20240308"
+
+[cronTask]
+#查询全部合约定时任务——周一至五.晚间20：30更新，任务完成后还要触发删除过期合约的任务
+#定时从X1柜台查询，info或manage有一个服务从x1查询即可，另外一个从数据库查询
+query_contract_from_x1 = ""
+#从数据库查询合约
+query_contract_from_db = "0 32 20 * * 1,2,3,4,5"  
+filter_expired_contract= "0 35 20 * * 1,2,3,4,5"
+
+
+#腾讯视频缩略图查询使用的参数
+[tencent]
+secretId = "AKIDXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+secretKey = "5HfXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+appId = "1234567890"
+
+#目前不涉及
+[LiveBoardcast]
+#鹅直播的ID
+xiaoeAppId = ""
+#店铺ID，替换app_id
+xiaoeShopId= ""
+
+#栏目管理中的设置参数
+[ColumnsSetting]
+#资讯栏目项支持展示风格设置
+style = "enable"
+#资讯栏目项支持图标设置
+icon = "enable"
+
+
+#短信及验证码的参数配置(目前暂不涉及）
+[sms]
+#冻结时间 单位秒
+freeze_time = 600
+#短信发送次数 单位次数 当超限后,就冻结1800秒
+duration_send_time = 20
+#最大发送时间窗口 比如半小时超过20次在开始冻结冻结时间发送函数  单位秒
+duration_max_time = 300
+#短信验证码有效时间 单位秒
+valid_time = 300
+#短信发送错误次数 单位次数
+wrong_time = 3
+#短信验证码发送间隔 单位秒
+send_time = 60
+template_mobile_business_verify_notify="1"
+sms_platform=""
+
+#移动梦网短信参数配置(目前暂不涉及）
+[msg_mengwang]
+apiurl = "http://175.25.21.202:8901/sms/v2/std/single_send"
+pwd = ""
+userid = ""
+name = "**期货"
+
+
+[msg_51welink]
+#微网通联短信平台——账号配置
+apiurl = "https://api.51welink.com/EncryptionSubmit/SendSms.ashx"
+pwd = "password"
+userid = "userid"
+name = "***期货"
+#验证码类产品id
+productid=1012***
+#通知类产品id
+notice_productid=1012@@@
+
+
+[msg_xuanwu]
+#玄武云短信平台——账号配置 http(s)://{host}:{port}/api/{version}/{domain}/{type}/{function}
+apiurl = "https://hd.mosapi.cn:9000/api/v1.0.0/message/mass/send"
+pwd = "password"
+userid = "userid"
+name ="**期货"
+rsa_public_key=""
+sm2_public_key=""
+
+
+[MiniInfo]
+info_url = "http://127.0.0.1:8061"
+key = "25a9e247360249649bf34c1af080f1a6"
+secret = "oYDv+edG7csPO4DoqfsqzhSFRaLwfWTJJPaZ+3ymSuQ="
+api_send_apply_x1="/mobile-business/send-apply-x1"
+api_query_open_account = "/officialaccount/query-open-account"
+sign_aggrement_url_short_link = "/pages/handle/signaggrement/index"
+
+[email]
+#邮箱发送服务地址
+mail_host ="smtp.163.com"
+#邮箱端口
+mail_port = 25
+#邮箱用户名
+mail_user ="opinion_dec@163.com"
+#邮箱密码或授权码
+mail_pwd  ="SDGFSD2453"
+
+
+[wechat]
+video_dir = "/file/identifyvideo"
+mini_server_path = "/222home/dfitc/xone-mtp/server_mini/miniinfo/bin"
+
+[mobile_business]
+#掌厅业务配置
+#交易权限开发期的模拟测试标识
+demo_data = true
+
+[tencent_trtc]
+#数字类型
+sdk_app_id = 0
+sdk_app_key = ""

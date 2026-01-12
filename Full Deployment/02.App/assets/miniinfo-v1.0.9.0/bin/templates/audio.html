@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>{{.Article.Title}}</title>
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/video-js.min.css">
+    <style>
+        .audio {
+            margin-bottom: 21px;
+            position: relative;
+        }
+
+        .audio .text {
+            position: absolute;
+            margin-top: -72px;
+            left: 65px;
+            max-width: calc(100vw - 2rem - 135px);
+            height: 72px;
+        }
+
+        .audio .text .audio-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #333333;
+            font-size: 17px;
+            margin-bottom: 8px;
+            margin-top: 10px;
+            /*height: 17px;
+            line-height: 17px;*/
+        }
+
+        .audio .text .audio-origin {
+            font-size: 11px;
+            color: #666666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            -webkit-transform: scale(0.91);
+            -webkit-transform-origin-x: 0;
+        }
+
+        .audio .video-js {
+            border-radius: 5px;
+            background: url("../static/img/audio.png") no-repeat;
+            background-position: left;
+            background-size: 47px 17px;
+            background-color: #eeeefd;
+            width: 100%;
+            height: 72px
+        }
+
+        .audio .video-js .vjs-big-play-button {
+            top: 50%;
+            left: unset !important;
+            right: 15px;
+            margin-top: -23px;
+            width: 45px;
+            height: 45px;
+            background: url("../static/img/play-btn.png") no-repeat;
+            background-size: 100% auto;
+            font-size: 0;
+            border: 0;
+        }
+
+        .audio .vjs-big-play-button .vjs-control-text {
+            /*background: url(../static/img/pause.png) no-repeat;*/
+            /*background-size: 100% auto;
+            width: 28px;
+            height: 28px;
+            clip: unset;
+            left: 50%;
+            top: 50%;
+            margin-left: -14px;
+            margin-top: -14px;*/
+        }
+
+        .audio .video-js .vjs-volume-panel, /*.video-js .vjs-play-control,*/
+        .video-js .vjs-fullscreen-control {
+            display: none;
+        }
+
+        .audio .video-js .vjs-play-control {
+            top: -56px;
+            right: 15px;
+            left: unset !important;
+            width: 45px;
+            height: 45px !important;
+            background: url(../static/img/play-btn.png) no-repeat;
+            background-size: 100% auto;
+            font-size: 0;
+            border: 0;
+            position: absolute;
+            outline: none;
+        }
+
+        .audio .vjs-playing .vjs-icon-placeholder {
+            background: url(../static/img/play.png) no-repeat;
+            background-size: 100% auto;
+            width: 28px;
+            height: 28px;
+            clip: unset;
+            left: 50%;
+            top: 50%;
+            margin-left: -14px;
+            margin-top: -14px;
+            position: absolute;
+        }
+
+        .audio .vjs-paused .vjs-icon-placeholder {
+            background: url("../static/img/pause.png") no-repeat;
+            background-size: 100% auto;
+            width: 28px;
+            height: 28px;
+            clip: unset;
+            left: 50%;
+            top: 50%;
+            margin-left: -14px;
+            margin-top: -14px;
+            position: absolute;
+        }
+
+        .audio .video-js .vjs-remaining-time {
+            position: absolute;
+            color: #333333;
+            top: 0;
+            left: unset;
+            text-align: center;
+            right: 15px;
+            width: 45px;
+        }
+
+        .audio .video-js .vjs-remaining-time-display {
+            font-size: 9px;
+            -webkit-transform: scale(0.75);
+            margin-top: -8px;
+            height: 9px;
+            line-height: 9px;
+            width: 45px;
+            margin-left: -13px;
+        }
+
+        .audio .video-js .vjs-control-bar, .video-js .vjs-control {
+            height: 3px;
+        }
+
+        .audio .video-js .vjs-control-bar {
+            /*background-color: #eeeefd;*/
+        }
+
+        .audio .video-js .vjs-play-progress:before {
+            display: none;
+        }
+
+        .audio .video-js .vjs-progress-control {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .audio .video-js .vjs-progress-control .vjs-progress-holder {
+            background-color: #eeeefd;
+            height: 3px;
+            margin: 0;
+        }
+
+        .audio .video-js .vjs-load-progress {
+            height: 3px;
+        }
+
+        .audio .video-js .vjs-load-progress div {
+            background-color: #eeeefd;
+        }
+
+        .audio .video-js .vjs-slider-bar {
+            background-color: #ee3333;
+            height: 3px;
+        }
+
+        p {
+            white-space: normal !important;
+        }
+        .content div{
+            max-width:100%;
+            margin:0px !important;
+        }
+    </style>
+    {{if (eq .FontSize "small")}}
+        <link rel="stylesheet" href="../static/script/reset-small.css">
+    {{else if (eq .FontSize "large")}}
+        <link rel="stylesheet" href="../static/script/reset-large.css">
+    {{else if (eq .FontSize "huge")}}
+        <link rel="stylesheet" href="../static/script/reset-huge.css">
+    {{end}}
+</head>
+<body>
+<header>
+    <h1 class="title">{{.Article.Title | unescaped}}</h1>
+{{/*{{if (eq .Article.TitleFontStyle "0")}}<h1 class="title">{{.Article.Title | unescaped}}</h1>{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "1")}}<h1 class="title"><strong>{{.Article.Title | unescaped}}</strong></h1>{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "2")}}*/}}
+{{/*<h1 class="title"><span style="color: red">{{.Article.Title | unescaped}}</span></h1>*/}}
+{{/*{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "3")}}*/}}
+{{/*<h1 class="title"><strong><span style="color: red">{{.Article.Title | unescaped}}</span></strong></h1>*/}}
+{{/*{{end}}*/}}
+</header>
+<div class="sub-title">
+    <div class="origin">
+    {{if (eq .Article.Label "2") }} <div style="float: left;padding-top: 3px;padding-right: 5px;"><img src="../static/img/hot-icon.png" style="width:15px;height:16px;"></div> {{end}}
+    {{if (eq .Article.Origin "") }} {{else}}{{.Article.Origin}}&nbsp;&nbsp;<span style="font-weight: bolder;">•</span>&nbsp;&nbsp;{{end}}
+    {{.Article.PublishDate | timediff}}
+    </div>
+    <div class="comment" style="display: none;">
+    {{.Article.Comment}}评论
+    </div>
+</div>
+<div class="audio">
+    <audio id="class-video" class="video-js"
+           data-setup='{"controls":true,"preload":"metadata"}'>
+        <source src="{{.Article.VoiceAddr}}" type="audio/mp3">
+    </audio>
+    <div class="text">
+        <div class="audio-title">{{.Article.Title}}</div>
+        <div class="audio-origin">{{.Article.Origin}}</div>
+    </div>
+</div>
+{{if (eq .Article.Summary "")}}
+{{else}}
+<div class="summary">
+    <div class="summary-wrapper">
+        <h3 class="summary-title">摘要</h3>
+        <div class="summary-content">
+        {{.Article.Summary}}
+        </div>
+    </div>
+</div>
+{{end}}
+<div class="content">
+{{.Article.Body | unescaped}}
+</div>
+
+{{if  ne .Article.OriginalTitle ""}}
+    <div style="margin-bottom: 10px">
+        <span style="font-size: 1em; word-break: break-all">{{.Article.OriginalTitle}}</span>
+    </div>
+{{end}}
+{{if  ne .Article.OriginalAuthor ""}}
+    <div style="margin-bottom: 10px">
+        <span style="font-size: 1em; word-break: break-all">{{.Article.OriginalAuthor}}</span>
+    </div>
+{{end}}
+{{/*免责/版权声明*/}}
+<div style="margin-bottom: 30px">
+    <span style="color: #999999;font-size: 0.8em">{{.Declaration}}</span>
+</div>
+
+<div class="like" style="display: none;">
+    <div><img src="../static/img/like.png" alt="" style="width:69px;height: 69px;"></div>
+    <div style="font-size: 15px !important;">喜欢23</div>
+</div>
+
+{{if (eq (len .Refs) 0)}}
+{{else}}
+<div class="ref">
+    <div style="margin-bottom: .8rem">
+        <img src="../static/img/ref.png" alt="" style="vertical-align: middle;width:15px;height: 15px;">
+        <strong style="font-size: 15px !important;">相关文章</strong>
+    </div>
+    <div style="margin: 0 -12px;">
+    {{range .Refs}}
+        <div class="ref-article">
+            <a href="../info/{{ .ArticleId }}" style="text-decoration: none;">
+                <div class="title-img">
+                    <img src="{{ .TitleImgSrc }}" alt="" style="width:90px;height: 60px">
+                </div>
+                <div class="ref-title">
+                    <div class="title-link">{{ .Title }}</div>
+                    <div class="ref-origin">
+                    {{if (eq .Origin "") }} {{else}}{{.Origin}}&nbsp;<span>|</span>&nbsp;{{end}}
+                    {{.Views}}阅读
+                        <div style="float: right">{{.PublishDate | timediff}}</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {{end}}
+    </div>
+</div>
+{{end}}
+
+<script src="../static/script/video.min.js"></script>
+<script src="../static/script/zepto.min.js"></script>
+<script>
+    window.VIDEOJS_NO_DYNAMIC_STYLE = true
+    var audio = videojs('class-video')
+    /*var audio = videojs('class-video')*/
+    /*document.getElementsByClassName('audio')[0].onclick = function () {
+        document.querySelector('audio').play()
+    }*/
+    /*audio.on('play',function () {
+        audio.play()
+    })
+    audio.on('pause',function () {
+        audio.pause()
+    })*/
+    //英文文章要做特殊的样式设定
+    {{if (.IsEng)}}
+    var eles = [$('.summary-content'), $('.content')];
+    eles.forEach(function (item) {
+        item.addClass('en');
+        item.css('font-family', 'Georgia Pro Cond,Georgia,Times New Roman,serif !important');
+        item.css('word-break', 'break-word');
+        item.css('text-align', 'initial');
+    });
+    $('.summary-title').text('Summary');
+    {{end}}
+</script>
+
+
+</body>
+</html>

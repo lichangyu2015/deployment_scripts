@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>{{.CompanyName}}</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/css/business.css" rel="stylesheet">
+    <link href="/static/css/slidercaptcha.css" rel="stylesheet">
+    <script type="text/javascript" src="/static/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="/static/custom/setting.js"></script>
+    <script type="text/javascript" src="/static/custom/jsencrypt.js"></script>
+    <script type="text/javascript" src="/static/business.js"></script>
+    <script type="text/javascript" src="/static/longbow.slidercaptcha.js"></script>
+</head>
+<body>
+<div class="container">
+    <h2 class="title page-title"><b>欢迎绑定资金账号</b></h2>
+    <div class="login-container">
+        <h3 class="title section-title"><b>手机登录</b></h3>
+        <div class="slidercaptcha card" hidden>
+            <div class="card-header">
+                <span id="securityTitle" style="font-size: .7rem;">请完成安全验证！</span>
+                <i class="refreshIcon fa fa-repeat" onclick="captchaReset()"></i>
+            </div>
+            <div class="card-body">
+                <div id="slideCaptcha"></div>
+            </div>
+        </div>
+        <form class="form-content">
+            <div class="mobile-verify-login">
+                <input name="mobile" id="mobile" type="text" class="business-input" style="width: 100%;"
+                       placeholder="请输入您开户预留的手机号" aria-label="Mobile" aria-describedby="basic-addon1"
+                       onkeyup="value=value.replace(/[^0-9]/g,'')"
+                       oninput="checkMobile(this.value);if(this.value.length > 11) this.value = this.value.slice(0,11)">
+                <div class="invalid-custom invalid-feedback fade hide">
+                    手机号码格式不正确
+                </div>
+                <div class="verify-code-container">
+                    <input name="captchaDigits" type="text" class="business-input" placeholder="请输入图形验证码" aria-label="CaptchaDigits"
+                           id="captchaDigits"
+                           onkeyup="value=value.replace(/[^0-9]/g,'')"
+                           aria-label="MobileCaptchaDigits" aria-describedby="basic-addon2"
+                           maxlength="4" oninput="checkCaptchaDigits(this.value);if(this.value.length > 4) this.value = this.value.slice(0,4)">
+                    <div class="invalid-custom invalid-feedback fade hide">
+                        图形验证码格式不正确
+                    </div>
+                    <a  href="#" role="button">
+                        <img id="captcha" style="width: 38%;margin-top: -0.4rem;height: 2rem;" src="/captcha/{{.CaptchaId}}.png" alt="Captcha image">
+                    </a>
+                    <input type="hidden" name="captchaId" value="{{.CaptchaId}}">
+                </div>
+                <div class="verify-code-container">
+                    <input name="MobileCaptchaDigits" id="MobileCaptchaDigits" type="text" class="business-input"
+                           placeholder="请输入验证码"
+                           onkeyup="value=value.replace(/[^0-9]/g,'')"
+                           aria-label="MobileCaptchaDigits" aria-describedby="basic-addon2"
+                           maxlength="6" oninput="checkMobileCaptchaDigits(this.value);if(this.value.length > 6) this.value = this.value.slice(0,6)">
+                    <div class="invalid-custom invalid-feedback fade hide">
+                        验证码格式不正确
+                    </div>
+                    <button id="sendCaptcha" data-dismiss="alert" class="send-verify-code"
+                    style="width: 39%;height: 67%;margin-top: -0.6rem;margin-right:-0.4rem;color: white;background-color: #6c757d;
+                        border-style:none;border-color:#007bff;border-radius: 5px;">发送验证码</button>
+                </div>
+                <input type="hidden" name="MobileCaptchaId">
+                <input type="hidden" name="AccessToken" value="{{.AccessToken}}">
+                <input type="hidden" name="OpenId" value="{{.OpenId}}">
+                <input type="hidden" name="UnionId" id="UnionId" value="{{.UnionId}}">
+                <input type="hidden" name="AppName" id="AppName" value="{{.AppName}}">
+            </div>
+            <p></p>
+
+            <button id="submit" type="button" class="btn btn-secondary business-btn" disabled="disabled"
+                style="background-color: #6c757d;opacity: 100%;border-color: unset">下一步</button>
+        </form>
+    </div>
+    <br><br><br><br><br><br>
+    <div class="card-footer">
+        <span style="color: #A9A9A9">{{.FilingName}}</span>
+        <a href="{{.FilingUrl}}" target="_blank" style="color: #A9A9A9;font-size: 13px">{{.FilingNo}}</a>
+    </div>
+</div>
+
+<style>
+    body {
+        font-size: 12px;
+    }
+
+    .verify-code-container input  {
+        width: 60%;
+    }
+
+    .alert-container {
+        position: absolute;
+        width: 100%;
+        top: 3.5rem
+    }
+
+    .alert {
+        font-size: 0.8rem;
+    }
+
+    .alert button.close {
+        padding: 0.55rem 1.25rem;
+    }
+
+    .invalid-custom {
+        position: absolute;
+        font-size: 0.7rem;
+    }
+
+    .login-container {
+        position: relative;
+        margin: 2rem auto;
+    }
+
+    .login-container .card-header h5 {
+        margin-bottom: 0px;
+    }
+
+    .login-container .card-body form {
+        font-size: 1rem;
+        margin-top: 5%;
+    }
+
+    .login-container .card-body {
+        height: 30px;
+    }
+
+    .login-container .input-group-custom .prepend div {
+        left: 2rem;
+        top: 0.5rem;
+    }
+
+    .login-container p {
+        color: red;
+        text-align: center;
+        font-size: 0.8rem;
+    }
+
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none !important;
+    }
+
+    input::-webkit-outer-spin-button {
+        -webkit-appearance: none !important;
+    }
+
+    input[type='number'] {
+        -moz-appearance: textfield !important;
+    }
+
+    .slidercaptcha {
+        margin: 0 auto;
+        width: 280px;
+        height: 155px;
+        border-radius: 4px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.125);
+        margin-top: 2rem;
+    }
+
+    .slidercaptcha .card-body {
+        padding: 0rem;
+    }
+
+    .slidercaptcha canvas:first-child {
+        border-radius: 4px;
+        border: 1px solid #e6e8eb;
+    }
+
+    .slidercaptcha.card .card-header {
+        background-image: none;
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .refreshIcon {
+        margin-right: 20px;
+        margin-top: 20px;
+    }
+
+    .card-footer {
+        position: fixed;
+        right: 15px;
+        left: 15px;
+        bottom: 15px;
+        background-color: #595959;
+        color: white;
+        /*width: 100%;*/
+        font-size: 13px;
+    }
+    .card-footer:last-child {
+        border-radius: unset;
+    }
+    @media (min-aspect-ratio: 13/20) {
+        .card-footer {
+            display: none;
+        }
+    }
+</style>
+<script>
+    //警告框
+    var clearId;
+    var $captcha;
+
+    function captchaReset() {
+        $captcha.sliderCaptcha('reset');
+    }
+
+    var captchaId;
+    var imageEnable = true;
+    let alertFunc = function (msg) {
+        closeAlert = function () {
+            if (clearId) {
+                clearTimeout(clearId)
+            }
+            if ($('.alert').length > 0) {
+                $('.alert').alert('close')
+            }
+        };
+        closeAlert()
+        var alertHtml = '<div class="alert-container d-flex justify-content-center">' +
+            '<div class="alert alert-danger alert-dismissible fade show" role="alert">' + msg +
+            '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+            '<span aria-hidden="true">&times;</span>' +
+            '</button>' +
+            '</div></div>';
+        $('body').append(alertHtml)
+        clearId = setTimeout(closeAlert, 5000)
+    };
+    //刷新验证码
+    $('#captcha').click(function(evObj){
+        if (imageEnable == false) {
+            return false
+        }
+        if(captchaId) {
+            $("img#captcha").attr("src", "/captcha/" + captchaId + ".png")
+            $("input[name=captchaId]").attr("value", captchaId)
+            captchaId = null
+        } else {
+            UML.setSrcQuery($("img#captcha"), "reload=" + (new Date()).getTime())
+            return false
+        }
+    });
+
+    function checkMobile(value) {
+        var vm = $("#submit")
+        var cm = $('#sendCaptcha')
+        if (value.length >= 11){
+            if ($('#captchaDigits').val().length >= 4) {
+                cm.removeAttr("disabled")
+                cm.css("background-color","#007BFF")
+                if ($('#MobileCaptchaDigits').val().length >= 6) {
+                    vm.removeAttr("disabled")
+                    vm.css("background-color","#007BFF")
+                }
+            }
+        } else {
+            vm.attr("disabled", "")
+            vm.css("background-color","#6C757D")
+            cm.attr("disabled", "")
+            cm.css("background-color","#6C757D")
+            $('p').text("")
+        }
+    }
+
+    function checkCaptchaDigits(value) {
+        var vm = $("#submit")
+        var cm = $('#sendCaptcha')
+        if (value.length >= 4) {
+            $.post("/image/captcha?",
+                $('form').serialize(),
+                resHandler,
+                "json"
+            )
+            function resHandler(data, status, xhr) {
+                if (status == "success") {
+                    if (data.Error) {
+                        $('p').text(data.Error)
+                        return
+                    } else {
+                        $('p').text("")
+                        if ($('#mobile').val().length >= 11) {
+                            cm.css("background-color","#007BFF")
+                            cm.removeAttr("disabled")
+                        } else {
+                            cm.css("background-color","#6C757D")
+                            cm.attr("disabled", "")
+                        }
+                        if ($('#mobile').val().length >= 11 && $('#MobileCaptchaDigits').val().length >= 6) {
+                            vm.removeAttr("disabled")
+                            vm.css("background-color","#007BFF")
+                        } else {
+                            vm.css("background-color","#6C757D")
+                            vm.attr("disabled", "")
+                        }
+                    }
+                } else {
+                    console.error("失败", data)
+                }
+            }
+        } else {
+            vm.attr("disabled", "")
+            vm.css("background-color","#6C757D")
+            cm.attr("disabled", "")
+            cm.css("background-color","#6C757D")
+            $('p').text("")
+        }
+    }
+
+    function checkMobileCaptchaDigits(value) {
+        var vm = $("#submit")
+        if (value.length >= 6 && $('#mobile').val().length >= 11 && $('#captchaDigits').val().length >= 4) {
+            vm.removeAttr("disabled")
+            vm.css("background-color","#007BFF")
+        } else {
+            vm.attr("disabled", "")
+            vm.css("background-color","#6C757D")
+        }
+    }
+
+    $('#mobile').on('keydown',function(value){
+        if (value.keyCode === 8) {
+            return
+        }
+    })
+
+    $('#captchaDigits').on('keydown',function(value){
+        if (value.keyCode === 8) {
+            return
+        }
+    })
+
+    $('#MobileCaptchaDigits').on('keydown',function(value){
+        if (value.keyCode === 8) {
+            return
+        }
+    })
+
+    //发送手机验证码
+    var timer;
+    $("#sendCaptcha").click(function () {
+        let reg = /^(1[3-9]\d{9})$/
+        let mobileValid = $("input[name=mobile]")
+        if (mobileValid.val() == "" || !mobileValid.val().match(reg)) {
+            return false
+        }
+        let numberReg = /^(\d{4})$/
+        let numberValid = $("input[name=captchaDigits]")
+        if (numberValid.val() == "" || !numberValid.val().match(numberReg)) {
+            return false
+        }
+        $(".slidercaptcha").removeAttr("hidden")
+        $(".form-content").attr("hidden","true")
+        $captcha = $('#slideCaptcha').sliderCaptcha({
+            repeatIcon: 'fa fa-redo',
+            setSrc: function () {
+                return '/static/images/Pic' + Math.round(Math.random() * 23) + '.jpg';
+            },
+            onSuccess: function () {  //成功事件
+                $("#securityTitle").text("安全验证已通过！");
+                setTimeout(function () {
+                    $(".form-content").removeAttr("hidden")
+                    $(".slidercaptcha").attr("hidden","true");
+                    captchaReset()
+                    $("#securityTitle").text("请完成安全验证！");
+                    var vm = $("#sendCaptcha")
+                    vm.attr("disabled", "")
+                    imageEnable = false
+                    $('input[name=captchaDigits]').attr("readonly", "true")
+                    $("input[name=mobile]").attr("readonly", "true")
+                    $.post("/mobile/captcha",
+                        $('form').serialize(),
+                        resHandler,
+                        "json"
+                    )
+
+                }, 500);
+            }
+        });
+
+        function resHandler(data, status, xhr) {
+            if (status == "success") {
+                captchaId = data.CaptchaId
+                if (data.errMsg) {
+                    $('p').text(data.errMsg)
+                } else if (data.Error) {
+                    $('p').text(data.Error)
+                    if (data.CaptchaId) {
+                        $("img#captcha").attr("src", "/captcha/" + data.CaptchaId + ".png")
+                        $("input[name=captchaId]").attr("value", data.CaptchaId)
+                        $("#sendCaptcha").removeAttr("disabled")
+                        $("input[name=mobile]").removeAttr("readonly")
+                        $('input[name=captchaDigits]').removeAttr("readonly")
+                        imageEnable = true
+                    }
+                } else {
+                    if (data.MobileCaptchaId) {
+                        $("input[name=MobileCaptchaId]").val(data.MobileCaptchaId)
+                        var time = 60;
+                        var vm = $("#sendCaptcha")
+                        timer = setInterval(function () {
+                            time--;
+                            vm.text(time + "秒");
+                            if (time == 0) {
+                                clearInterval(timer);
+                                vm.text("重新获取");
+                                vm.removeAttr("disabled")
+                                $("input[name=mobile]").removeAttr("readonly")
+                                $('input[name=captchaDigits]').removeAttr("readonly")
+                                imageEnable = true
+                            }
+                        }, 1000);
+                        $('p').text("")
+                    }
+                }
+            } else {
+                console.error("失败", data)
+            }
+        }
+    });
+
+    //表单校验
+    let checkFormItem = function (valid, vm) {
+        if (!valid) {
+            vm.removeClass("is-valid")
+            vm.addClass("is-invalid")
+            vm.parent().find('.invalid-custom').removeClass('hide')
+            vm.parent().find('.invalid-custom').addClass('show')
+        } else {
+            vm.addClass("is-valid")
+            vm.removeClass("is-invalid")
+            vm.parent().find('.invalid-custom').removeClass('show')
+            vm.parent().find('.invalid-custom').addClass('hide')
+        }
+    }
+
+    $('input[name=mobile]').blur(function () {
+        let reg = /^(1[3-9]\d{9})$/
+        let vm = $(this)
+        checkFormItem(vm.val() != "" && vm.val().match(reg), vm)
+    });
+
+    //图形验证码
+    $('input[name=captchaDigits]').blur(function() {
+        let reg = /^(\d{4})$/
+        let vm = $(this)
+        checkFormItem(vm.val() != "" && vm.val().match(reg), vm)
+    });
+
+    $('input[name=MobileCaptchaDigits]').blur(function () {
+        let reg = /^(\d{6})$/
+        let vm = $(this)
+        checkFormItem(vm.val() != "" && vm.val().match(reg), vm)
+    });
+
+    $('#submit').click(function (evObj) {
+        let mobile = $("input[name=mobile]")
+        let captchaDigits = $("input[name=captchaDigits]")
+        let MobileCaptchaDigits = $("input[name=MobileCaptchaDigits]")
+        if (mobile.val() == "") {
+            // alertFunc("手机号不能为空")
+            mobile.blur()
+            return false
+        } else if (captchaDigits.val() == "") {
+            // alertFunc("手机验证码不能为空")
+            captchaDigits.blur()
+            return false
+        } else if (MobileCaptchaDigits.val() == "") {
+            // alertFunc("手机验证码不能为空")
+            MobileCaptchaDigits.blur()
+            return false
+        } else if ($('.is-invalid').length > 0) {
+            return false
+        }
+        $.post("/mini-program-login?",
+            $('form').serialize(),
+            resHandler,
+            "json"
+        )
+
+        function resHandler(data, status, xhr) {
+            if (status == "success") {
+                if (data.Error) {
+                    $('p').text(data.Error)
+                    if (data.CaptchaId) {
+                        $("img#captcha").attr("src", "/captcha/" + data.CaptchaId + ".png")
+                        $("input[name=captchaId]").attr("value", data.CaptchaId)
+                        $("#sendCaptcha").removeAttr("disabled")
+                    }
+                } else {
+                    if (data.errMsg) {
+                        $('p').text(data.errMsg)
+                    } else {
+                        $("#submit").attr("disabled","true")
+                        sessionStorage.setItem("phoneNo", mobile.val())
+                        sessionStorage.setItem("accessToken", data.accessToken)
+                        sessionStorage.setItem("openId", data.openId)
+                        sessionStorage.setItem("appName", data.appName)
+                        sessionStorage.setItem("unionId", data.unionId)
+                        let toUrl = UML.urlParam("from")
+                        if (toUrl == 0) {
+                            toUrl = UML.apiPrefix + "/mini-program-register"
+                        }
+                        $(location).attr('href', toUrl)
+                    }
+                }
+            } else {
+                console.error("失败", data)
+            }
+        }
+    });
+</script>
+</body>
+</html>

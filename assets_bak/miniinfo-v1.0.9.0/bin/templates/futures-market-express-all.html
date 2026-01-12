@@ -1,0 +1,1114 @@
+<div class="tab-page tab-page-show">
+    <!--收盘行情-->
+    <div class="split-line"></div>
+    <div class="chart">
+        <div id="quotationDiv" class="chart-title"><span>收盘行情报告</span></div>
+        <div class="chart-line"></div>
+        <div class="chart-info" id="close_report" style="width: 100%;height: 250px"></div>
+        <div class="hide-info">
+            <div class="grid-title">统计单位 (手) (亿元)</div>
+            <div class="grid-info grid-info-show">
+                <table style="width: 100%;">
+                    <thead>
+                    <th></th>
+                    <th>成交量</th>
+                    <th>成交量占比</th>
+                    </thead>
+                    <tbody>
+                    {{range .CloseReport.t1}}
+                    <tr>
+                        <td class="text-td">{{index . 0}}</td>
+                        <td class="num-td">{{index . 1}}</td>
+                        <td class="num-td">{{index . 2}}</td>
+                    </tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-info grid-info-show">
+                <div class="lock-col">
+                    <table>
+                        <thead>
+                        <th></th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t2}}
+                        <tr>
+                            <td class="text-td">{{index . 0}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="oth-col">
+                    <table style="width: 360px">
+                        <thead>
+                        <th>成交额</th>
+                        <th>成交额占比</th>
+                        <th>持仓金额</th>
+                        <th>资金流动</th>
+                        </thead>
+                        <tbody>
+                        {{range .CloseReport.t2}}
+                        <tr>
+                            <td class="num-td">{{index . 1}}</td>
+                            <td class="num-td">{{index . 2}}</td>
+                            <td class="num-td">{{index . 3}}</td>
+                            <td class="num-td">{{index . 4}}</td>
+                        </tr>
+                        {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="scroll-tip"></div>
+            </div>
+            <div class="grid-info grid-info-show">
+                <table style="width: 100%">
+                    <thead>
+                    <th></th>
+                    <th>持仓量</th>
+                    <th>持仓量占比</th>
+                    <th>日增仓</th>
+                    </thead>
+                    <tbody>
+                    {{range .CloseReport.t3}}
+                    <tr>
+                        <td class="text-td">{{index . 0}}</td>
+                        <td class="num-td">{{index . 1}}</td>
+                        <td class="num-td">{{index . 2}}</td>
+                        <td class="num-td">{{index . 3}}</td>
+                    </tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-title grid-focus-title">年度累计收盘行情</div>
+            <div class="grid-info grid-info-show">
+                <table style="width: 100%">
+                    <thead>
+                    <th></th>
+                    <th>本年累计成交量</th>
+                    <th>累计占比</th>
+                    <th>日均成交量</th>
+                    </thead>
+                    <tbody>
+                    {{range .CloseReport.t4}}
+                    <tr>
+                        <td class="text-td">{{index . 0}}</td>
+                        <td class="num-td">{{index . 1}}</td>
+                        <td class="num-td">{{index . 2}}</td>
+                        <td class="num-td">{{index . 3}}</td>
+                    </tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-title grid-focus-title">指数行情</div>
+            <div class="grid-info grid-info-show">
+                <table style="width: 100%">
+                    <thead>
+                    <th></th>
+                    <th>收盘价</th>
+                    <th>涨跌</th>
+                    <th>成交额</th>
+                    </thead>
+                    <tbody>
+                    {{range .CloseReport.t5}}
+                    <tr>
+                        <td class="text-td">{{index . 0}}</td>
+                        <td class="num-td">{{index . 1}}</td>
+                        <td class="num-td">{{index . 2}}</td>
+                        <td class="num-td">{{index . 3}}</td>
+                    </tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="open-close show-more">
+            <span>展开图表详情</span>
+            <i></i>
+        </div>
+
+    </div>
+    <!--各品种主力-->
+    <div class="split-line"></div>
+    <div class="chart">
+        <div class="chart-title"><span>各品种主力</span></div>
+        <div class="chart-line"></div>
+        <div class="tabs">
+            <div class="tab tab-var checked">大商所</div>
+            <div class="tab ">上期所</div>
+            <div class="tab ">郑商所</div>
+            <div class="tab ">中金所</div>
+        </div>
+        <div class="grid-info grid-info-show">
+            <div class="lock-col">
+                <table>
+                    <thead>
+                    <th>合约名称</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .MainVarity.Variety}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="text-td">{{.}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="text-td">{{.}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="oth-col">
+                <table style="width: 450px">
+                    <thead>
+                    <th>成交量</th>
+                    <th>持仓量</th>
+                    <th>成交额</th>
+                    <th>结算价</th>
+                    <th>涨跌</th>
+                    </thead>
+                    <tbody>
+                    {{range $i,$e := .MainVarity.Data}}
+                    {{if (le $i 4)}}
+                    <tr>
+                        <td class="num-td">{{.volume}}</td>
+                        <td class="num-td">{{.openInterest}}</td>
+                        <td class="num-td">{{.turnover}}</td>
+                        <td class="num-td">{{.settlePrice}}</td>
+                        <td class="num-td">{{.changePrice}}</td>
+                    </tr>
+                    {{else}}
+                    <tr class="hide-tr">
+                        <td class="num-td">{{.volume}}</td>
+                        <td class="num-td">{{.openInterest}}</td>
+                        <td class="num-td">{{.turnover}}</td>
+                        <td class="num-td">{{.settlePrice}}</td>
+                        <td class="num-td">{{.changePrice}}</td>
+                    </tr>
+                    {{end}}
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="scroll-tip"></div>
+        </div>
+    {{/*<div class="grid-info">
+        <div class="lock-col">
+            <table>
+                <thead>
+                <th>合约名称</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-td">铁矿石1805</td>
+                </tr>
+                <tr>
+                    <td class="text-td">铁矿石1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">铁矿石1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">铁矿石1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">铁矿石1805</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="oth-col">
+            <table style="width: 450px">
+                <thead>
+                <th>成交量</th>
+                <th>持仓量</th>
+                <th>成交额</th>
+                <th>结算价</th>
+                <th>涨跌</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr>
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="scroll-tip"></div>
+    </div>
+    <div class="grid-info">
+        <div class="lock-col">
+            <table>
+                <thead>
+                <th>合约名称</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                <tr>
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="oth-col">
+            <table style="width: 450px">
+                <thead>
+                <th>成交量</th>
+                <th>持仓量</th>
+                <th>成交额</th>
+                <th>结算价</th>
+                <th>涨跌</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr>
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="scroll-tip"></div>
+    </div>
+    <div class="grid-info">
+        <div class="lock-col">
+            <table>
+                <thead>
+                <th>合约名称</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                <tr>
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="text-td">豆一1805</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="oth-col">
+            <table style="width: 450px">
+                <thead>
+                <th>成交量</th>
+                <th>持仓量</th>
+                <th>成交额</th>
+                <th>结算价</th>
+                <th>涨跌</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr>
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                <tr class="hide-tr">
+                    <td class="num-td">12.98</td>
+                    <td class="num-td">9686.35</td>
+                    <td class="num-td">341.45</td>
+                    <td class="num-td">963.41</td>
+                    <td class="num-td">45</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="scroll-tip"></div>
+    </div>*/}}
+        <div class="desc">
+            <ol>
+                <li>(1) 价格：元/吨，鸡蛋为元/500千克，纤维板、胶合板为元/张</li>
+                <li>(2) 成交量、持仓量：手 (按单边计算)</li>
+                <li>(3) 成交额：万元 (按单边计算)</li>
+                <li>(4) 涨跌=今结算价-前结算价</li>
+            </ol>
+        </div>
+        <div class="more-btn">查看更多</div>
+    </div>
+    <!--成交量前十排名-->
+    <div class="split-line"></div>
+    <div class="chart">
+        <div class="chart-title"><span>成交量前十排名</span></div>
+        <div class="chart-line"></div>
+        <div class="chart-info" id="top10_rank" style="width: 100%;height: 300px"></div>
+    </div>
+    <!--持仓流入流出-->
+    <div class="split-line"></div>
+    <div class="chart">
+        <div class="chart-title"><span>持仓资金流入流出</span><span class="chart-title-sub">单位：亿元</span></div>
+        <div class="chart-line"></div>
+        <div class="chart-info" id="in_out" style="width: 100%;height: 560px"></div>
+    </div>
+    <!--期货市场行情-->
+    <div class="split-line"></div>
+    <div class="chart">
+        <div class="chart-title"><span>期货市场行情</span></div>
+        <div class="chart-line"></div>
+        <div class="tabs">
+            <div class="tab tab-var checked">大商所</div>
+            <div class="tab tab-var">上期所</div>
+            <div class="tab tab-var">郑商所</div>
+            <div class="tab tab-var">中金所</div>
+        </div>
+        <div class="grid-info grid-info-show">
+            <table style="width: 100%">
+                <thead>
+                <th>品种</th>
+                <th>成交量</th>
+                <th>持仓量</th>
+                </thead>
+                <tbody>
+                {{range $i,$e := .FutureMarket.dceSpeciesData}}
+                {{if (le $i 4)}}
+                <tr>
+                    <td class="text-td">{{.Key}}</td>
+                    <td class="num-td">{{.Volume}}</td>
+                    <td class="num-td">{{.OpenInterest}}</td>
+                </tr>
+                {{else}}
+                <tr class="hide-tr">
+                    <td class="text-td">{{.Key}}</td>
+                    <td class="num-td">{{.Volume}}</td>
+                    <td class="num-td">{{.OpenInterest}}</td>
+                </tr>
+                {{end}}
+                {{end}}
+                </tbody>
+            </table>
+        </div>
+        <div class="grid-info">
+            <table style="width: 100%">
+                <thead>
+                <th>品种</th>
+                <th>成交量</th>
+                <th>持仓量</th>
+                </thead>
+                <tbody>
+                {{range $i,$e := .FutureMarket.shfeSpeciesData}}
+                {{if (le $i 4)}}
+                <tr>
+                    <td class="text-td">{{.Key}}</td>
+                    <td class="num-td">{{.Volume}}</td>
+                    <td class="num-td">{{.OpenInterest}}</td>
+                </tr>
+                {{else}}
+                <tr class="hide-tr">
+                    <td class="text-td">{{.Key}}</td>
+                    <td class="num-td">{{.Volume}}</td>
+                    <td class="num-td">{{.OpenInterest}}</td>
+                </tr>
+                {{end}}
+                {{end}}
+                </tbody>
+            </table>
+        </div>
+        <div class="grid-info">
+            <table style="width: 100%">
+                <thead>
+                <th>品种</th>
+                <th>成交量</th>
+                <th>持仓量</th>
+                </thead>
+                <tbody>
+                {{range $i,$e := .FutureMarket.czceSpeciesData}}
+                {{if (le $i 4)}}
+                <tr>
+                    <td class="text-td">{{.Key}}</td>
+                    <td class="num-td">{{.Volume}}</td>
+                    <td class="num-td">{{.OpenInterest}}</td>
+                </tr>
+                {{else}}
+                <tr class="hide-tr">
+                    <td class="text-td">{{.Key}}</td>
+                    <td class="num-td">{{.Volume}}</td>
+                    <td class="num-td">{{.OpenInterest}}</td>
+                </tr>
+                {{end}}
+                {{end}}
+                </tbody>
+            </table>
+        </div>
+        <div class="grid-info">
+            <table style="width: 100%">
+                <thead>
+                <th>品种</th>
+                <th>成交量</th>
+                <th>持仓量</th>
+                </thead>
+                <tbody>
+                {{range $i,$e := .FutureMarket.cffeSpeciesData}}
+                {{if (le $i 4)}}
+                <tr>
+                    <td class="text-td">{{.Key}}</td>
+                    <td class="num-td">{{.Volume}}</td>
+                    <td class="num-td">{{.OpenInterest}}</td>
+                </tr>
+                {{else}}
+                <tr class="hide-tr">
+                    <td class="text-td">{{.Key}}</td>
+                    <td class="num-td">{{.Volume}}</td>
+                    <td class="num-td">{{.OpenInterest}}</td>
+                </tr>
+                {{end}}
+                {{end}}
+                </tbody>
+            </table>
+        </div>
+        <div class="more-btn">查看更多</div>
+    </div>
+</div>
+<div class="tab-page">
+    <div class="split-line"></div>
+    <div class="chart">
+        <div class="chart-title"><span>期权收盘行情</span></div>
+        <div class="chart-line"></div>
+        <div class="tabs">
+            <div class="tab tab50 tab-var checked">大商所</div>
+            <div class="tab tab50 tab-var">郑商所</div>
+        </div>
+        <div class="grid-info grid-info-show">
+            <table style="width: 100%">
+                <thead>
+                <th>品种</th>
+                <th>统计项目</th>
+                <th>成交量/比</th>
+                <th>持仓量/比</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-td" style="text-align: center" rowspan="6">豆粕</td>
+                    <td class="text-td">期货总计</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.futuresOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.optionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.upOptionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.downOptionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.OpenInterestPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.dpqq.OpenInterestPercentAboutDownUp}}</td>
+                </tr>
+
+
+                <tr>
+                    <td class="text-td" style="text-align: center" rowspan="6">玉米</td>
+                    <td class="text-td">期货总计</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.futuresOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.optionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.upOptionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.downOptionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.OpenInterestPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.ymqq.OpenInterestPercentAboutDownUp}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="grid-info">
+            <table style="width: 100%">
+                <thead>
+                <th>品种</th>
+                <th>统计项目</th>
+                <th>成交量/比</th>
+                <th>持仓量/比</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-td" style="text-align: center" rowspan="6">白糖</td>
+                    <td class="text-td">期货总计</td>
+                    <td class="num-td">{{.OptionMarket.btqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.futuresOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                    <td class="num-td">{{.OptionMarket.btqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.optionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                    <td class="num-td">{{.OptionMarket.btqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.upOptionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                    <td class="num-td">{{.OptionMarket.btqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.downOptionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                    <td class="num-td">{{.OptionMarket.btqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.OpenInterestPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                    <td class="num-td">{{.OptionMarket.btqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.btqq.OpenInterestPercentAboutDownUp}}</td>
+                </tr>
+
+                <tr>
+                    <td class="text-td" style="text-align: center" rowspan="6">棉花</td>
+                    <td class="text-td">期货总计</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.futuresVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.futuresOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权总计</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.optionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.optionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看涨期权</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.upOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.upOptionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌期权</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.downOptionVolume}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.downOptionOpenInterest}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">期权/期货</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.volumePercentAboutOptionFutures}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.OpenInterestPercentAboutOptionFutures}}</td>
+                </tr>
+                <tr>
+                    <td class="text-td">看跌/看涨</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.VolumePercentAboutDownUp}}</td>
+                    <td class="num-td">{{.OptionMarket.zmqq.OpenInterestPercentAboutDownUp}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div id="isAuthDiv">
+    <span style="font-size: 13px;color: #999999;line-height: 20px;">版权声明： 本信息由大连飞创信息技术有限公司提供，仅供参考，大连飞创力求但不保证数据的完全准确，投资者据此操作，风险自担。</span>
+</div>
+        <script>
+            var isAuth = {{.isAuth}}
+            var closeReport,topRank,inOut
+            var renderChart = function () {
+                if(!document.getElementById('close_report')){
+                    return
+                }
+                var crData = {{.CloseReport}}//收盘行情
+                var cvData = {{.Top10}}//前十排名
+                var ioData = {{.InOut}}//流入流出
+                        ioData['InNames'] = ioData['InNames'].reverse()
+                ioData['InDatas'] = ioData['InDatas'].reverse()
+                ioData['OutNames'] = ioData['OutNames'].reverse()
+                ioData['OutDatas'] = ioData['OutDatas'].reverse()
+
+                closeReport = echarts.init(document.getElementById('close_report'))
+                var imgLeft = new Image(5, 10)
+                imgLeft.src = '../static/img/left.png'
+                var imgRight = new Image(5, 10)
+                imgRight.src = '../static/img/right.png'
+                var closeReportOpt = {
+                    tooltip: {
+                        trigger: 'axis',
+                        confine: true,
+                        formatter: function (p, ticket, callback) {
+                            var html = ''
+                            html += '<div class="my-chart-tooltip"><div class="label"><span style="background: ' + p[0].color + '"></span>' + p[0].seriesName + ' : ' + (p[0].value * 100).toFixed(2) + '%</div>' +
+                                    '<div class="label"><span style="background: ' + p[2].color + '"></span>' + p[2].seriesName + ' : ' + (p[2].value * 100).toFixed(2) + '%</div>' +
+                                    '</div>'
+                            html += '<div class="my-chart-tooltip"><div class="label"><span style="background: ' + p[1].color + '"></span>' + p[1].seriesName + ' : ' + (p[1].value * 100).toFixed(2) + '%</div>' +
+                                    '<div class="label"><span style="background: ' + p[3].color + '"></span>' + p[3].seriesName + ' : ' + (p[3].value * 100).toFixed(2) + '%</div>' +
+                                    '</div>'
+                            return html
+                        }
+                    },
+                    legend: {
+                        itemWidth: 16,
+                        itemHeight: 16,
+                        bottom: '0',
+                        data: ['大商所', '上期所', '郑商所', '中金所']
+                    },
+                    grid: {
+                        left: '10',
+                        right: '20',
+                        top: '10',
+                        height: 200,
+                        containLabel: true
+                    },
+                    xAxis: {
+                        type: 'value',
+                        splitNumber: 5,
+                        interval: 0.2,
+                        max: 1,
+                        axisLabel: {
+                            formatter: function (value, index) {
+                                return value * 100 + '%'
+                            }
+                        },
+                        axisTick: {
+                            inside: true
+                        }
+                    },
+                    yAxis: {
+                        type: 'category',
+                        offset: 0,
+                        axisLine: {show: false},
+                        axisLabel: {show: false},
+                        axisTick: {show: false},
+                        splitLine: {show: false},
+                        data: ['持仓量', '成交额', '成交量'],
+                        axisPointer: {
+                            type: 'line',
+                            lineStyle: {
+                                color: '#333',
+                            },
+                            label: {
+                                show: true,
+                                backgroundColor: {
+                                    image: imgLeft
+                                },
+                                padding: [4, 3, 4, 3],
+                                margin: 0,
+                                formatter: function () {
+                                    return ' '
+                                }
+                            }
+                        },
+                    },
+                    series: [
+                        {
+                            name: '大商所',
+                            type: 'bar',
+                            stack: '总量',
+                            barWidth: 20,
+                            label: {
+                                normal: {
+                                    show: true,
+                                    formatter: function (para) {
+                                        return para.name
+                                    },
+                                    color: '#333',
+                                    fontSize: 14
+                                },
+
+                            },
+                            data: crData['c1'][0],
+                            itemStyle: {
+                                color: '#c33c3a',
+                                borderColor: '#f7f7ff',
+                                borderWidth: 1
+                            }
+                        },
+                        {
+                            name: '上期所',
+                            type: 'bar',
+                            stack: '总量',
+                            barCategoryGap: 10,
+                            data: crData['c1'][1],
+                            itemStyle: {
+                                color: '#f09333',
+                                borderColor: '#f7f7ff',
+                                borderWidth: 1
+                            }
+                        },
+                        {
+                            name: '郑商所',
+                            type: 'bar',
+                            stack: '总量',
+                            barCategoryGap: 10,
+                            data: crData['c1'][2],
+                            itemStyle: {
+                                color: '#689e7f',
+                                borderColor: '#f7f7ff',
+                                borderWidth: 1
+                            }
+                        },
+                        {
+                            name: '中金所',
+                            type: 'bar',
+                            stack: '总量',
+                            barCategoryGap: 10,
+                            data: crData['c1'][3],
+                            itemStyle: {
+                                color: '#3866af',
+                                borderColor: '#f7f7ff',
+                                borderWidth: 1
+                            }
+                        }
+                    ]
+                }
+                //closeReport.showLoading()
+                closeReport.setOption(closeReportOpt)
+
+                topRank = echarts.init(document.getElementById('top10_rank'))
+                var topRankOpt = {
+                    tooltip: {
+                        trigger: 'item',
+                        show: false
+                    },
+                    legend: {
+                        orient: 'horizontal',
+                        itemWidth: 16,
+                        itemHeight: 16,
+                        top:220,
+                        bottom: '0',
+                        borderRadius: [16],
+                        itemGap: 14,
+                        data: cvData['names']
+                    },
+                    series: [
+                        {
+                            name: '成交量排名',
+                            type: 'pie',
+                            radius: ['40%', '60%'],
+                            center: ['50%', '40%'],
+                            avoidLabelOverlap: false,
+                            label: {
+                                normal: {
+                                    show: false,
+                                    position: 'center'
+                                },
+                                emphasis: {
+                                    formatter: '{b}\n{c}%',
+                                    show: true,
+                                    textStyle: {
+                                        fontSize: '15',
+                                        fontWeight: 'normal'
+                                    }
+                                }
+                            }, /*
+                labelLine: {
+                    normal: {
+                        show: false
+                    },
+                },*/
+                            data: cvData['datas'],
+                            itemStyle: {
+                                borderColor: '#f7f7ff',
+                                borderWidth: 1
+                            }
+                        }
+                    ]
+                }
+                topRank.setOption(topRankOpt)
+
+                inOut = echarts.init(document.getElementById('in_out'))
+                var inOutOpt = {
+                    tooltip: {
+                        trigger: 'axis',
+                        /*axisPointer: {
+                            label: {
+                                show: true,
+                                backgroundColor: 'red',
+                                /!*padding: [4,3,4,3],
+                                formatter: function (params) {
+                                    return ' '
+                                },*!/
+                            }
+                        },*/
+                        formatter: function (params, ticket, callback) {
+                            var html = '<div class="my-chart-tooltip">'
+                            if (params[1].name !== "") {
+                                html += '<div class="label"><span style="background: ' + params[1].color + '"></span>' + params[1].name + ' : ' + params[1].value + '</div>'
+                            }
+                            if (ioData['InNames'][params[0].dataIndex] !== "") {
+                                html += '<div  class="label" style="margin-left: 20px"><span style="background: ' + params[0].color + '"></span>' + ioData['InNames'][params[0].dataIndex] + ' : ' + params[0].value + '</div>'
+                            }
+                            html += '</div>'
+                            return html
+                        },
+                        confine: true,
+                    },
+                    grid: {
+                        left: '0%',
+                        right: '0%',
+                        top: '0',
+                        height: 560,
+                        containLabel: true
+                    },
+                    legend: {
+                        show: false,
+                        data: ['流入', '流出']
+                    },
+                    xAxis: {
+                        type: 'value',
+                        show: true,
+                        axisTick: {
+                            show: true,
+                            inside: true
+                        },
+                        position: 'top',
+                        axisLabel: {
+                            formatter: function (value, index) {
+                                return Math.abs(value).toFixed(1)
+                            }
+                        }
+                    },
+                    yAxis: [
+                        {
+                            type: 'category',
+                            axisTick: {
+                                show: false
+                            },
+                            data: ioData['OutNames'],
+                            axisPointer: {
+                                type: 'line',
+                                /*z: 0,*/
+                                lineStyle: {
+                                    color: '#333',
+                                },
+                                label: {
+                                    show: true,
+                                    backgroundColor: {
+                                        image: imgLeft
+                                    },
+                                    padding: [4, 3, 4, 3],
+                                    margin: 0,
+                                    formatter: function (params) {
+                                        return ' '
+                                    },
+                                }
+                            },
+                        },
+                        {
+                            type: 'category',
+                            axisTick: {
+                                show: false
+                            },
+                            data: ioData['InNames'],
+                            axisPointer: {
+                                type: 'line',
+                                lineStyle: {
+                                    color: '#333',
+                                },
+                                label: {
+                                    show: true,
+                                    backgroundColor: {
+                                        image: imgRight
+                                    },
+                                    padding: [4, 3, 4, 3],
+                                    margin: 0,
+                                    formatter: function (params) {
+                                        return ' '
+                                    },
+                                }
+                            },
+                        }
+                    ],
+                    series: [
+                        {
+                            name: '流入',
+                            type: 'bar',
+                            stack: '总量',
+                            /*barWidth: 10,
+                            barGap: '15',*/
+                            itemStyle: {
+                                color: '#ee3333'
+                            },
+                            data: ioData['InDatas']
+                        },
+                        {
+                            name: '流出',
+                            type: 'bar',
+                            stack: '总量',
+                            barWidth: 9,
+                            barGap: '15',
+                            itemStyle: {
+                                color: '#119d1a'
+                            },
+                            data: ioData['OutDatas']
+                        }
+                    ]
+                }
+                inOut.setOption(inOutOpt)
+
+                $.each($('.oth-col'), function (index, obj) {
+                    var curr = $(obj)
+                    var tip = curr.parent().find('.scroll-tip')
+                    curr.on('touchmove', function (e) {
+                        var diff = curr[0].scrollWidth - curr.width()
+                        var left = curr.scrollLeft()
+                        if (Math.abs(left - diff) == 0) {
+                            tip.hide()
+                        }
+                        else {
+                            tip.show()
+                        }
+                    })
+                })
+
+                $('.open-close').on('click', function () {
+                    var curr = $(this)
+                    if (curr.hasClass('show-more')) {
+                        curr.find('span').text('收起图表详情')
+                        curr.prev().show()
+                        curr.addClass('close-more').removeClass('show-more')
+
+                    } else {
+                        curr.find('span').text('展开图表详情')
+                        curr.prev().hide()
+                        curr.addClass('show-more').removeClass('close-more')
+                        location.href="#quotationDiv";
+                    }
+                })
+                $('.more-btn').on('click', function () {
+                    var curr = $(this)
+                    curr.hide().parent().find('.grid-info table tr.hide-tr').removeClass('hide-tr')
+                })
+                $('.tab-var').on('click', function () {
+                    var curr = $(this)
+                    curr.addClass('checked').siblings().removeClass('checked')
+                    var index = curr.index()
+                    var parents = curr.parents('.chart')
+                    parents.find('.grid-info-show').removeClass('grid-info-show')
+                    parents.find('.grid-info').eq(index).addClass('grid-info-show')
+                })
+            }
+            if (isAuth == "true"){
+                $("#isAuthDiv").hide()
+            }else if (isAuth == "false"){
+                $("#isAuthDiv").show()
+            }
+        </script>

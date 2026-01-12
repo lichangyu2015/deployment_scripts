@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Article.Title | unescaped}}</title>
+    <style>
+        * {
+            font-family: 'Microsoft YaHei' !important;
+            color: #f2f2f2 !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body, p, ul, ol, li, a, div, inout, dl, dt, dd, td, th, label, span, strong, em {
+            font-size: 14px;
+        }
+
+        body {
+            background-color: rgb(9, 8, 15);
+        }
+
+        .wrapper {
+            width: auto;
+            margin: 0 80px;
+        }
+
+        .title {
+            text-align: left;
+            font-weight: normal;
+            font-size: 20px;
+            margin-top: 40px;
+			word-break: break-all;
+        }
+
+        .split_line {
+            height: 40px;
+            line-height: 40px;
+            border-bottom: 1px dashed #596f80;
+            margin-bottom: 40px;
+
+        }
+
+        .split_line .origin {
+            float: left;
+        }
+
+        .time {
+            float: right;
+            color: #596f80;
+        }
+
+        .context-body {
+            margin: 0;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .context-body table {
+            margin: 0 auto !important;
+        }
+
+        #zoom {
+            color: #ffffff !important;
+        }
+
+        .context-body span {
+            color: #ffffff !important;
+        }
+
+        td {
+            border-color: #ffffff !important;
+        }
+
+        .detail_content_footer {
+            display: inline-block;
+            float: right;
+            margin-top: 15px;
+        }
+
+        .context-body:after {
+            display: block;
+            content: '';
+            clear: both;
+        }
+
+        .ref {
+            margin-top: 40px;
+        }
+
+        .ref-label {
+            border-bottom: 1px solid #545266;
+            margin-bottom: 10px;
+        }
+
+        .ref-label span {
+            display: inline-block;
+            width: 120px;
+            height: 30px;
+            background: #545266;
+            text-align: center;
+            line-height: 30px;
+        }
+
+        .ref-article {
+            margin-bottom: 20px;
+        }
+
+        .ref-article:after {
+            display: block;
+            content: '';
+            clear: both;
+        }
+
+        .context-body p, .context-body span, .context-body div {
+            background-color: unset !important;
+        }
+
+        p {
+            white-space: normal !important;
+        }
+        .content div{
+            max-width:100%;
+            margin:0px !important;
+        }
+        body::-webkit-scrollbar {
+            width:6px!important;
+            height:6px!important;
+            background:rgb(9, 8, 15);
+            /*外层轨道*/
+        }
+        body::-webkit-scrollbar-thumb {
+            border-radius:10px;
+            background:#4a4a58;
+            /*内层轨道*/
+        }
+        body::-webkit-scrollbar-corner {
+            background:rgb(9, 8, 15);
+            /*边角*/
+        }
+    </style>
+</head>
+<body onselectstart="return false">
+<div class="wrapper">
+    <div class="title">{{.Article.Title | unescaped}}</div>
+{{/*{{if (eq .Article.TitleFontStyle "0")}}*/}}
+{{/*<div class="title">{{.Article.Title | unescaped}}</div>{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "1")}}*/}}
+{{/*<div class="title"><strong>{{.Article.Title | unescaped}}</strong></div>{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "2")}}*/}}
+{{/*<div class="title"><span style="color: red">{{.Article.Title | unescaped}}</span></div>{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "3")}}*/}}
+{{/*<div class="title"><strong><span style="color: red">{{.Article.Title | unescaped}}</span></strong></div>*/}}
+{{/*{{end}}*/}}
+    <div class="split_line">
+        <div class="origin">
+        {{.Article.Origin}}
+        </div>
+        <div class="time">
+        {{.Article.PublishDate | timeformat}}
+        </div>
+
+    </div>
+    <div class="context-body">
+    {{.Article.Body | unescaped}}
+    </div>
+
+{{if  ne .Article.OriginalTitle ""}}
+    <div style="margin-top: 50px">
+        <span style="font-size: 1em; word-break: break-all">{{.Article.OriginalTitle}}</span>
+    </div>
+{{end}}
+{{if  ne .Article.OriginalAuthor ""}}
+    <div style="margin-top: 50px">
+        <span style="font-size: 1em; word-break: break-all">{{.Article.OriginalAuthor}}</span>
+    </div>
+{{end}}
+
+{{if (eq (len .Refs) 0)}}
+{{else}}
+    <div class="ref">
+        <div class="ref-label">
+            <span>相关阅读</span>
+        </div>
+        <div style="">
+        {{range .Refs}}
+            <div class="ref-article">
+                <a href="../info/{{ .ArticleId }}" style="text-decoration: none;">
+                {{ .Title }}
+                </a>
+                <div class="time">
+                {{.PublishDate | timeformat}}
+                </div>
+            </div>
+        {{end}}
+        </div>
+    </div>
+{{end}}
+
+{{/*免责/版权声明*/}}
+    <div style="margin: 30px 0">
+        <span style="color: #999999;font-size: 0.8em">{{.Declaration}}</span>
+    </div>
+</div>
+
+<script src="../static/script/zepto.min.js"></script>
+<script>
+    $(function () {
+        //删除td的白色背景
+        $.each($('td'), function () {
+            if ($(this).css("background") == 'white') {
+                $(this).css("background", '');
+            }
+        });
+    })
+</script>
+</body>
+</html>

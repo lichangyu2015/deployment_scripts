@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>{{.CompanyName}}</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/css/business.css" rel="stylesheet">
+    <link href="/static/css/slidercaptcha.css" rel="stylesheet">
+    <script type="text/javascript" src="/static/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="/static/custom/setting.js"></script>
+    <script type="text/javascript" src="/static/custom/jsencrypt.js"></script>
+    <script type="text/javascript" src="/static/business.js"></script>
+    <script type="text/javascript" src="/static/sm3-intra.js"></script>
+    <script type="text/javascript" src="/static/jquery.base64.js"></script>
+    <script type="text/javascript" src="/static/md5.js"></script>
+    <script type="text/javascript" src="/static/longbow.slidercaptcha.js"></script>
+</head>
+<body>
+<div class="container">
+    <h2 class="title page-title"><b>欢迎绑定资金账号</b></h2>
+
+    <div class="login-container">
+        <form class="form-content">
+            <div class="col-container">
+                <label class="label">客户名称</label>
+                <input name="clientName" type="string" class="form-control business-input" id="clientName"
+                       placeholder="请输入您开户申请的客户名称" maxlength="100"
+                       aria-label="Mobile" aria-describedby="basic-addon1">
+                <div class="invalid-custom invalid-feedback fade hide">客户名称不能为空</div>
+            </div>
+
+
+            <div class="col-container">
+                <label class="label">证件类型</label>
+                <select class="form-control business-input" id="cardType">
+                    <option value="">请选择您开户申请的证件类型</option>
+                    <option value="1">二代身份证</option>
+                    <option value="2">组织机构代码</option>
+                </select>
+                <div class="invalid-custom invalid-feedback fade hide">请选择证件类型</div>
+            </div>
+
+            <div class="col-container">
+                <label class="label">证件号码</label>
+                <input name="identityCardNo" type="text" class="form-control business-input" id="identityCardNo"
+                       placeholder="请输入您开户申请的证件号码" maxlength="50"
+                       onkeyup="value=value.replace(/[^A-Za-z0-9-]/g,'')"
+                       aria-label="Mobile" aria-describedby="basic-addon1">
+                <div class="invalid-custom invalid-feedback fade hide" id="identityCardNoHint">证件号码不能为空</div>
+            </div>
+
+            <div class="col-container">
+                <label class="label">资金账号</label>
+                <input name="accountNo" type="string" class="form-control business-input" id="accountNo"
+                       placeholder="请输入您的资金账号" maxlength="16"
+                       aria-label="Mobile" aria-describedby="basic-addon1">
+                <div class="invalid-custom invalid-feedback fade hide">资金账号不能为空</div>
+            </div>
+            <input type="hidden" name="salt" id="salt" value="{{.Salt}}">
+            <div class="col-container">
+                <label class="label">交易密码</label>
+                <input name="password" type="password" class="form-control business-input" id="password"
+                       placeholder="请输入您的交易密码" maxlength="20"
+                       aria-label="Mobile" aria-describedby="basic-addon1">
+                <div class="invalid-custom invalid-feedback fade hide">交易密码不能为空</div>
+            </div>
+            <p></p>
+            <div class="slidercaptcha card" hidden>
+                <div class="card-header">
+                    <span id="securityTitle" style="font-size: 18px;">请完成安全验证！</span>
+                    <i class="refreshIcon fa fa-repeat" onclick="captchaReset()"></i>
+                </div>
+                <div class="card-body">
+                    <div id="captcha"></div>
+                </div>
+            </div>
+            <button id="submit" type="button" class="btn btn-primary sub-btn">提交</button>
+        </form>
+        <br><br><br><br>
+    </div>
+    <div class="card-footer">
+        <span style="color: #A9A9A9">{{.FilingName}}</span>
+        <a href="{{.FilingUrl}}" target="_blank" style="color: #A9A9A9;font-size: 13px">{{.FilingNo}}</a>
+    </div>
+</div>
+</body>
+
+<style>
+    body {
+        font-size: 12px;
+    }
+
+    .alert-container {
+        position: absolute;
+        width: 100%;
+        top: 3.5rem
+    }
+
+    .alert {
+        font-size: 0.8rem;
+    }
+
+    .alert button.close {
+        padding: 0.55rem 1.25rem;
+    }
+
+    .invalid-custom {
+        position: absolute;
+        font-size: 0.7rem;
+    }
+
+    .login-container {
+        position: relative;
+        margin: 1rem auto;
+    }
+
+    .login-container .card-header h5 {
+        margin-bottom: 0px;
+    }
+
+    .login-container .card-body form {
+        font-size: 1rem;
+        margin-top: 5%;
+    }
+
+    .login-container .card-body img {
+        height: 30px;
+    }
+
+    .login-container .input-group-custom .prepend div {
+        left: 2rem;
+        top: 0.5rem;
+    }
+
+    .login-container p {
+        color: red;
+        text-align: center;
+        font-size: 0.8rem;
+    }
+
+    .slidercaptcha {
+        margin: 0 auto;
+        width: 280px;
+        height: 155px;
+        border-radius: 4px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.125);
+        margin-top: 2rem;
+    }
+
+    .slidercaptcha .card-body {
+        padding: 0rem;
+    }
+
+    .slidercaptcha canvas:first-child {
+        border-radius: 4px;
+        border: 1px solid #e6e8eb;
+    }
+
+    .slidercaptcha.card .card-header {
+        background-image: none;
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .sub-btn {
+        width: 100%;
+        margin-top: 1rem;
+        font-size: .7rem;
+    }
+
+    .refreshIcon {
+        margin-right: 20px;
+        margin-top: 20px;
+    }
+
+    .card-footer {
+        position: fixed;
+        right: 15px;
+        left: 15px;
+        bottom: 15px;
+        background-color: #595959;
+        color: white;
+        /*width: 100%;*/
+        font-size: 13px;
+    }
+
+    .card-footer:last-child {
+        border-radius: unset;
+    }
+
+    @media (min-aspect-ratio: 13/20) {
+        .card-footer {
+            display: none;
+        }
+    }
+</style>
+<script>
+    //警告框
+    var clearId;
+
+    var $captcha = $('#captcha').sliderCaptcha({
+        repeatIcon: 'fa fa-redo',
+        setSrc: function () {
+            return '/static/images/Pic' + Math.round(Math.random() * 23) + '.jpg';
+        },
+        onSuccess: function () {  //成功事件
+            $("#securityTitle").text("安全验证已通过！");
+            setTimeout(function () {
+                $(".slidercaptcha").remove();
+                $("#submit").removeAttr("hidden");
+            }, 500);
+        }
+    });
+
+    function captchaReset() {
+        $captcha.sliderCaptcha('reset');
+    }
+
+    let alertFunc = function (msg) {
+        closeAlert = function () {
+            if (clearId) {
+                clearTimeout(clearId)
+            }
+            if ($('.alert').length > 0) {
+                $('.alert').alert('close')
+            }
+        };
+        closeAlert()
+        var alertHtml = '<div class="alert-container d-flex justify-content-center">' +
+            '<div class="alert alert-danger alert-dismissible fade show" role="alert">' + msg +
+            '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+            '<span aria-hidden="true">&times;</span>' +
+            '</button>' +
+            '</div></div>';
+        $('body').append(alertHtml)
+        clearId = setTimeout(closeAlert, 5000)
+    };
+
+    //表单校验
+    let checkFormItem = function (valid, vm) {
+        if (!valid) {
+            vm.removeClass("is-valid")
+            vm.addClass("is-invalid")
+            vm.parent().find('.invalid-custom').removeClass('hide')
+            vm.parent().find('.invalid-custom').addClass('show')
+        } else {
+            vm.addClass("is-valid")
+            vm.removeClass("is-invalid")
+            vm.parent().find('.invalid-custom').removeClass('show')
+            vm.parent().find('.invalid-custom').addClass('hide')
+        }
+    }
+
+    let checkFormCardTypeItem = function (valid, vm) {
+        if (!valid) {
+            vm.parent().find('.invalid-custom').removeClass('hide')
+            vm.parent().find('.invalid-custom').addClass('show')
+        } else {
+            vm.parent().find('.invalid-custom').removeClass('show')
+            vm.parent().find('.invalid-custom').addClass('hide')
+        }
+    }
+
+    $('#clientName').blur(function () {
+        let vm = $(this)
+        checkFormItem(vm.val() != "", vm)
+    });
+    $('#cardType').blur(function () {
+        let vm = $(this)
+        checkFormCardTypeItem(vm.val() != "", vm)
+    });
+
+    $('#identityCardNo').blur(function () {
+        let vm = $(this)
+        if ($('#cardType').val() == '1') {
+            checkFormItem(vm.val() != "" && vm.val().length == 18, vm)
+            $('#identityCardNoHint').text("证件号码校验错误")
+        }
+    });
+
+    $('#accountNo').blur(function () {
+        let vm = $(this)
+        checkFormItem(vm.val() != "", vm)
+    });
+    $('#password').blur(function () {
+        let vm = $(this)
+        checkFormItem(vm.val() != "", vm)
+    });
+
+    $('#cardType').change(function () {
+        $('#identityCardNo').val("");
+        var optValue = $('#cardType').find("option:selected").val();
+        if (optValue == 1) {
+            $('#identityCardNo').attr("maxlength", 18)
+        } else {
+            $('#identityCardNo').attr("maxlength", 50)
+        }
+    });
+
+    //绑定提交
+    $('#submit').click(function (evObj) {
+        if ($('#clientName').val() == "") {
+            $('#clientName').blur()
+            return false
+        } else if ($('#cardType').val() == "") {
+            $('#cardType').blur()
+            return false
+        } else if ($('#identityCardNo').val() == "") {
+            $('#identityCardNo').blur()
+            return false
+        } else if ($('#accountNo').val() == "") {
+            $('#accountNo').blur()
+            return false
+        } else if ($('#password').val() == "") {
+            $('#password').blur()
+            return false
+        } else if ($('.is-invalid').length > 0) {
+            return false
+        }
+
+        let clientName = $.base64.encode(Utf8Encode($('#salt').val() +$('#clientName').val()));
+        // let identityCardNo = $('#identityCardNo').val();
+        let identityCardNo =$.base64.encode(Utf8Encode($('#salt').val() +$('#identityCardNo').val()));
+        let accountNo = $.base64.encode(Utf8Encode($('#salt').val() + $('#accountNo').val()));
+        let password = sm3Digest($('#password').val());
+        // let mobile = sessionStorage.getItem("phoneNo");
+        let mobile = $.base64.encode(Utf8Encode($('#salt').val() + sessionStorage.getItem("phoneNo")));
+        let openId = sessionStorage.getItem("openId");
+        let appName = sessionStorage.getItem("appName");
+        let unionId = sessionStorage.getItem("unionId");
+        $.post(UML.apiPrefix + "/mini-program-register", {
+                clientName: clientName,
+                identityCardNo: identityCardNo,
+                accountNo: accountNo,
+                password: password,
+                phoneNo: mobile,
+                openId: openId,
+                appName: appName,
+                unionId: unionId,
+            },
+            resHandler,
+            "json"
+        );
+
+        function resHandler(data, status, xhr) {
+            if (status == "success") {
+                if (data.Error) {
+                    $('p').text(data.Error)
+                } else {
+                    if (data.errorCode != null && data.errorCode != "" && data.errorCode == "00000000") {
+                        $(location).attr('href', "/binding/success")
+                    } else {
+                        $('p').text(data.errMsg)
+                    }
+                }
+            } else {
+                console.error("失败", data)
+            }
+        }
+    });
+
+</script>
+</html>

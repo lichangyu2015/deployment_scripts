@@ -1,0 +1,3 @@
+部署失败: 未找到组件 message_distribution 的目录，且缺少 app/app.tar
+部署失败: 未找到组件 message_distribution 的目录，且缺少 app/app.tar
+检测到 root 用户，部署被终止

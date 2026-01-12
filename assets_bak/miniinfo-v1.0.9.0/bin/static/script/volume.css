@@ -1,0 +1,212 @@
+* {
+    color: #666666;
+}
+
+body{
+    /*touch-action: none;
+    -ms-touch-action: none;*/
+    padding: 12px 12px 0 12px;
+}
+input{
+    width: 55px;
+}
+.tabs {
+    font-size: 0;
+}
+
+.tabs .tab {
+    color: #1279a0;
+    display: inline-block;
+    width: calc(100%/3);
+    text-align: center;
+    border: 1px solid #1279a0;
+    height: 40px;
+    line-height: 40px;
+    box-sizing: border-box;
+    font-size: 17px;
+}
+
+.tabs .tab:first-of-type {
+    border-right: 0;
+    border-top-left-radius:2px;
+    border-bottom-left-radius: 2px;
+}
+
+.tabs .tab:last-of-type {
+    border-left:0;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+.tabs .checked {
+    background: #23abdf;
+    color: #FFFFFF;
+}
+
+.exchange-time {
+    height: 22px;
+    line-height: 22px;
+    margin-top: 22px;
+    font-size: 0;
+}
+.exchange-time .exchange,.exchange-time .time{
+    display: inline-block;
+    width: 50%;
+    position: relative;
+}
+.exchange-time .name{
+    font-size: 13px;
+    color: #666666;
+    position: absolute;
+    top:0;
+    left: 2%;
+}
+.exchange-time .detail {
+    color: #666666;
+    font-size: 17px;
+    /*display: block;*/
+    height: 22px;
+    line-height: 21px;
+    position: relative;
+}
+.exchange .detail{
+    margin-left: 28%;
+}
+.time .detail{
+    margin-left: 20%;
+}
+
+.exchange-time .detail div,.exchange-time .detail input {
+    color: #666666;
+    border: 0;
+    background-color: #f7f7ff;
+    font-size: 17px;
+    line-height: 21px;
+    background-image: url("../img/date-select.png");
+    background-repeat: no-repeat;
+    background-position: center right;
+    background-size: 8px 5px;
+    display: inline-block;
+    padding-right: 20px;
+}
+
+.over {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+}
+.over-variety {
+    white-space: nowrap;
+    overflow: auto;
+    text-overflow: clip;
+}
+::-webkit-scrollbar/*移动端浏览器隐藏滚动条*/
+{
+    display: none
+}
+.split-line {
+    height: 8px;
+    background-color: #f0f0f8;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    margin: 14px -12px 0px -12px;
+}
+.chart {
+
+}
+.chart .tabs {
+    width: 100%;
+}
+.chart .variety{
+    display: inline-block;
+    text-align: center;
+    border:0;
+    height:57px;
+    line-height: 57px;
+    box-sizing: border-box;
+    font-size: 17px;
+    padding-left:4%;
+    padding-right:4%;
+}
+.chart .selected{
+    color:#23abdf;
+    border-bottom: 3px solid #23abdf;
+}
+.chart .chart-line {
+    border-bottom: 1px solid #e5e5e5;
+    height: 0;
+    margin: 0px -12px 14px -12px;
+}
+.chart .transparent-right {
+    position: absolute;
+    right: 0;
+    top: 20;
+    background-color: #F7F7FF;
+    width: 30px;
+    height: 57px;
+    -webkit-mask: -webkit-gradient(linear,100% 0%, 0% 0% ,from(rgba(97,97,100,1)), to(rgba(97, 97, 100, 0)));
+}
+.chart .transparent-left {
+    position: absolute;
+    left: 0;
+    top: 20;
+    background-color: #F7F7FF;
+    width: 30px;
+    height: 57px;
+    -webkit-mask: -webkit-gradient(linear,100% 0%, 0% 0% ,from(rgba(97,97,100,0)), to(rgba(97, 97, 100, 1)));
+}
+.grid-info {
+    display: none;
+    margin: 14px -12px;
+    position: relative;
+}
+.grid-info-show {
+   display: block;
+}
+
+.grid-info table {
+    border-collapse: collapse;
+    box-sizing: border-box;
+}
+
+.grid-info table th,.grid-info table td{
+    height: 40px;
+    font-size: 15px;
+    border: 1px solid #e5e5e5;
+    box-sizing: border-box;
+}
+
+.grid-info table th {
+    background-color: #eeeef4;
+}
+
+.grid-info .ranknb-td{
+    text-align: center;
+    width: 19%;
+}
+.grid-info .text-td{
+    text-align: left;
+    width: 27%;
+    color: #23abdf;
+    text-align: center;
+}
+.grid-info .num-td{
+    text-align: right;
+    width: 27%;
+    padding-right: 8%;
+}
+.grid-info table .selector{
+    border: 0;
+    background-color: transparent;
+    font-size: 15px;
+}
+.grid-info .info{
+    margin-left: 5%;
+    font-size: 15px;
+    padding-top: 7px;
+}
+
+.load {
+    position: relative;
+    width: calc(100vw - 24px);
+
+}

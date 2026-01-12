@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!--
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    -->
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes">
+    <title>{{.Article.Title}}</title>
+    <link rel="icon" href="../static/img/favicon.ico">
+    <link rel="stylesheet" href="../static/script/reset.css">
+    <link rel="stylesheet" href="../static/script/article.css">
+    <link rel="stylesheet" href="../static/script/photoswipe.css">
+    <link rel="stylesheet" href="../static/script/default-skin/default-skin.css">
+    <style>
+	body {
+	    -webkit-text-size-adjust:100% !important;
+	}
+        p {
+            white-space: normal !important;
+        }
+        .content div{
+            max-width:100%;
+            margin:0px !important;
+        }
+        table{
+            border: 1px solid #ededed;
+        }
+    </style>
+{{if (eq .FontSize "small")}}
+    <link rel="stylesheet" href="../static/script/reset-small.css">
+{{else if (eq .FontSize "large")}}
+    <link rel="stylesheet" href="../static/script/reset-large.css">
+{{else if (eq .FontSize "huge")}}
+    <link rel="stylesheet" href="../static/script/reset-huge.css">
+{{end}}
+</head>
+<body onload="createImg()">
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+            {{/*<button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>*/}}
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<header>
+    <h1 class="title">{{.Article.Title}}</h1>
+{{/*{{if (eq .Article.TitleFontStyle "0")}}<h1 class="title">{{.Article.Title}}</h1>{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "1")}}<h1 class="title"><strong>{{.Article.Title}}</strong></h1>{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "2")}}<h1 class="title"><span style="color: red">{{.Article.Title}}</span></h1>{{end}}*/}}
+{{/*{{if (eq .Article.TitleFontStyle "3")}}*/}}
+{{/*<h1 class="title"><strong><span style="color: red">{{.Article.Title}}</span></strong></h1>*/}}
+{{/*{{end}}*/}}
+</header>
+<div class="sub-title">
+    <div class="origin">
+    <!--  根据发布者是否为华源期货，决定是否显示华源的logo
+       {{if (eq .Article.Origin "华源期货") }} <div style="float: left;padding-top: 2px;padding-right: 5px;"><img src="../static/img/origin-editor.png" style="width:20px;height:20px;"></div> {{end}}
+    -->
+    <div style="float: left;padding-top: 2px;padding-right: 5px;"><img src="../static/img/origin-editor.png" style="width:20px;height:20px;"></div>
+    {{if (eq .Article.Label "2") }} <div style="float: left;padding-top: 3px;padding-right: 5px;"><img src="../static/img/hot-icon.png" style="width:15px;height:16px;"></div> {{end}}
+    {{if (eq .Article.Origin "") }} {{else}}{{.Article.Origin}}&nbsp;&nbsp;<span style="font-weight: bolder;">•</span>&nbsp;&nbsp;{{end}}
+    {{.Article.PublishDate | timediff}}
+    </div>
+    <div class="comment" style="display: none;">
+    {{.Article.Comment}}评论
+    </div>
+</div>
+{{if (eq .Article.Summary "")}}
+{{else}}
+<div class="summary">
+    <div class="summary-wrapper">
+        <h3 class="summary-title">摘要</h3>
+        <div class="summary-content">
+            <pre>{{.Article.Summary}}</pre>
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{if (.CanView)}}
+<section class="content">
+{{else}}
+<section class="content content-mask">
+{{end}}
+{{.Article.Body | unescaped}}
+</section>
+{{/*原文标题*/}}
+{{if  ne .Article.OriginalTitle ""}}
+    <div style="margin-bottom: 10px">
+        <span style="font-size: 1em; word-break: break-all">{{.Article.OriginalTitle}}</span>
+    </div>
+{{end}}
+{{/*文章作者*/}}
+{{if  ne .Article.OriginalAuthor ""}}
+    <div style="margin-bottom: 10px">
+        <span style="font-size: 1em; word-break: break-all">{{.Article.OriginalAuthor}}</span>
+    </div>
+{{end}}
+{{/*免责/版权声明*/}}
+<div style="margin-bottom: 30px">
+    <span style="color: #999999;font-size: 0.8em">{{.Declaration}}</span>
+</div>
+
+<div class="like" style="display: none;">
+    <div><img src="../static/img/like.png" alt="" style="width:69px;height: 69px;"></div>
+    <div style="font-size: 15px !important;">喜欢23</div>
+</div>
+
+<footer class="footer">
+    <div class="footerview">
+        阅读{{.Article.Views}}
+    </div>
+</footer>
+
+{{if (eq (len .Refs) 0)}}
+{{else}}
+<div class="ref">
+    <div style="margin-bottom: .8rem">
+        <img src="../static/img/ref.png" alt="" style="vertical-align: middle;width:15px;height: 15px;">
+        <strong style="font-size: 15px !important;">相关文章</strong>
+    </div>
+    <div style="margin: 0 -12px;">
+    {{range .Refs}}
+        <div class="ref-article">
+            <a href="../info/{{ .ArticleId }}" style="text-decoration: none;">
+<!--
+                <div class="title-img">
+                    <img src="{{ .TitleImgSrc }}" alt="" style="width:90px;height: 60px">
+                </div>
+-->
+                <div class="ref-title-no-img">
+                    <div class="title-link-no-img">{{ .Title }}</div>
+                    <div class="ref-origin">
+                    {{if (eq .Origin "") }} {{else}}{{.Origin}}&nbsp;<span>|</span>&nbsp;{{end}}
+                    {{.Views}}阅读
+                        <div style="float: right">{{.PublishDate | timediff}}</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {{end}}
+    </div>
+</div>
+{{end}}
+<div id="watermark-div" class="watermark"></div>
+<canvas id="watermark-canvas" hidden></canvas>
+
+<script src="../static/script/zepto.min.js"></script>
+<script src="../static/script/html2canvas.min.js"></script>
+<script src="../static/script/photoswipe.min.js"></script>
+<script src="../static/script/photoswipe-ui-default.min.js"></script>
+<script charset="UTF-8" src="../static/script/sensorsdata.min.js"></script>
+
+<script charset="UTF-8">
+    /*
+    var sensors = window['sensorsDataAnalytic201505'];
+    sensors.init({
+        server_url: 'https://fipfenxi.dfitc.com.cn:1443/sa?project=default',
+        app_js_bridge: true,
+        heatmap: {scroll_notice_map: 'not_collect'},
+        is_track_single_page: true,
+        use_client_time: true,
+        send_type: 'beacon'
+    });
+    sensors.quick('autoTrack');
+    */
+</script>
+
+{{if (.IsWx)}}
+<script src="https://res.wx.qq.com/open/js/jweixin-1.3.2.js"></script>
+{{else}}
+{{end}}
+<script>
+    /*function isPassive() {
+        var supportsPassiveOption = false;
+        try {
+            addEventListener("test", null, Object.defineProperty({}, 'passive', {
+                get: function () {
+                    supportsPassiveOption = true;
+                }
+            }));
+        } catch(e) {}
+        return supportsPassiveOption;
+    }*/
+    /*function loadIScroll() {
+        $.each($('.table-wrapper'),function (index,obj) {
+            var id = $(this).attr('id')
+            var myScroll = new IScroll($(this)[0], { mouseWheel: true });
+            /!*document.addEventListener('touchmove', function (e) { e.preventDefault(); }, isPassive() ? {
+                capture: false,
+                passive: false
+            } : false);*!/
+        })
+
+    }*/
+
+/*
+{{if (.IsWx)}}
+var url = encodeURIComponent(location.href.split('#')[0])
+$.ajax({
+    type: 'get',
+    url: '/wx-signature' + '?link=' + url,
+    success: function (response) {
+        var data = response.Object
+        data.Title = {{.Article.Title}}
+        data.Desc = {{.Article.Title}}
+        wx.config({
+            debug: false,
+            appId: data.AppId,
+            timestamp: data.Timestamp,
+            nonceStr: data.NonceStr,
+            signature: data.Signature,
+            jsApiList: ['onMenuShareTimeline', 'onMenuShareAppMessage']
+        })
+        wx.error(function (res) {
+            console.log(res)
+        })
+        wx.ready(function () {
+            wx.onMenuShareTimeline({
+                title: data.Title,
+                link: data.Link,
+                imgUrl: data.ImgUrl,
+                success: function () {
+                    $.getJSON("../../article-sharecount-add/" + {{.Article.ArticleId}}, function (data) {
+                        console.log('分享成功了')
+                    })
+                },
+                cancel: function () {
+                    console.log('取消分享了')
+                }
+            })
+            wx.onMenuShareAppMessage({
+                title: data.Title,
+                link: data.Link,
+                imgUrl: data.ImgUrl,
+                desc: data.Desc,
+                success: function () {
+                    $.getJSON("../../article-sharecount-add/" + {{.Article.ArticleId}}, function (data) {
+                        console.log('分享成功了')
+                    })
+                }
+            })
+        })
+    },
+    error: function (response) {
+        console.log("get signature error")
+    }
+});
+{{else}}
+{{end}}
+*/
+    var pswpEle = document.querySelector('.pswp')
+    var source = []
+    var items = []
+    var options = {
+        index: 1,
+		maxSpreadZoom: 10
+    }
+    var watermarktxt = "华源期货 www.huayuan.com";
+    watermarktxt = {{.WaterMarkText}};
+    watermarkurl = {{.WaterMarkImage}};
+
+    //watermark_plaintext(watermarktxt);
+    //watermark_image("../static/img/hyqh_watermark.png")
+    //判断是否为ios端访问
+    function _IsIOS() {
+        if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    //判断是否为android端访问
+    function _IsAndroid() {
+        if (/(Android|Adr)/i.test(navigator.userAgent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    function createImg() {
+        for (var i = 0; i < source.length; i++) {
+            (function (index) {
+                var screenRatio = document.body.offsetWidth / source[index].offsetWidth
+                var realWidth = document.body.offsetWidth
+                var realHeight = source[index].offsetHeight * screenRatio
+                var item = {
+                    w: realWidth,
+                    h: realHeight,
+                    src: ''
+                }
+                items.push(item);
+                if (_IsIOS()) {
+					html2canvas(source[index], {
+                        backgroundColor: '#f7f7ff',
+						scale: 1
+                    }).then(function (value) {
+                        item.src = value.toDataURL("image/jpeg")
+                        //document.body.appendChild(value)
+                    })
+				} else {
+                    html2canvas(source[index], {
+                        backgroundColor: '#f7f7ff'
+                    }).then(function (value) {
+                        item.src = value.toDataURL("image/jpeg")
+                        //document.body.appendChild(value)
+                    })
+				}
+            })(i)
+        }
+    }
+
+    function watermark_image(imgUrl){
+        if(imgUrl==""){
+            return
+        }
+        var canvas = document.getElementById("watermark-canvas");
+        canvas.width = 300;
+        canvas.height = 300;
+        var cxt = canvas.getContext('2d')
+        cxt.translate(0,0)
+        var img = new Image();
+        img.src = imgUrl
+        img.onload=function (){
+            var xPos =0;
+            var yPos =0;
+            cxt.globalAlpha = 0.4;
+            cxt.drawImage(img,xPos,yPos,canvas.width,canvas.height);
+        };
+
+    }
+
+    //文本模式水印，如果txt输入为空，则不显示
+    function watermark_plaintext(txt) {
+        if(txt==""){
+            return
+        }
+        //初始设置水印容器高度
+        var water = document.getElementById("watermark-div");
+        water.innerHTML = "";
+        water.style.height = window.screen.availHeight + "px";
+        water.style.height = document.documentElement.clientHeight + "px";
+        //水印样式默认设置
+        var defaultSettings={
+            watermark_txt:txt,
+            watermark_x:20,//水印起始位置x轴坐标
+            watermark_y:20,//水印起始位置Y轴坐标
+            watermark_rows:2000,//水印行数
+            watermark_cols:20,//水印列数
+            watermark_x_space:70,//水印x轴间隔
+            watermark_y_space:30,//水印y轴间隔
+            watermark_color:'#bbbbbb',//水印字体颜色
+            watermark_alpha:0.4,//水印透明度
+            watermark_fontsize:'18px',//水印字体大小
+            watermark_font:'微软雅黑',//水印字体
+            watermark_width:210,//水印宽度
+            watermark_height:80,//水印长度
+            watermark_angle:15//水印倾斜度数
+        };
+
+        //获取页面最大宽度
+        var page_width = Math.max(water.scrollWidth,water.clientWidth);
+        //获取页面最大高度
+        var page_height = Math.max(water.scrollHeight,water.clientHeight);
+
+
+        //水印数量自适应元素区域尺寸
+        defaultSettings.watermark_cols=Math.ceil(page_width/(defaultSettings.watermark_x_space+defaultSettings.watermark_width));
+        //defaultSettings.watermark_cols = 1; //强制为单列.
+        defaultSettings.watermark_rows=Math.ceil(page_height/(defaultSettings.watermark_y_space+defaultSettings.watermark_height));
+
+        var x;
+        var y;
+        for (var i = 0; i < defaultSettings.watermark_rows; i++) {
+            y = defaultSettings.watermark_y + (defaultSettings.watermark_y_space + defaultSettings.watermark_height) * i;
+            for (var j = 0; j < defaultSettings.watermark_cols; j++) {
+                x = defaultSettings.watermark_x + (defaultSettings.watermark_width + defaultSettings.watermark_x_space) * j;
+                var mask_div = document.createElement('div');
+                //mask_div.id = 'mask_div' + i + j;
+                mask_div.className = 'mask_div';
+                //mask_div.appendChild(document.createTextNode(defaultSettings.watermark_txt));
+                mask_div.innerHTML=(defaultSettings.watermark_txt);
+                //设置水印div倾斜显示
+                mask_div.style.webkitTransform = "rotate(-" + defaultSettings.watermark_angle + "deg)";
+                mask_div.style.MozTransform = "rotate(-" + defaultSettings.watermark_angle + "deg)";
+                mask_div.style.msTransform = "rotate(-" + defaultSettings.watermark_angle + "deg)";
+                mask_div.style.OTransform = "rotate(-" + defaultSettings.watermark_angle + "deg)";
+                mask_div.style.transform = "rotate(-" + defaultSettings.watermark_angle + "deg)";
+                mask_div.style.visibility = "";
+                mask_div.style.position = "absolute";
+                mask_div.style.left = x + 'px';
+                mask_div.style.top = y + 'px';
+                mask_div.style.overflow = "hidden";
+                mask_div.style.zIndex = "9999";
+                mask_div.style.pointerEvents='none';//pointer-events:none 让水印不遮挡页面的点击事件
+                //mask_div.style.border="solid #eee 1px";//兼容IE9以下的透明度设置  mask_div.style.filter="alpha(opacity=50)";
+                mask_div.style.opacity = defaultSettings.watermark_alpha;
+                mask_div.style.fontSize = defaultSettings.watermark_fontsize;
+                mask_div.style.fontFamily = defaultSettings.watermark_font;
+                mask_div.style.color = defaultSettings.watermark_color;
+                mask_div.style.textAlign = "center";
+                mask_div.style.width = defaultSettings.watermark_width + 'px';
+                mask_div.style.height = defaultSettings.watermark_height + 'px';
+                mask_div.style.display = "block";
+                water.appendChild(mask_div);
+            }
+        }
+    }
+
+    $(function () {
+        var fuller = $('.ke-imagecustom');
+        /*    var screenRatio = document.body.offsetWidth / source[index].offsetWidth
+            var realWidth = document.body.offsetWidth
+            var realHeight = source[index].offsetHeight * screenRatio*/
+        fuller.on('click', function () {
+            if ($(this).text() != '') {
+                var curr = $(this).prev();
+            } else {
+                var curr = $(this);
+            }
+            var items = [];
+            var options = {
+                index: 1,
+				maxSpreadZoom: 10
+            };
+            var screenRatio = document.body.offsetWidth / curr.width();
+            var realWidth = document.body.offsetWidth;
+            var realHeight = curr.height() * screenRatio;
+
+            var item = {
+                w: realWidth,
+                h: realHeight,
+                src: curr.attr('src')
+            };
+            items.push(item);
+            var gallery = new PhotoSwipe(pswpEle, PhotoSwipeUI_Default, items, options);
+            gallery.init()
+        });
+    });
+
+    $(function () {
+        $.each($('table'), function (index, tableEle) {
+            var idx = 1;
+            while (true) {
+                var tdEles = $(tableEle).find('tr td:nth-of-type(' + idx + '):not([colspan])');
+                if (tdEles.length <= 0) {
+                    break;
+                } else {
+                    var allEmpty = true;
+                    $.each(tdEles, function () {
+                        if (allEmpty && $(this).text().trim() != '') {
+                            allEmpty = false;
+                        }
+                    });
+                    if (allEmpty) {
+                        $.each(tdEles, function () {
+                            $(this).width(1)
+                        });
+                    }
+                }
+                idx++;
+            }
+        });
+
+        var currIndex = -1
+        $.each($('table'), function (index, obj) {
+            if ($(this).width() <= $('.content').width()) {
+                return
+            }
+            currIndex++
+            $(this).width($(this).width() * (17 / 14))
+            var random = new Date().getTime()
+            $(this).wrap('<div class="table-wrapper"><div class="scroll-wrapper" id=' + random + '></div></div>')
+            var wrapper = $('#' + random)
+            $('<div class="scroll-tip scroll-left" id="tip_' + random + '"></div>').prependTo(wrapper)
+            $('<div class="show-full" id="show_' + random + '">完整表格</div>').prependTo(wrapper)
+            //$('<div class="scroll-tip scroll-right"></div>').prependTo('.scroll-wrapper')
+            var lTip = $('#tip_' + random)
+            //var rTip = $('.scroll-right')
+            var diff = wrapper[0].scrollWidth - wrapper.width()
+            wrapper.on('touchmove', function (e) {
+                var left = wrapper.scrollLeft()
+                if (Math.abs(left - diff) < 12) {
+                    lTip.removeClass('scroll-left').addClass('scroll-right')
+                }
+                else {
+                    lTip.removeClass('scroll-right').addClass('scroll-left')
+                }
+            })
+            wrapper.on('touchend', function (e) {
+                var left = wrapper.scrollLeft()
+                if (Math.abs(left - diff) < 20) {
+                    lTip.removeClass('scroll-left').addClass('scroll-right')
+                }
+                else {
+                    lTip.removeClass('scroll-right').addClass('scroll-left')
+                }
+            })
+            var node = $(obj)[0]
+            source.push(node);
+            (function (index, ran) {
+                var fuller = $('#show_' + ran)
+                fuller.on('click', function () {
+                    options.index = index
+                    var gallery = new PhotoSwipe(pswpEle, PhotoSwipeUI_Default, items, options)
+		    gallery.init()
+                })
+            })(currIndex, random)
+        })
+        var content = $('.content')
+        var mastContent = $('.content-mask')
+        if(mastContent.length){
+            var h = content.height()
+            content.height(h*0.3)
+            var modal = '<div class="buy-btn"><span>欢迎开通服务频道，解锁最新资讯内容</span>'
+            {{range .CourseAuth}}
+            modal += '<div class="buy-couse-item" onclick="jumpMiniProgram(\''+{{.CourseId}}+'\')">{{ .CourseName }}</div>'
+            {{end}}
+            modal += '</div>'
+            $('body').append(modal)
+        }
+    })
+    function jumpMiniProgram(courseId){
+        wx.miniProgram.navigateTo({
+            url:'/pages/special/detail/index?id='+courseId
+        })
+    }
+    //英文文章要做特殊的样式设定
+    {{if (.IsEng)}}
+    var eles = [$('.summary-content'), $('.content')];
+    eles.forEach(function (item) {
+        item.addClass('en');
+        item.css('font-family', 'Georgia Pro Cond,Georgia,Times New Roman,serif !important');
+        item.css('word-break', 'break-word');
+        item.css('text-align', 'initial');
+    });
+    $('.summary-title').text('Summary');
+    {{end}}
+</script>
+<style>
+    .footer{
+        position: center;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        border: 1px solid #ededed;
+        text-align: center;
+    }
+    .footerview{
+        display: flex;
+        height: 30px;
+        font-size: 12px;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        background: #f1f1f1;
+    }
+    table{
+            border: 1px solid #ededed;
+    }
+
+</style>
+
+</body>
+</html>

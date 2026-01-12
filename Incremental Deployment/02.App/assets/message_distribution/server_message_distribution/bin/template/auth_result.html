@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0,shrink-to-fit=no,user-scalable=no">
+    <!-- import CSS -->
+    <style>
+        * {
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+        .success{
+            color: #4aca6d;
+            font-size: 2rem;
+            margin-top: 5rem;
+            text-align: center;
+        }
+        .fail{
+            color: #b21f2d;
+            font-size: 2rem;
+            margin-top: 5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    {{if eq .Result "success" }}
+    <div class="success">
+        恭喜您认证成功
+    </div>
+    {{else}}
+    <div class="fail">
+        对不起，认证失败，{{.Message}}
+    </div>
+    {{end}}
+</body>
+
+</html>
